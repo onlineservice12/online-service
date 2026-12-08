@@ -136,6 +136,90 @@
       color: #fca5a5;
     }
 
+    /* STYLISH TOP NOTICE BAR */
+    .stylish-notice {
+      position: relative;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(99, 102, 241, 0.38);
+      border-left: 4px solid #38bdf8;
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin: 6px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .stylish-notice::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.09), transparent);
+      transform: translateX(-100%);
+      animation: noticeShimmer 4.5s infinite;
+      pointer-events: none;
+    }
+    @keyframes noticeShimmer {
+      100% { transform: translateX(100%); }
+    }
+    .notice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.8);
+      animation: pulseRing 1.6s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.8); }
+      70% { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+    .marquee-wrap {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    }
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      animation: marqueeMove 18s linear infinite;
+    }
+    .stylish-notice:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    .notice-open-btn {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 750;
+      padding: 4px 9px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
     /* PRE-LOGIN GATE */
     #authGate {
       min-height: 100vh;
@@ -263,12 +347,6 @@
 
     main { max-width: 1100px; margin: auto; padding: 16px 14px 36px; }
     .panel, .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin: 12px 0; }
-    .status-pill-bar {
-      background: rgba(79, 70, 229, 0.12); border: 1px solid rgba(99, 102, 241, 0.25);
-      border-radius: 12px; padding: 11px 14px; display: flex; align-items: center; gap: 9px;
-      font-size: 13px; color: #cbd5e1; margin-bottom: 12px;
-    }
-    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
     .dot-green { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
 
     .balance-hero {
@@ -417,7 +495,7 @@
             </div>
 
             <div class="auth-row">
-              <label class="chk-wrap"><input id="rememberChk" type="checkbox" checked> মনে রাখুন</label>
+              <label class="chk-wrap"><input id="rememberChk" type="checkbox"> মনে রাখুন</label>
               <a href="javascript:void(0)" onclick="forgotPassword()" style="color:#34d399;font-weight:650">পাসওয়ার্ড ভুলে গেছেন?</a>
             </div>
 
@@ -463,7 +541,7 @@
         <div class="auth-note">
           আমরা সরকারি ওয়েবসাইট নই; আবেদনকারীর অনুমতি নিয়ে অনলাইন ফর্ম পূরণে সহায়তা করি। OTP, পাসওয়ার্ড বা পূর্ণ পরিচয়পত্র নম্বর শেয়ার করবেন না।
         </div>
-        <div class="auth-secure">🔒 আপনার তথ্য এনক্রিপ্টেড ও সুরক্ষিত</div>
+        <div class="auth-secure">🔒 আপনার তথ্য এনক্রিপ্টেড ও সুরক্ষিত (২০ মিনিট নিষ্ক্রিয়তায় অটো-লগআউট)</div>
       </div>
 
       <div class="auth-footer">
@@ -507,7 +585,7 @@
           <button class="menu-item" onclick="navTo('dash');toggleProfileMenu(false)">ড্যাশবোর্ড</button>
           <button class="menu-item customer-only" onclick="navTo('recharge');toggleProfileMenu(false)">ব্যালেন্স রিচার্জ</button>
           <button class="menu-item customer-only" onclick="navTo('history');toggleProfileMenu(false)">হিস্টোরি ও লেনদেন</button>
-          <button class="menu-item admin-only hidden" onclick="openAdminTab('settings');toggleProfileMenu(false)">সাইট সেটিংস এডিট</button>
+          <button class="menu-item admin-only hidden" onclick="openAdminTab('settings');toggleProfileMenu(false)">সাইট ও নোটিশ সেটিংস</button>
           <button class="menu-item install-trigger" onclick="installApp();toggleProfileMenu(false)">📲 অ্যাপ ইনস্টল করুন</button>
           <button class="menu-item danger" onclick="logout();toggleProfileMenu(false)">লগআউট</button>
         </div>
@@ -544,7 +622,7 @@
         <button class="drawer-link admin-only hidden" onclick="openAdminTab('orders');toggleDrawer(false)">📋 আবেদন ম্যানেজমেন্ট</button>
         <button class="drawer-link admin-only hidden" onclick="openAdminTab('payments');toggleDrawer(false)">💰 রিচার্জ ও পেমেন্ট</button>
         <button class="drawer-link admin-only hidden" onclick="openAdminTab('services');toggleDrawer(false)">🛠️ সার্ভিস এডিট</button>
-        <button class="drawer-link admin-only hidden" onclick="openAdminTab('settings');toggleDrawer(false)">⚙️ সাইট সেটিংস</button>
+        <button class="drawer-link admin-only hidden" onclick="openAdminTab('settings');toggleDrawer(false)">⚙️ সাইট ও নোটিফিকেশন</button>
       </div>
 
       <div class="customer-only">
@@ -562,17 +640,21 @@
     </aside>
 
     <main>
+      <!-- STYLISH TOP NOTICE BAR (Always visible at top after login) -->
+      <div class="stylish-notice" onclick="noticeModal.classList.remove('hidden')">
+        <span class="notice-badge"><span class="pulse-dot"></span> 📢 জরুরি নোটিশ</span>
+        <div class="marquee-wrap">
+          <div class="marquee-track" id="topNoticeText">স্বাগতম! আমাদের সকল অনলাইন সেবা ২৪ ঘণ্টা চালু রয়েছে।</div>
+        </div>
+        <span class="notice-open-btn">দেখুন</span>
+      </div>
+
       <div id="msg" class="notice hidden"></div>
       <div id="dbWarn" class="notice hidden"></div>
 
       <!-- CUSTOMER PANEL -->
       <div id="customerPanel">
         <section id="view-dash">
-          <div class="status-pill-bar">
-            <span class="dot-live"></span>
-            <span id="topNoticeText">স্বাগতম! আমাদের সকল অনলাইন সেবা ২৪ ঘণ্টা চালু রয়েছে।</span>
-          </div>
-
           <div class="notice success" id="welcomeBanner">স্বাগতম 👋</div>
 
           <div class="balance-hero">
@@ -710,7 +792,7 @@
           <button id="atab-orders" class="admin-tab active" onclick="openAdminTab('orders')">📋 আবেদনসমূহ</button>
           <button id="atab-payments" class="admin-tab" onclick="openAdminTab('payments')">💰 রিচার্জ ও পেমেন্ট</button>
           <button id="atab-services" class="admin-tab" onclick="openAdminTab('services')">🛠️ সার্ভিস ও মূল্য এডিট</button>
-          <button id="atab-settings" class="admin-tab" onclick="openAdminTab('settings')">⚙️ সাইট ও পেমেন্ট সেটিংস</button>
+          <button id="atab-settings" class="admin-tab" onclick="openAdminTab('settings')">⚙️ সাইট ও নোটিফিকেশন</button>
         </div>
 
         <div id="asec-orders" class="panel">
@@ -765,9 +847,9 @@
         </div>
 
         <div id="asec-settings" class="panel hidden">
-          <h3 style="margin-top:0">সাইট ও পেমেন্ট নাম্বার এডিট</h3>
+          <h3 style="margin-top:0">সাইট, নোটিশ ও পেমেন্ট নাম্বার এডিট</h3>
           <form id="settingsForm">
-            <label>উপরের নোটিশ বার</label><input id="stNotice" required>
+            <label>📢 উপরের স্টাইলিশ নোটিশ বার</label><input id="stNotice" required>
             <div class="row2">
               <div><label>WhatsApp নাম্বার</label><input id="stWa" required></div>
               <div><label>সাপোর্ট ইমেইল</label><input id="stEmail" type="email" required></div>
@@ -784,6 +866,37 @@
               <option value="false">বন্ধ (শুধুমাত্র অ্যাডমিন / যোগাযোগ করে খুলবে)</option>
             </select>
             <button class="btn-full" type="submit">সব সেটিংস সেভ করুন</button>
+          </form>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
+
+          <h3 style="margin-top:0">🔔 তাৎক্ষণিক Telegram ও WhatsApp অ্যালার্ট সেটআপ</h3>
+          <p class="muted" id="notifyStatusText">নতুন আবেদন বা রিচার্জ আসলেই সাথে সাথে আপনার মোবাইলে মেসেজ যাবে। (টোকেনগুলো Supabase সার্ভারে সম্পূর্ণ নিরাপদ ও গোপন থাকে)।</p>
+          <form id="notifyForm">
+            <div class="row2">
+              <div>
+                <label>Telegram Bot Token (@BotFather থেকে)</label>
+                <input id="nfTgToken" type="password" placeholder="পরিবর্তন করতে চাইলে নতুন টোকেন দিন">
+              </div>
+              <div>
+                <label>Telegram Chat ID (@userinfobot থেকে)</label>
+                <input id="nfTgChat" placeholder="যেমন: 123456789">
+              </div>
+            </div>
+            <div class="row2">
+              <div>
+                <label>WhatsApp নাম্বার (দেশের কোডসহ, যেমন 8801577250647)</label>
+                <input id="nfWaPhone" placeholder="8801577250647">
+              </div>
+              <div>
+                <label>WhatsApp CallMeBot API Key (ফ্রি)</label>
+                <input id="nfWaKey" type="password" placeholder="পরিবর্তন করতে চাইলে API Key দিন">
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="submit" style="flex:1">নোটিফিকেশন সেভ করুন</button>
+              <button type="button" class="green" onclick="testAlertNow()">🔔 টেস্ট মেসেজ পাঠান</button>
+            </div>
           </form>
         </div>
       </div>
@@ -811,6 +924,17 @@
       <button id="abn-services" class="bnav-btn" onclick="openAdminTab('services')">🛠️<span>সার্ভিস</span></button>
       <button id="abn-settings" class="bnav-btn" onclick="openAdminTab('settings')">⚙️<span>সেটিংস</span></button>
     </nav>
+  </div>
+
+  <!-- Full Notice Modal -->
+  <div id="noticeModal" class="modal-bg hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+    <div class="modal-box">
+      <div class="app-top" style="margin-bottom:12px">
+        <span class="notice-badge"><span class="pulse-dot"></span> 📢 জরুরি নোটিশ</span>
+        <button class="icon-btn" style="width:34px;height:34px" onclick="noticeModal.classList.add('hidden')">✕</button>
+      </div>
+      <div id="fullNoticeBody" style="font-size:15px;line-height:1.7;color:#e2e8f0"></div>
+    </div>
   </div>
 
   <!-- Install App Guide Modal -->
@@ -888,6 +1012,52 @@
 
     const SUPABASE_URL = "https://korqysyitczdfzhmycce.supabase.co",
           KEY = "sb_publishable_LwKTCWXywDomJEHDHU_PQg_M15qn-8U";
+
+    const smartStorage = {
+      getItem: k => {
+        try {
+          return localStorage.getItem('os_remember') === '1' ? localStorage.getItem(k) : sessionStorage.getItem(k);
+        } catch (e) { return null; }
+      },
+      setItem: (k, v) => {
+        try {
+          if (localStorage.getItem('os_remember') === '1') {
+            localStorage.setItem(k, v);
+            sessionStorage.removeItem(k);
+          } else {
+            sessionStorage.setItem(k, v);
+            localStorage.removeItem(k);
+          }
+        } catch (e) {}
+      },
+      removeItem: k => {
+        try {
+          localStorage.removeItem(k);
+          sessionStorage.removeItem(k);
+        } catch (e) {}
+      }
+    };
+
+    const IDLE_MS = 20 * 60 * 1000;
+    let lastActiveAt = Date.now();
+    function checkIdle() {
+      if (user && Date.now() - lastActiveAt > IDLE_MS) {
+        logout('নিরাপত্তার জন্য ২০ মিনিট নিষ্ক্রিয় থাকায় অটো-লগআউট হয়েছে।');
+        return true;
+      }
+      return false;
+    }
+    function touchActivity() {
+      if (!user) return;
+      if (!checkIdle()) lastActiveAt = Date.now();
+    }
+    ['click', 'keydown', 'touchstart', 'input'].forEach(ev =>
+      document.addEventListener(ev, touchActivity, { passive: true })
+    );
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) checkIdle();
+    });
+    setInterval(checkIdle, 30000);
 
     let db = null, user = null, admin = false, userBalance = 0;
     let adminAppsCache = [], myAppsCache = [], myRechargesCache = [], allRechargesCache = [];
@@ -996,7 +1166,10 @@
       authEmailText.textContent = siteSettings.support_email;
       drawerEmailLink.href = 'mailto:' + siteSettings.support_email;
       footContact.textContent = `WhatsApp: ${siteSettings.whatsapp} · ${siteSettings.support_email}`;
-      topNoticeText.textContent = siteSettings.notice_text;
+
+      const noticeTxt = siteSettings.notice_text || DEFAULT_SETTINGS.notice_text;
+      topNoticeText.textContent = noticeTxt;
+      fullNoticeBody.textContent = noticeTxt;
       payNoteDisplay.textContent = siteSettings.payment_note;
 
       const allowSignup = siteSettings.allow_signup !== false;
@@ -1126,7 +1299,9 @@
       authConfig.classList.remove('hidden');
       authConfig.textContent = 'Supabase JavaScript SDK লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।';
     } else if (SUPABASE_URL.startsWith('https://') && KEY.length > 30) {
-      db = window.supabase.createClient(SUPABASE_URL, KEY);
+      db = window.supabase.createClient(SUPABASE_URL, KEY, {
+        auth: { storage: smartStorage, persistSession: true, autoRefreshToken: true }
+      });
       loadSharedConfig();
       db.auth.getSession().then(r => {
         if (r.data.session) start(r.data.session.user);
@@ -1142,6 +1317,7 @@
     login.onsubmit = async e => {
       e.preventDefault();
       if (!db) return showAuthMsg('Supabase সংযোগ সেটআপ হয়নি।', 'error');
+      try { localStorage.setItem('os_remember', rememberChk.checked ? '1' : '0'); } catch (ex) {}
       let r = await db.auth.signInWithPassword({ email: le.value, password: lp.value });
       if (r.error) return showAuthMsg(r.error.message, 'error');
       start(r.data.user);
@@ -1173,6 +1349,7 @@
 
     async function start(u) {
       user = u;
+      lastActiveAt = Date.now();
       clearAlerts();
       await loadSharedConfig();
 
@@ -1210,6 +1387,7 @@
         openAdminTab('orders');
         loadAllAdmin();
         loadRechargesAdmin();
+        loadNotifyStatus();
       } else {
         drawerCardLabel.textContent = 'AVAILABLE BALANCE';
         welcomeBanner.textContent = 'স্বাগতম, ' + displayName + ' 👋';
@@ -1229,14 +1407,15 @@
       payMode.options[0].textContent = `ওয়ালেট ব্যালেন্স থেকে (বর্তমান ব্যালেন্স: ৳ ${bStr})`;
     }
 
-    async function logout() {
-      await db.auth.signOut();
+    async function logout(reasonMsg) {
+      if (db) await db.auth.signOut().catch(() => {});
+      try { localStorage.removeItem('os_remember'); } catch (e) {}
       user = null; admin = false; userBalance = 0;
       clearAlerts();
       appShell.classList.add('hidden');
       authGate.classList.remove('hidden');
       document.body.classList.remove('logged-in');
-      showAuthMsg('Logout সফল।', 'success');
+      showAuthMsg(reasonMsg || 'Logout সফল।', reasonMsg ? '' : 'success');
     }
 
     async function loadCustomerData() {
@@ -1512,6 +1691,36 @@
       showMsg('সাইট ও পেমেন্ট সেটিংস সেভ হয়েছে!', 'success');
       await loadSharedConfig();
     };
+
+    async function loadNotifyStatus() {
+      const r = await db.rpc('get_notify_status');
+      if (r.error || !r.data) return;
+      nfTgChat.value = r.data.tg_chat_id || '';
+      nfWaPhone.value = r.data.wa_phone || '';
+      notifyStatusText.innerHTML =
+        `অবস্থা: Telegram ${r.data.has_tg_token ? '<b style="color:#34d399">সেট করা আছে ✓</b>' : 'সেট করা নেই'} · ` +
+        `WhatsApp ${r.data.has_wa_apikey ? '<b style="color:#34d399">সেট করা আছে ✓</b>' : 'সেট করা নেই'}`;
+    }
+
+    notifyForm.onsubmit = async e => {
+      e.preventDefault();
+      const r = await db.rpc('save_notify_secrets', {
+        p_tg_token: nfTgToken.value.trim(),
+        p_tg_chat_id: nfTgChat.value.trim(),
+        p_wa_phone: nfWaPhone.value.trim(),
+        p_wa_apikey: nfWaKey.value.trim()
+      });
+      if (r.error) return showMsg('নোটিফিকেশন সেভ হয়নি (ধাপ ১ SQL রান করেছেন তো?): ' + r.error.message, 'error');
+      nfTgToken.value = ''; nfWaKey.value = '';
+      showMsg('নোটিফিকেশন সেটিংস নিরাপদভাবে সেভ হয়েছে!', 'success');
+      loadNotifyStatus();
+    };
+
+    async function testAlertNow() {
+      const r = await db.rpc('test_admin_alert');
+      if (r.error) return showMsg(r.error.message, 'error');
+      showMsg('টেস্ট মেসেজ পাঠানো হয়েছে! আপনার Telegram / WhatsApp চেক করুন।', 'success');
+    }
   </script>
 </body>
 </html>
