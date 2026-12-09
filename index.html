@@ -301,7 +301,7 @@
     .stylish-notice:hover .marquee-track { animation-play-state: paused; }
     @keyframes marqueeMove { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-    /* WORK CLOSED SCREEN (EXACT SCREENSHOT STYLE) */
+    /* WORK CLOSED SCREEN */
     .work-head-row { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
     .work-head-ico {
       width: 44px; height: 44px; border-radius: 12px;
@@ -320,7 +320,7 @@
     .work-closed-title { font-size: 21px; font-weight: 850; color: #ef5340; margin: 0 0 8px; }
     .work-closed-sub { font-size: 14px; color: var(--muted); margin: 0; }
 
-    /* RECENT ORDERS TABLE BAR (EXACT SCREENSHOT STYLE) */
+    /* RECENT ORDERS TABLE BAR */
     .recent-bar-head {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: #fff; border-radius: 999px; padding: 8px 14px;
@@ -412,10 +412,7 @@
     .img-preview-thumb { width: 52px; height: 52px; border-radius: 10px; background: var(--surface2); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; font-size: 22px; }
     .img-preview-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-    .file-drop-box {
-      border: 1.5px dashed var(--primary); border-radius: 12px; padding: 12px;
-      background: rgba(2, 132, 199, 0.04); margin-bottom: 14px;
-    }
+    .file-drop-box { border: 1.5px dashed var(--primary); border-radius: 12px; padding: 12px; background: rgba(2, 132, 199, 0.04); margin-bottom: 14px; }
 
     footer { max-width: 1100px; margin: 18px auto 0; padding: 20px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; line-height: 1.65; }
     .foot-bottom { padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--dim); text-align: center; margin-top: 12px; }
@@ -523,7 +520,7 @@
 
         <form id="signup">
           <label for="sn" data-i18n="yourName">আপনার নাম</label>
-          <div class="input-box"><span class="input-ico">👤</span><input id="sn" required></div>
+          <div class="input-box"><span class="input-ico">👤</span><input id="sn" data-i18n-ph="phFullName" placeholder="আপনার পূর্ণ নাম" required></div>
           <label for="sp" data-i18n="mobileLbl">মোবাইল</label>
           <div class="input-box"><span class="input-ico">📱</span><input id="sp" placeholder="01XXXXXXXXX" required></div>
           <label for="se" data-i18n="emailOnlyLbl">ইমেইল</label>
@@ -548,7 +545,7 @@
       </div>
 
       <div id="signupClosedBanner" class="auth-note hidden">
-        নতুন একাউন্ট খোলা <b>বন্ধ</b> আছে। যোগাযোগ করুন: <span id="closedContact">01577250647</span>
+        <span data-i18n="signupClosedMsg">নতুন একাউন্ট খোলা বন্ধ আছে। যোগাযোগ করুন:</span> <span id="closedContact">01577250647</span>
       </div>
       <div class="auth-note" id="authDisclaimerTxt"></div>
       <div class="auth-footer">© <span class="yr-span"></span> <span class="site-name-txt">Online Service</span> · <span id="authEmailText">monstervillain420@gmail.com</span></div>
@@ -609,10 +606,10 @@
       <div>
         <button class="drawer-link" onclick="navTo('dash');toggleDrawer(false)" data-i18n="menuDash">🏠 ড্যাশবোর্ড</button>
         <button class="drawer-link customer-only" onclick="navTo('recharge');toggleDrawer(false)" data-i18n="rechNow">💳 রিচার্জ করুন</button>
-        <button class="drawer-link admin-only hidden" onclick="openAdminTab('orders');toggleDrawer(false)">📋 আবেদন ও ফাইল ডেলিভারি</button>
-        <button class="drawer-link admin-only hidden" onclick="openAdminTab('payments');toggleDrawer(false)">💰 রিচার্জ ও পেমেন্ট</button>
-        <button class="drawer-link admin-only hidden" onclick="openAdminTab('services');toggleDrawer(false)">🛠️ সার্ভিস ও ফটো এডিট</button>
-        <button class="drawer-link admin-only hidden" onclick="openAdminTab('settings');toggleDrawer(false)">⚙️ সাইট, হেডিং ও কাজ বন্ধ/চালু</button>
+        <button class="drawer-link admin-only hidden" onclick="openAdminTab('orders');toggleDrawer(false)" data-i18n="admOrdersNav">📋 আবেদন ও ফাইল ডেলিভারি</button>
+        <button class="drawer-link admin-only hidden" onclick="openAdminTab('payments');toggleDrawer(false)" data-i18n="admPayNav">💰 রিচার্জ ও পেমেন্ট</button>
+        <button class="drawer-link admin-only hidden" onclick="openAdminTab('services');toggleDrawer(false)" data-i18n="admSvcNav">🛠️ সার্ভিস ও ফটো এডিট</button>
+        <button class="drawer-link admin-only hidden" onclick="openAdminTab('settings');toggleDrawer(false)" data-i18n="admSetNav">⚙️ সাইট, হেডিং ও কাজ বন্ধ/চালু</button>
       </div>
 
       <div class="customer-only">
@@ -644,23 +641,23 @@
         <button class="icon-btn" style="background:rgba(255,255,255,0.2);color:#fff;border:0;border-radius:50%" onclick="toggleColorDrawer(false)">✕</button>
       </div>
       <div class="color-drawer-body">
-        <div style="font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:9px">রেডিমেড কালার থিম (১-ক্লিক)</div>
+        <div style="font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:9px" data-i18n="readyThemes">রেডিমেড কালার থিম (১-ক্লিক)</div>
         <div class="preset-grid" id="presetGrid"></div>
-        <div style="font-size:12.5px;font-weight:800;color:var(--muted);margin:14px 0 9px">নিজের মতো কাস্টম কালার বেছে নিন</div>
+        <div style="font-size:12.5px;font-weight:800;color:var(--muted);margin:14px 0 9px" data-i18n="pickCustomColors">নিজের মতো কাস্টম কালার বেছে নিন</div>
         <div class="picker-grid">
-          <label class="picker-card"><input type="color" id="cpPrimary" onchange="onColorPick()"><div><b>প্রাইমারি কালার</b><span id="hexPrimary">#0284C7</span></div></label>
-          <label class="picker-card"><input type="color" id="cpSecondary" onchange="onColorPick()"><div><b>সেকেন্ডারি / হিরো</b><span id="hexSecondary">#2563EB</span></div></label>
-          <label class="picker-card"><input type="color" id="cpNav" onchange="onColorPick()"><div><b>নেভবার</b><span id="hexNav">#FFFFFF</span></div></label>
-          <label class="picker-card"><input type="color" id="cpSidebar" onchange="onColorPick()"><div><b>সাইডবার</b><span id="hexSidebar">#FFFFFF</span></div></label>
-          <label class="picker-card"><input type="color" id="cpPage" onchange="onColorPick()"><div><b>পেজ ব্যাকগ্রাউন্ড</b><span id="hexPage">#F0F7FF</span></div></label>
-          <label class="picker-card"><input type="color" id="cpCard" onchange="onColorPick()"><div><b>কার্ড ব্যাকগ্রাউন্ড</b><span id="hexCard">#FFFFFF</span></div></label>
-          <label class="picker-card"><input type="color" id="cpText" onchange="onColorPick()"><div><b>টেক্সট কালার</b><span id="hexText">#1E293B</span></div></label>
-          <label class="picker-card"><input type="color" id="cpAuto" onchange="onColorPick()"><div><b>অটো বাটন</b><span id="hexAuto">#F97316</span></div></label>
-          <label class="picker-card"><input type="color" id="cpOrder" onchange="onColorPick()"><div><b>অর্ডার বাটন</b><span id="hexOrder">#0EA5E9</span></div></label>
+          <label class="picker-card"><input type="color" id="cpPrimary" onchange="onColorPick()"><div><b data-i18n="cpPrimary">প্রাইমারি কালার</b><span id="hexPrimary">#0284C7</span></div></label>
+          <label class="picker-card"><input type="color" id="cpSecondary" onchange="onColorPick()"><div><b data-i18n="cpSecondary">সেকেন্ডারি / হিরো</b><span id="hexSecondary">#2563EB</span></div></label>
+          <label class="picker-card"><input type="color" id="cpNav" onchange="onColorPick()"><div><b data-i18n="cpNav">নেভবার</b><span id="hexNav">#FFFFFF</span></div></label>
+          <label class="picker-card"><input type="color" id="cpSidebar" onchange="onColorPick()"><div><b data-i18n="cpSidebar">সাইডবার</b><span id="hexSidebar">#FFFFFF</span></div></label>
+          <label class="picker-card"><input type="color" id="cpPage" onchange="onColorPick()"><div><b data-i18n="cpPage">পেজ ব্যাকগ্রাউন্ড</b><span id="hexPage">#F0F7FF</span></div></label>
+          <label class="picker-card"><input type="color" id="cpCard" onchange="onColorPick()"><div><b data-i18n="cpCard">কার্ড ব্যাকগ্রাউন্ড</b><span id="hexCard">#FFFFFF</span></div></label>
+          <label class="picker-card"><input type="color" id="cpText" onchange="onColorPick()"><div><b data-i18n="cpText">টেক্সট কালার</b><span id="hexText">#1E293B</span></div></label>
+          <label class="picker-card"><input type="color" id="cpAuto" onchange="onColorPick()"><div><b data-i18n="cpAuto">অটো বাটন</b><span id="hexAuto">#F97316</span></div></label>
+          <label class="picker-card"><input type="color" id="cpOrder" onchange="onColorPick()"><div><b data-i18n="cpOrder">অর্ডার বাটন</b><span id="hexOrder">#0EA5E9</span></div></label>
         </div>
         <div style="display:flex;gap:9px;margin-top:16px">
-          <button type="button" class="light btn-full" onclick="resetThemeColors()">ডিফল্ট রিসেট</button>
-          <button type="button" class="btn-full admin-only hidden" onclick="saveThemeAsSiteDefault()">সবার জন্য সেভ করুন</button>
+          <button type="button" class="light btn-full" onclick="resetThemeColors()" data-i18n="resetDef">ডিফল্ট রিসেট</button>
+          <button type="button" class="btn-full admin-only hidden" onclick="saveThemeAsSiteDefault()" data-i18n="saveAll">সবার জন্য সেভ করুন</button>
         </div>
       </div>
     </aside>
@@ -724,7 +721,7 @@
 
         <section id="view-services" class="hidden"><div id="allServicesSections"></div></section>
 
-        <!-- APPLY / FILE WORK SECTION (WITH WORK CLOSED UI & RECENT ORDERS TABLE LIKE SCREENSHOT) -->
+        <!-- APPLY / FILE WORK SECTION -->
         <section id="view-apply" class="hidden">
           <div class="panel panel-accent-top">
             <div class="work-head-row">
@@ -735,7 +732,6 @@
               </div>
             </div>
 
-            <!-- SHOWN WHEN GLOBAL WORK OR SELECTED SERVICE IS CLOSED (SCREENSHOT UI) -->
             <div id="workClosedBox" class="work-closed-box hidden">
               <div class="power-off-circle">
                 <svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>
@@ -744,7 +740,6 @@
               <p class="work-closed-sub" id="workClosedDesc">কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।</p>
             </div>
 
-            <!-- SHOWN WHEN WORK IS OPEN -->
             <form id="applyForm">
               <div class="row2">
                 <div><label for="cn" data-i18n="yourName">আপনার নাম</label><input id="cn" required></div>
@@ -765,7 +760,7 @@
 
               <label for="payMode" data-i18n="payMethod">পেমেন্ট মাধ্যম</label>
               <select id="payMode" onchange="toggleDirectPay()">
-                <option value="wallet">ওয়ালেট ব্যালেন্স থেকে (বর্তমান ব্যালেন্স: ৳ 0.00)</option>
+                <option value="wallet">ওয়ালেট ব্যালেন্স থেকে (৳ 0.00)</option>
                 <option value="bkash">bKash (সরাসরি পেমেন্ট + TrxID)</option>
                 <option value="nagad">Nagad (সরাসরি পেমেন্ট + TrxID)</option>
                 <option value="rocket">Rocket (সরাসরি পেমেন্ট + TrxID)</option>
@@ -781,7 +776,7 @@
               </div>
 
               <label for="cd" data-i18n="detailsLbl">কাজের বিবরণ (CV / ডকুমেন্ট বা বিস্তারিত তথ্য লিখুন)</label>
-              <textarea id="cd" placeholder="সেবা সংক্রান্ত প্রয়োজনীয় তথ্য লিখুন..." required></textarea>
+              <textarea id="cd" data-i18n-ph="phOrderDetails" placeholder="সেবা সংক্রান্ত প্রয়োজনীয় তথ্য লিখুন..." required></textarea>
 
               <label data-i18n="custFileLbl">ফাইল সংযুক্ত করুন (ঐচ্ছিক — CV, ফটো, PDF, DOC, ZIP সব ফাইল)</label>
               <div class="file-drop-box">
@@ -793,7 +788,7 @@
             </form>
           </div>
 
-          <!-- RECENT FILE ORDERS CARD (EXACT SCREENSHOT BOTTOM CARD) -->
+          <!-- RECENT FILE ORDERS CARD -->
           <div class="panel panel-accent-top">
             <div class="work-head-row">
               <div class="work-head-ico">☰</div>
@@ -825,10 +820,10 @@
             <form id="rechargeForm">
               <label data-i18n="quickAmt">দ্রুত অ্যামাউন্ট বাছাই করুন</label>
               <div class="chip-row">
-                <button type="button" class="amt-chip" onclick="rAmount.value=50">৳ ৫০</button>
-                <button type="button" class="amt-chip" onclick="rAmount.value=100">৳ ১০০</button>
-                <button type="button" class="amt-chip" onclick="rAmount.value=200">৳ ২০০</button>
-                <button type="button" class="amt-chip" onclick="rAmount.value=500">৳ ৫০০</button>
+                <button type="button" class="amt-chip" onclick="rAmount.value=50">৳ 50</button>
+                <button type="button" class="amt-chip" onclick="rAmount.value=100">৳ 100</button>
+                <button type="button" class="amt-chip" onclick="rAmount.value=200">৳ 200</button>
+                <button type="button" class="amt-chip" onclick="rAmount.value=500">৳ 500</button>
               </div>
               <div class="row2">
                 <div><label for="rMethod" data-i18n="payMethod">পেমেন্ট মাধ্যম</label><select id="rMethod" required><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option></select></div>
@@ -865,31 +860,31 @@
           <div class="bh-amount" style="font-size:25px;margin:6px 0" id="adminHeroName">অ্যাডমিন ড্যাশবোর্ড</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <span class="cat-header-pill" id="adminEmailPill">Admin</span>
-            <span class="cat-header-pill">ফাইল ডেলিভারি + ফুল CMS</span>
+            <span class="cat-header-pill" data-i18n="admPillSub">ফাইল ডেলিভারি + ফুল CMS</span>
           </div>
         </div>
 
         <div class="stats-grid">
-          <div class="stat-card"><div class="stat-label">মোট আবেদন</div><div class="stat-val" id="aStatApps">0</div></div>
-          <div class="stat-card"><div class="stat-label">নতুন / চলমান</div><div class="stat-val" style="color:#f59e0b" id="aStatOpen">0</div></div>
-          <div class="stat-card"><div class="stat-label">পেন্ডিং রিচার্জ</div><div class="stat-val" style="color:#f59e0b" id="aStatPendPay">0</div></div>
-          <div class="stat-card"><div class="stat-label">অনুমোদিত রিচার্জ</div><div class="stat-val" style="color:#10b981" id="aStatTotalPay">৳ 0</div></div>
+          <div class="stat-card"><div class="stat-label" data-i18n="admTotalApp">মোট আবেদন</div><div class="stat-val" id="aStatApps">0</div></div>
+          <div class="stat-card"><div class="stat-label" data-i18n="admOpenApp">নতুন / চলমান</div><div class="stat-val" style="color:#f59e0b" id="aStatOpen">0</div></div>
+          <div class="stat-card"><div class="stat-label" data-i18n="pendRech">পেন্ডিং রিচার্জ</div><div class="stat-val" style="color:#f59e0b" id="aStatPendPay">0</div></div>
+          <div class="stat-card"><div class="stat-label" data-i18n="totalApprRech">অনুমোদিত রিচার্জ</div><div class="stat-val" style="color:#10b981" id="aStatTotalPay">৳ 0</div></div>
         </div>
 
         <div class="admin-tabs">
-          <button id="atab-orders" class="admin-tab active" onclick="openAdminTab('orders')">📋 আবেদন ও ফাইল ডেলিভারি</button>
-          <button id="atab-payments" class="admin-tab" onclick="openAdminTab('payments')">💰 রিচার্জ ও পেমেন্ট</button>
-          <button id="atab-services" class="admin-tab" onclick="openAdminTab('services')">🛠️ সার্ভিস ও ফটো এডিট</button>
-          <button id="atab-settings" class="admin-tab" onclick="openAdminTab('settings')">⚙️ সাইট, হেডিং ও কাজ বন্ধ/চালু</button>
+          <button id="atab-orders" class="admin-tab active" onclick="openAdminTab('orders')" data-i18n="admOrdersNav">📋 আবেদন ও ফাইল ডেলিভারি</button>
+          <button id="atab-payments" class="admin-tab" onclick="openAdminTab('payments')" data-i18n="admPayNav">💰 রিচার্জ ও পেমেন্ট</button>
+          <button id="atab-services" class="admin-tab" onclick="openAdminTab('services')" data-i18n="admSvcNav">🛠️ সার্ভিস ও ফটো এডিট</button>
+          <button id="atab-settings" class="admin-tab" onclick="openAdminTab('settings')" data-i18n="admSetNav">⚙️ সাইট, হেডিং ও কাজ বন্ধ/চালু</button>
         </div>
 
         <div id="asec-orders" class="panel">
           <div class="app-top" style="margin-bottom:12px">
-            <h3 style="margin:0">সকল গ্রাহকের আবেদন ও ফাইল ডেলিভারি</h3>
+            <h3 style="margin:0" data-i18n="admOrdersTitle">সকল গ্রাহকের আবেদন ও ফাইল ডেলিভারি</h3>
             <button class="light btn-sm" onclick="loadAllAdmin()">Refresh</button>
           </div>
           <div class="row2">
-            <input id="appSearch" placeholder="নাম, মোবাইল, WhatsApp বা সার্ভিস দিয়ে খুঁজুন..." oninput="renderAdminApps()" style="margin:0">
+            <input id="appSearch" data-i18n-ph="phAdmSearch" placeholder="নাম, মোবাইল, WhatsApp বা সার্ভিস দিয়ে খুঁজুন..." oninput="renderAdminApps()" style="margin:0">
             <select id="appFilter" onchange="renderAdminApps()" style="margin:0">
               <option value="">সব স্ট্যাটাস</option><option>নতুন</option><option>প্রক্রিয়াধীন</option><option>সম্পন্ন</option><option>বাতিল</option>
             </select>
@@ -1110,10 +1105,10 @@
     </nav>
 
     <nav id="adminBottomNav" class="bottom-nav hidden" style="grid-template-columns:repeat(4,1fr)">
-      <button id="abn-orders" class="bnav-btn active" onclick="openAdminTab('orders')">📋<span>আবেদন</span></button>
-      <button id="abn-payments" class="bnav-btn" onclick="openAdminTab('payments')">💰<span>পেমেন্ট</span></button>
-      <button id="abn-services" class="bnav-btn" onclick="openAdminTab('services')">🛠️<span>সার্ভিস</span></button>
-      <button id="abn-settings" class="bnav-btn" onclick="openAdminTab('settings')">⚙️<span>সেটিংস</span></button>
+      <button id="abn-orders" class="bnav-btn active" onclick="openAdminTab('orders')">📋<span data-i18n="navApply">আবেদন</span></button>
+      <button id="abn-payments" class="bnav-btn" onclick="openAdminTab('payments')">💰<span data-i18n="abPay">পেমেন্ট</span></button>
+      <button id="abn-services" class="bnav-btn" onclick="openAdminTab('services')">🛠️<span data-i18n="navSvc">সার্ভিস</span></button>
+      <button id="abn-settings" class="bnav-btn" onclick="openAdminTab('settings')">⚙️<span data-i18n="abSet">সেটিংস</span></button>
     </nav>
   </div>
 
@@ -1131,7 +1126,7 @@
   <div id="noticeModal" class="modal-bg hidden" onclick="if(event.target===this)this.classList.add('hidden')">
     <div class="modal-box">
       <div class="app-top" style="margin-bottom:12px">
-        <span class="notice-badge"><span class="pulse-dot"></span> 📢 Notice</span>
+        <span class="notice-badge"><span class="pulse-dot"></span> 📢 <span data-i18n="noticeModalTitle">জরুরি নোটিশ</span></span>
         <button class="icon-btn" style="width:34px;height:34px" onclick="noticeModal.classList.add('hidden')">✕</button>
       </div>
       <div id="fullNoticeBody" style="font-size:15px;line-height:1.7"></div>
@@ -1142,18 +1137,18 @@
   <div id="installModal" class="modal-bg hidden" onclick="if(event.target===this)this.classList.add('hidden')">
     <div class="modal-box">
       <div class="app-top" style="margin-bottom:10px">
-        <h3 style="margin:0">📲 অ্যাপ ইনস্টল গাইড</h3>
+        <h3 style="margin:0" data-i18n="installGuideTitle">📲 অ্যাপ ইনস্টল গাইড</h3>
         <button class="icon-btn" style="width:34px;height:34px" onclick="installModal.classList.add('hidden')">✕</button>
       </div>
-      <div class="os-step"><b>🤖 Android (Chrome):</b> ⋮ → <b>Install app</b> / <b>Add to Home screen</b>।</div>
-      <div class="os-step"><b>🍎 iPhone (Safari):</b> Share (⬆️) → <b>Add to Home Screen</b>।</div>
-      <div class="os-step"><b>💻 PC (Chrome / Edge):</b> Address bar-এ <b>Install (⊕)</b> আইকন।</div>
+      <div class="os-step" data-i18n="osAndroid">🤖 Android (Chrome): ⋮ → Install app / Add to Home screen।</div>
+      <div class="os-step" data-i18n="osIos">🍎 iPhone (Safari): Share (⬆️) → Add to Home Screen।</div>
+      <div class="os-step" data-i18n="osPc">💻 PC (Chrome / Edge): Address bar-এ Install (⊕) আইকন।</div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // ==================== LANGUAGE (BANGLA / ENGLISH) ====================
+    // ==================== COMPLETE BANGLA <-> ENGLISH TRANSLATION ====================
     const LANG_DICT = {
       bn: {
         ls1t: 'নিরাপদ অ্যাক্সেস', ls1s: 'এনক্রিপ্টেড লগইন সেশন',
@@ -1167,12 +1162,17 @@
         yourName: 'আপনার নাম', mobileLbl: 'মোবাইল', emailOnlyLbl: 'ইমেইল',
         pwMinLbl: 'পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)', registerBtn: 'Register করুন',
         haveAccount: 'আগে থেকেই একাউন্ট আছে?', installBtn: '📲 অ্যাপ ইনস্টল করুন (Android · iOS · PC)',
+        signupClosedMsg: 'নতুন একাউন্ট খোলা বন্ধ আছে। যোগাযোগ করুন:',
         menuDash: '🏠 ড্যাশবোর্ড', menuRech: '💳 ব্যালেন্স রিচার্জ', menuHist: '🕒 কাজের ও রিচার্জ হিস্টোরি',
         menuColor: '🎨 কাস্টম কালার সেটিংস', menuSiteEdit: '⚙️ সাইট ও হেডিং এডিট',
         menuInstall: '📲 অ্যাপ ইনস্টল', menuLogout: '🚪 লগআউট', rechNow: '💳 রিচার্জ করুন',
         autoSvc: '⚡ অটো সার্ভিস', orderSvc: '📚 অর্ডার সার্ভিস', otherSvc: '🪪 সনদ ও অন্যান্য সার্ভিস',
         accountSec: 'অ্যাকাউন্ট', newOrderBtn: '📝 নতুন আবেদন / ফাইল অর্ডার', workHist: '🕒 কাজের হিস্টোরি',
         adminSupport: '💬 এডমিন কনটাক্ট (সাপোর্ট)', supportMail: '✉️ সাপোর্ট ইমেইল',
+        readyThemes: 'রেডিমেড কালার থিম (১-ক্লিক)', pickCustomColors: 'নিজের মতো কাস্টম কালার বেছে নিন',
+        cpPrimary: 'প্রাইমারি কালার', cpSecondary: 'সেকেন্ডারি / হিরো', cpNav: 'নেভবার', cpSidebar: 'সাইডবার',
+        cpPage: 'পেজ ব্যাকগ্রাউন্ড', cpCard: 'কার্ড ব্যাকগ্রাউন্ড', cpText: 'টেক্সট কালার', cpAuto: 'অটো বাটন', cpOrder: 'অর্ডার বাটন',
+        resetDef: 'ডিফল্ট রিসেট', saveAll: 'সবার জন্য সেভ করুন',
         stdUser: 'সাধারণ ইউজার', plusRech: '+ রিচার্জ করুন', addBalBtn: '⚡ ব্যালেন্স অ্যাড করুন',
         todayWork: 'আজকের কাজ', spendLbl: 'খরচ', totalWork: 'মোট কাজ', doneLbl: 'সম্পন্ন',
         statusLbl: 'স্ট্যাটাস', activeLbl: 'সক্রিয়', rechLbl: 'রিচার্জ',
@@ -1191,7 +1191,17 @@
         balRechTitle: 'ব্যালেন্স রিচার্জ', quickAmt: 'দ্রুত অ্যামাউন্ট বাছাই করুন', amtLbl: 'টাকার পরিমাণ (৳)',
         sendRechReq: 'রিচার্জ রিকোয়েস্ট পাঠান', workHistTitle: 'কাজের হিস্টোরি ও ডেলিভারি ফাইল',
         rechHistTitle: 'রিচার্জ হিস্টোরি', navHome: 'হোম', navSvc: 'সার্ভিস', navApply: 'আবেদন',
-        navHist: 'হিস্টোরি', navRech: 'রিচার্জ', okBtn: 'ঠিক আছে'
+        navHist: 'হিস্টোরি', navRech: 'রিচার্জ', okBtn: 'ঠিক আছে', abPay: 'পেমেন্ট', abSet: 'সেটিংস',
+        admOrdersNav: '📋 আবেদন ও ফাইল ডেলিভারি', admPayNav: '💰 রিচার্জ ও পেমেন্ট',
+        admSvcNav: '🛠️ সার্ভিস ও ফটো এডিট', admSetNav: '⚙️ সাইট, হেডিং ও কাজ বন্ধ/চালু',
+        admPillSub: 'ফাইল ডেলিভারি + ফুল CMS', admTotalApp: 'মোট আবেদন', admOpenApp: 'নতুন / চলমান',
+        admOrdersTitle: 'সকল গ্রাহকের আবেদন ও ফাইল ডেলিভারি',
+        noticeModalTitle: 'জরুরি নোটিশ', installGuideTitle: '📲 অ্যাপ ইনস্টল গাইড',
+        osAndroid: '🤖 Android (Chrome): ⋮ → Install app / Add to Home screen।',
+        osIos: '🍎 iPhone (Safari): Share (⬆️) → Add to Home Screen।',
+        osPc: '💻 PC (Chrome / Edge): Address bar-এ Install (⊕) আইকন।',
+        phFullName: 'আপনার পূর্ণ নাম', phOrderDetails: 'সেবা সংক্রান্ত প্রয়োজনীয় তথ্য লিখুন...',
+        phAdmSearch: 'নাম, মোবাইল, WhatsApp বা সার্ভিস দিয়ে খুঁজুন...'
       },
       en: {
         ls1t: 'Secure Access', ls1s: 'Encrypted Login Session',
@@ -1205,12 +1215,17 @@
         yourName: 'Your Name', mobileLbl: 'Mobile', emailOnlyLbl: 'Email',
         pwMinLbl: 'Password (min 8 chars)', registerBtn: 'Register',
         haveAccount: 'Already have an account?', installBtn: '📲 Install App (Android · iOS · PC)',
+        signupClosedMsg: 'New account registration is currently closed. Contact:',
         menuDash: '🏠 Dashboard', menuRech: '💳 Balance Recharge', menuHist: '🕒 Work & Recharge History',
         menuColor: '🎨 Custom Color Settings', menuSiteEdit: '⚙️ Site & Headings Editor',
         menuInstall: '📲 Install App', menuLogout: '🚪 Logout', rechNow: '💳 Recharge Now',
         autoSvc: '⚡ Auto Services', orderSvc: '📚 Order Services', otherSvc: '🪪 Certificates & Others',
         accountSec: 'Account', newOrderBtn: '📝 New Order / File Work', workHist: '🕒 Work History',
         adminSupport: '💬 Admin Support', supportMail: '✉️ Support Email',
+        readyThemes: 'Ready-made Themes (1-Click)', pickCustomColors: 'Pick Custom Colors',
+        cpPrimary: 'Primary Color', cpSecondary: 'Secondary / Hero', cpNav: 'Navbar Bg', cpSidebar: 'Sidebar Bg',
+        cpPage: 'Page Background', cpCard: 'Card Background', cpText: 'Text Color', cpAuto: 'Auto Button', cpOrder: 'Order Button',
+        resetDef: 'Reset Default', saveAll: 'Save for Everyone',
         stdUser: 'Standard User', plusRech: '+ Recharge', addBalBtn: '⚡ Add Balance',
         todayWork: "Today's Work", spendLbl: 'Spend', totalWork: 'Total Work', doneLbl: 'Completed',
         statusLbl: 'Status', activeLbl: 'Active', rechLbl: 'Recharge',
@@ -1229,22 +1244,117 @@
         balRechTitle: 'Balance Recharge', quickAmt: 'Quick Select Amount', amtLbl: 'Amount (৳)',
         sendRechReq: 'Send Recharge Request', workHistTitle: 'Work History & Delivered Files',
         rechHistTitle: 'Recharge History', navHome: 'Home', navSvc: 'Services', navApply: 'Order',
-        navHist: 'History', navRech: 'Recharge', okBtn: 'OK'
+        navHist: 'History', navRech: 'Recharge', okBtn: 'OK', abPay: 'Payment', abSet: 'Settings',
+        admOrdersNav: '📋 Orders & File Delivery', admPayNav: '💰 Recharge & Balance',
+        admSvcNav: '🛠️ Services & Photos', admSetNav: '⚙️ Site, Headings & Work Status',
+        admPillSub: 'File Delivery + Full CMS', admTotalApp: 'Total Orders', admOpenApp: 'New / Active',
+        admOrdersTitle: 'All Customer Orders & File Delivery',
+        noticeModalTitle: 'Important Notice', installGuideTitle: '📲 App Install Guide',
+        osAndroid: '🤖 Android (Chrome): Tap ⋮ → Install app or Add to Home screen.',
+        osIos: '🍎 iPhone (Safari): Tap Share (⬆️) → Add to Home Screen.',
+        osPc: '💻 PC (Chrome / Edge): Click Install (⊕) in the address bar.',
+        phFullName: 'Your full name', phOrderDetails: 'Write necessary details for your order...',
+        phAdmSearch: 'Search by name, mobile, WhatsApp or service...'
       }
     };
+
+    // DYNAMIC BANGLA -> ENGLISH DICTIONARY (FOR CMS HEADINGS, SERVICES, TAGS, STATUSES)
+    const BN_TO_EN_MAP = {
+      'সিস্টেম সচল': 'System Active',
+      'স্বাগতম! 👋': 'Welcome! 👋',
+      'আপনার অ্যাকাউন্টে সাইন ইন করুন': 'Sign in to your account',
+      'একসাথে সবকিছু সমাধান': 'All Solutions in One Place',
+      'অটো সার্ভিস': 'Auto Services',
+      'ইনস্ট্যান্ট অটো': 'Instant Auto',
+      'অর্ডার সার্ভিস': 'Order Services',
+      'সব অর্ডার': 'All Orders',
+      'সনদ ও অন্যান্য সার্ভিস': 'Certificates & Others',
+      'সার্ভিস সমূহ': 'All Services',
+      'বর্তমান ব্যালেন্স': 'Current Balance',
+      'ড্যাশবোর্ড নোটিশ': 'Dashboard Notice',
+      'কাজ বন্ধ': 'Work Closed',
+      'কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।': 'Options will appear here once work reopens.',
+      'আসসালামু আলাইকুম 🥰': 'Assalamu Alaikum 🥰',
+      'আমাদের সকল অনলাইন সেবা ২৪ ঘণ্টা চালু রয়েছে।': 'All our online services are open 24/7.',
+      'আমাদের সকল অনলাইন সেবা ২৪ ঘণ্টা চালু রয়েছে। সরাসরি সাপোর্ট এবং নতুন সার্ভিস সম্পর্কে জানতে WhatsApp করুন।': 'All our online services are available 24/7. Contact us on WhatsApp for direct support.',
+      'উপরের নাম্বারে Send Money করে Transaction ID লিখে রিকোয়েস্ট পাঠান।': 'Send Money to any number above and submit your Transaction ID.',
+      'উপরের নাম্বারে Send Money করে Transaction ID (TrxID) লিখে রিকোয়েস্ট পাঠান।': 'Send Money to any number above and submit your Transaction ID (TrxID).',
+      'আমরা সরকারি ওয়েবসাইট নই; আবেদনকারীর অনুমতি নিয়ে অনলাইন ফর্ম পূরণে সহায়তা করি। OTP, পাসওয়ার্ড বা পূর্ণ পরিচয়পত্র নম্বর শেয়ার করবেন না।': 'We are not a government website; we assist with online form filling with applicant consent. Never share OTP, passwords, or full NID numbers.',
+      // Statuses & Tags
+      'নতুন': 'New', 'প্রক্রিয়াধীন': 'Processing', 'সম্পন্ন': 'Completed', 'বাতিল': 'Cancelled',
+      'pending': 'Pending', 'approved': 'Approved', 'rejected': 'Rejected',
+      'অটো': 'Auto', 'অর্ডার': 'Order', 'লিস্ট': 'List', 'সনদ': 'Certificate',
+      'সার্ভিস': 'Service', 'শপ': 'Shop', 'কোর্স': 'Course', 'হেল্প': 'Help', 'হিস্টোরি': 'History', 'ফ্রি': 'Free',
+      'ব্যবহারকারী': 'User', 'গ্রাহক': 'Customer', 'অ্যাডমিন ড্যাশবোর্ড': 'Admin Dashboard',
+      // Default Services
+      'সার্ভার কপি': 'Server Copy',
+      'সাইন টু সার্ভার কপি': 'Sign to Server Copy',
+      'Sn to SV লিস্ট': 'Sn to SV List',
+      'টিন সার্টিফিকেট': 'TIN Certificate',
+      'সিগনেচার কপি': 'Signature Copy',
+      'জন্ম নিবন্ধন অটো': 'Birth Reg Auto',
+      'সাইন কপি অর্ডার': 'Sign Copy Order',
+      'আইডি কার্ড অর্ডার': 'ID Card Order',
+      'অর্ডার টেক্স': 'Text Order',
+      'অর্ডার ফাইল': 'File Order',
+      'বায়োমেট্রিক যে কোন সিম': 'Biometric Any SIM',
+      'ভাতা আবেদন কপি': 'Allowance Application Copy',
+      'সুরক্ষা কার্ড তৈরি': 'Surokkha Card Create',
+      'সুরক্ষা কার্ড লিস্ট': 'Surokkha Card List',
+      'ট্রেড লাইসেন্স': 'Trade License',
+      'নাগরিক সনদ': 'Citizen Certificate',
+      'ওয়ারিশ সনদ': 'Heir Certificate',
+      'প্রত্যয়ন সনদ': 'Attestation Certificate',
+      'Certificate সার্ভিস': 'Certificate Service',
+      'CV মেইকার': 'CV Maker',
+      'ডিজিটাল শপ': 'Digital Shop',
+      'ভিডিও ও সার্ভিস': 'Video & Course',
+      'সাপোর্ট সেন্টার': 'Support Center',
+      'কাজের হিস্টোরি': 'Work History',
+      'রিচার্জ হিস্টোরি': 'Recharge History',
+      // Old default service names
+      'নতুন পাসপোর্ট / রিনিউ': 'New Passport / Renewal',
+      'নতুন পাসপোর্ট': 'New Passport',
+      'জাতীয় পরিচয়পত্র সহায়তা': 'NID Correction & Help',
+      'জন্ম ও মৃত্যু নিবন্ধন': 'Birth & Death Registration',
+      'পুলিশ ক্লিয়ারেন্স': 'Police Clearance',
+      'ভিসা ও টিকিট সেবা': 'Visa & Ticket Help',
+      'সিভি ও চাকরির আবেদন': 'CV & Job Application'
+    };
+
+    function tr(txt) {
+      const s = String(txt ?? '');
+      if (currentLang !== 'en') return s;
+      if (BN_TO_EN_MAP[s]) return BN_TO_EN_MAP[s];
+      return s;
+    }
 
     let currentLang = localStorage.getItem('os_lang') || 'bn';
     function setLang(lang) {
       currentLang = lang === 'en' ? 'en' : 'bn';
+      document.documentElement.lang = currentLang;
       try { localStorage.setItem('os_lang', currentLang); } catch (e) {}
       document.querySelectorAll('.lang-bn').forEach(b => b.classList.toggle('active', currentLang === 'bn'));
       document.querySelectorAll('.lang-en').forEach(b => b.classList.toggle('active', currentLang === 'en'));
+
       const dict = LANG_DICT[currentLang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.getAttribute('data-i18n');
         if (dict[k]) el.textContent = dict[k];
       });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const k = el.getAttribute('data-i18n-ph');
+        if (dict[k]) el.placeholder = dict[k];
+      });
+
+      // Translate dynamic sections & lists immediately
+      if (typeof renderPresetButtons === 'function') renderPresetButtons();
+      if (typeof applySettingsUI === 'function') applySettingsUI();
+      if (typeof renderServicesUI === 'function') renderServicesUI();
+      if (typeof updateBalanceUI === 'function') updateBalanceUI();
       if (typeof renderRecentOrdersTable === 'function') renderRecentOrdersTable();
+      if (typeof renderCustomerLists === 'function' && user && !admin) renderCustomerLists();
+      if (typeof renderAdminApps === 'function' && admin) renderAdminApps();
     }
 
     function updateClock() { liveClock.textContent = new Date().toTimeString().slice(0, 8); }
@@ -1281,14 +1391,14 @@
 
     // ==================== THEME & COLOR ENGINE ====================
     const THEME_PRESETS = [
-      { id: 'purple', name: 'ডিফল্ট পার্পল', p: '#6366F1', s: '#7C3AED', auto: '#F97316', order: '#0EA5E9' },
-      { id: 'ocean', name: 'ওশান ব্লু', p: '#0284C7', s: '#2563EB', auto: '#F97316', order: '#0EA5E9' },
-      { id: 'emerald', name: 'এমারেন্ড গ্রিন', p: '#059669', s: '#10B981', auto: '#F59E0B', order: '#0EA5E9' },
-      { id: 'rose', name: 'রয়্যাল রোজ', p: '#E11D48', s: '#DB2777', auto: '#F97316', order: '#8B5CF6' },
-      { id: 'sunset', name: 'সানসেট অরেঞ্জ', p: '#EA580C', s: '#F97316', auto: '#EAB308', order: '#0284C7' },
-      { id: 'teal', name: 'সায়ান টিল', p: '#0D9488', s: '#0891B2', auto: '#F97316', order: '#2563EB' },
-      { id: 'navy', name: 'মিডনাইট নেভি', p: '#1E40AF', s: '#3B82F6', auto: '#F97316', order: '#0EA5E9' },
-      { id: 'gold', name: 'রয়্যাল গোল্ড', p: '#B45309', s: '#D97706', auto: '#EF4444', order: '#0284C7' }
+      { id: 'purple', nameBn: 'ডিফল্ট পার্পল', nameEn: 'Default Purple', p: '#6366F1', s: '#7C3AED', auto: '#F97316', order: '#0EA5E9' },
+      { id: 'ocean', nameBn: 'ওশান ব্লু', nameEn: 'Ocean Blue', p: '#0284C7', s: '#2563EB', auto: '#F97316', order: '#0EA5E9' },
+      { id: 'emerald', nameBn: 'এমারেন্ড গ্রিন', nameEn: 'Emerald Green', p: '#059669', s: '#10B981', auto: '#F59E0B', order: '#0EA5E9' },
+      { id: 'rose', nameBn: 'রয়্যাল রোজ', nameEn: 'Royal Rose', p: '#E11D48', s: '#DB2777', auto: '#F97316', order: '#8B5CF6' },
+      { id: 'sunset', nameBn: 'সানসেট অরেঞ্জ', nameEn: 'Sunset Orange', p: '#EA580C', s: '#F97316', auto: '#EAB308', order: '#0284C7' },
+      { id: 'teal', nameBn: 'সায়ান টিল', nameEn: 'Cyan Teal', p: '#0D9488', s: '#0891B2', auto: '#F97316', order: '#2563EB' },
+      { id: 'navy', nameBn: 'মিডনাইট নেভি', nameEn: 'Midnight Navy', p: '#1E40AF', s: '#3B82F6', auto: '#F97316', order: '#0EA5E9' },
+      { id: 'gold', nameBn: 'রয়্যাল গোল্ড', nameEn: 'Royal Gold', p: '#B45309', s: '#D97706', auto: '#EF4444', order: '#0284C7' }
     ];
     const DEFAULT_COLORS = { primary: '#0284C7', secondary: '#2563EB', nav: '#FFFFFF', sidebar: '#FFFFFF', page: '#F0F7FF', card: '#FFFFFF', text: '#1E293B', auto: '#F97316', order: '#0EA5E9' };
     let activeColors = { ...DEFAULT_COLORS };
@@ -1297,7 +1407,7 @@
     function renderPresetButtons() {
       presetGrid.innerHTML = THEME_PRESETS.map(t => `
         <button type="button" class="preset-btn ${activeColors.primary.toUpperCase() === t.p ? 'active' : ''}" onclick="applyPreset('${t.id}')">
-          <span class="preset-swatch" style="background:linear-gradient(135deg,${t.p},${t.s})"></span><span>${t.name}</span>
+          <span class="preset-swatch" style="background:linear-gradient(135deg,${t.p},${t.s})"></span><span>${currentLang === 'en' ? t.nameEn : t.nameBn}</span>
         </button>`).join('');
     }
     function applyPreset(id) {
@@ -1353,7 +1463,7 @@
 
     const IDLE_MS = 20 * 60 * 1000;
     let lastActiveAt = Date.now();
-    function checkIdle() { if (user && Date.now() - lastActiveAt > IDLE_MS) { logout('অটো-লগআউট হয়েছে।'); return true; } return false; }
+    function checkIdle() { if (user && Date.now() - lastActiveAt > IDLE_MS) { logout(currentLang === 'en' ? 'Auto-logged out for security.' : 'অটো-লগআউট হয়েছে।'); return true; } return false; }
     function touchActivity() { if (user && !checkIdle()) lastActiveAt = Date.now(); }
     ['click', 'keydown', 'touchstart', 'input'].forEach(ev => document.addEventListener(ev, touchActivity, { passive: true }));
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkIdle(); });
@@ -1491,7 +1601,6 @@
       scrollTo(0, 0);
     }
 
-    // ==================== ALL-FILE UPLOAD & DOWNLOAD HELPERS ====================
     function readFileAsDataURL(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1503,7 +1612,7 @@
 
     async function uploadOrderFile(file, prefix) {
       if (!file) return { url: '', name: '' };
-      if (file.size > 5 * 1024 * 1024) throw new Error('ফাইলের সাইজ সর্বোচ্চ 5 MB হতে পারবে।');
+      if (file.size > 5 * 1024 * 1024) throw new Error(currentLang === 'en' ? 'Max file size is 5 MB.' : 'ফাইলের সাইজ সর্বোচ্চ 5 MB হতে পারবে।');
       const cleanName = file.name.replace(/[^\w.\-()\u0980-\u09FF ]+/g, '_');
       const path = `${prefix}/${user.id}_${Date.now()}_${cleanName}`;
       try {
@@ -1513,9 +1622,8 @@
           if (pub?.data?.publicUrl) return { url: pub.data.publicUrl, name: file.name };
         }
       } catch (e) {}
-      // Automatic fallback to Base64 Data URL if storage bucket isn't set up yet
       if (file.size > 2.5 * 1024 * 1024) {
-        throw new Error('২.৫ MB-এর বড় ফাইলের জন্য Supabase-এ Storage bucket SQL রান করুন, অথবা ছোট ফাইল দিন।');
+        throw new Error(currentLang === 'en' ? 'Run Storage bucket SQL for files over 2.5 MB.' : '২.৫ MB-এর বড় ফাইলের জন্য Supabase-এ Storage bucket SQL রান করুন, অথবা ছোট ফাইল দিন।');
       }
       const dataUrl = await readFileAsDataURL(file);
       return { url: dataUrl, name: file.name };
@@ -1538,9 +1646,7 @@
         a.href = bUrl; a.download = name || 'download';
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(bUrl), 4000);
-      } catch (e) {
-        window.open(safe, '_blank');
-      }
+      } catch (e) { window.open(safe, '_blank'); }
     }
 
     function handleImageUpload(fileInput, targetInputId, cb, maxDim = 200) {
@@ -1581,7 +1687,7 @@
       document.title = siteName;
 
       document.querySelectorAll('.site-name-txt').forEach(el => el.textContent = siteName);
-      document.querySelectorAll('.site-tagline-txt').forEach(el => el.textContent = tagline);
+      document.querySelectorAll('.site-tagline-txt').forEach(el => el.textContent = tr(tagline));
 
       const logoUrl = safeUrl(siteSettings.logo_url);
       const initials = siteName.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'OS';
@@ -1593,14 +1699,14 @@
       dashBannerBox.classList.toggle('hidden', !bannerUrl);
       if (bannerUrl) dashBannerImg.src = bannerUrl;
 
-      loginSysTitle.textContent = cms.sys_title;
-      loginPanelBadgeTxt.textContent = cms.panel_badge;
-      loginWelcomeTitle.textContent = cms.login_title;
-      loginWelcomeSub.textContent = cms.login_sub;
-      heroBalLabel.textContent = cms.hero_bal_label;
-      noticeBadgeLabel.textContent = cms.notice_label;
-      authDisclaimerTxt.textContent = cms.disclaimer;
-      footDisclaimer.textContent = cms.disclaimer;
+      loginSysTitle.textContent = tr(cms.sys_title);
+      loginPanelBadgeTxt.textContent = tr(cms.panel_badge);
+      loginWelcomeTitle.textContent = tr(cms.login_title);
+      loginWelcomeSub.textContent = tr(cms.login_sub);
+      heroBalLabel.textContent = tr(cms.hero_bal_label);
+      noticeBadgeLabel.textContent = tr(cms.notice_label);
+      authDisclaimerTxt.textContent = tr(cms.disclaimer);
+      footDisclaimer.textContent = tr(cms.disclaimer);
 
       const waDigits = String(siteSettings.whatsapp || '01577250647').replace(/\D/g, '');
       const waUrl = 'https://wa.me/' + (waDigits.startsWith('88') ? waDigits : '88' + waDigits);
@@ -1611,8 +1717,9 @@
       footContact.textContent = `WhatsApp: ${siteSettings.whatsapp} · ${siteSettings.support_email}`;
 
       const noticeTxt = siteSettings.notice_text || DEFAULT_SETTINGS.notice_text;
-      topNoticeText.textContent = noticeTxt; fullNoticeBody.textContent = noticeTxt;
-      payNoteDisplay.textContent = siteSettings.payment_note;
+      topNoticeText.textContent = tr(noticeTxt);
+      fullNoticeBody.textContent = tr(noticeTxt);
+      payNoteDisplay.textContent = tr(siteSettings.payment_note);
 
       const allowSignup = siteSettings.allow_signup !== false;
       authTabs.classList.toggle('hidden', !allowSignup);
@@ -1630,14 +1737,21 @@
       payNumbersGrid.innerHTML = methods.map(m => `
         <div class="pay-num-card">
           <div><div style="font-size:12px;font-weight:800;color:${m.color}">${m.name}</div><div style="font-size:15px;font-weight:800;margin-top:2px">${esc(m.num)}</div></div>
-          <button type="button" class="light btn-sm" onclick="copyText('${esc(m.num)}')">কপি</button>
-        </div>`).join('') || '<div class="muted">পেমেন্ট নাম্বার সেট করা নেই।</div>';
+          <button type="button" class="light btn-sm" onclick="copyText('${esc(m.num)}')">${currentLang === 'en' ? 'Copy' : 'কপি'}</button>
+        </div>`).join('') || `<div class="muted">${currentLang === 'en' ? 'No payment number set.' : 'পেমেন্ট নাম্বার সেট করা নেই।'}</div>`;
 
-      // Populate Admin Settings Inputs
+      // Update PayMode options
+      if (payMode && payMode.options.length >= 5) {
+        payMode.options[1].textContent = currentLang === 'en' ? 'bKash (Direct Payment + TrxID)' : 'bKash (সরাসরি পেমেন্ট + TrxID)';
+        payMode.options[2].textContent = currentLang === 'en' ? 'Nagad (Direct Payment + TrxID)' : 'Nagad (সরাসরি পেমেন্ট + TrxID)';
+        payMode.options[3].textContent = currentLang === 'en' ? 'Rocket (Direct Payment + TrxID)' : 'Rocket (সরাসরি পেমেন্ট + TrxID)';
+        payMode.options[4].textContent = currentLang === 'en' ? 'Pay Later / After Work' : 'কাজ শেষে / যোগাযোগ করে পেমেন্ট';
+      }
+
+      // Admin settings fields
       stWorkOpen.value = String(cms.work_open !== false);
       stWorkClosedTitle.value = cms.work_closed_title || 'কাজ বন্ধ';
       stWorkClosedSub.value = cms.work_closed_sub || 'কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।';
-
       stSiteName.value = siteName; stTagline.value = tagline;
       stLogoUrl.value = siteSettings.logo_url || ''; stBannerUrl.value = siteSettings.banner_url || '';
       updateBrandThumbs();
@@ -1657,7 +1771,7 @@
       updateWorkStateUI();
     }
 
-    function copyText(txt) { navigator.clipboard?.writeText(txt); showMsg('নাম্বার কপি হয়েছে: ' + txt, 'success'); }
+    function copyText(txt) { navigator.clipboard?.writeText(txt); showMsg((currentLang === 'en' ? 'Copied: ' : 'নাম্বার কপি হয়েছে: ') + txt, 'success'); }
 
     const SOFT_BG = ['#FEF3C7', '#EDE9FE', '#FCE7F3', '#E0F2FE', '#DCFCE7', '#FFEDD5', '#CCFBF1', '#E0E7FF'];
 
@@ -1667,9 +1781,9 @@
       const globalOpen = cms.work_open !== false;
 
       const groups = [
-        { key: 'auto', title: cms.cat_auto_title, badge: cms.cat_auto_badge, ico: '⚡', cls: '' },
-        { key: 'order', title: cms.cat_order_title, badge: cms.cat_order_badge, ico: '📚', cls: 'order' },
-        { key: 'other', title: cms.cat_other_title, badge: cms.cat_other_badge, ico: '🪪', cls: 'other' }
+        { key: 'auto', title: tr(cms.cat_auto_title), badge: tr(cms.cat_auto_badge), ico: '⚡', cls: '' },
+        { key: 'order', title: tr(cms.cat_order_title), badge: tr(cms.cat_order_badge), ico: '📚', cls: 'order' },
+        { key: 'other', title: tr(cms.cat_other_title), badge: tr(cms.cat_other_badge), ico: '🪪', cls: 'other' }
       ];
 
       const sectionsHtml = groups.map(g => {
@@ -1679,7 +1793,7 @@
           const globalIdx = activeServices.indexOf(s);
           const img = safeUrl(s.image_url);
           const bg = SOFT_BG[idx % SOFT_BG.length];
-          const pillText = Number(s.price) > 0 ? `৳ ${Number(s.price)}` : (s.tag || 'সার্ভিস');
+          const pillText = Number(s.price) > 0 ? `৳ ${Number(s.price)}` : tr(s.tag || 'সার্ভিস');
           const isClosed = !globalOpen || s.work_status === 'closed';
           return `
             <div class="svc-card" onclick="handleServiceClick(${globalIdx})">
@@ -1687,7 +1801,7 @@
               <div class="svc-card-icon" style="background:${bg}">
                 ${img ? `<img src="${img}" alt="${esc(s.name)}">` : esc(s.icon || '🌐')}
               </div>
-              <div class="svc-card-title">${esc(s.name)}</div>
+              <div class="svc-card-title">${esc(tr(s.name))}</div>
               <div class="svc-card-price">${esc(pillText)}</div>
             </div>`;
         }).join('');
@@ -1700,22 +1814,24 @@
           <div class="svc-grid">${cards}</div>`;
       }).join('');
 
-      dashServicesSections.innerHTML = sectionsHtml || '<div class="panel muted">কোনো সক্রিয় সার্ভিস নেই।</div>';
-      allServicesSections.innerHTML = sectionsHtml || '<div class="panel muted">কোনো সক্রিয় সার্ভিস নেই।</div>';
+      dashServicesSections.innerHTML = sectionsHtml || `<div class="panel muted">${currentLang === 'en' ? 'No active services.' : 'কোনো সক্রিয় সার্ভিস নেই।'}</div>`;
+      allServicesSections.innerHTML = sectionsHtml || `<div class="panel muted">${currentLang === 'en' ? 'No active services.' : 'কোনো সক্রিয় সার্ভিস নেই।'}</div>`;
 
       ['auto', 'order', 'other'].forEach(k => {
         const list = activeServices.filter(s => (s.category || 'auto') === k);
         document.getElementById('dsub-' + k).innerHTML = list.map(s => {
           const gIdx = activeServices.indexOf(s);
           return `<button type="button" class="drawer-subitem" onclick="handleServiceClick(${gIdx});toggleDrawer(false)">
-            <span>${esc(s.icon || '🌐')} ${esc(s.name)}</span>
-            <span>${Number(s.price) > 0 ? '৳' + s.price : esc(s.tag || '')}</span></button>`;
-        }).join('') || '<div class="muted" style="padding:4px">খালি</div>';
+            <span>${esc(s.icon || '🌐')} ${esc(tr(s.name))}</span>
+            <span>${Number(s.price) > 0 ? '৳' + s.price : esc(tr(s.tag || ''))}</span></button>`;
+        }).join('') || `<div class="muted" style="padding:4px">${currentLang === 'en' ? 'Empty' : 'খালি'}</div>`;
       });
 
+      const prevVal = cs.value;
       const applyable = activeServices.filter(s => !s.action_type || s.action_type === 'apply');
-      cs.innerHTML = '<option value="">' + (currentLang === 'en' ? 'Select' : 'নির্বাচন করুন') + '</option>' + applyable.map(s => `
-        <option value="${esc(s.name)}">${esc(s.name)} (${Number(s.price) > 0 ? '৳ ' + s.price : 'ফ্রি'})</option>`).join('');
+      cs.innerHTML = '<option value="">' + (currentLang === 'en' ? 'Select Service' : 'নির্বাচন করুন') + '</option>' + applyable.map(s => `
+        <option value="${esc(s.name)}">${esc(tr(s.name))} (${Number(s.price) > 0 ? '৳ ' + s.price : (currentLang === 'en' ? 'Free' : 'ফ্রি')})</option>`).join('');
+      if (prevVal) cs.value = prevVal;
 
       adminServiceList.innerHTML = servicesList.map((s, i) => {
         const img = safeUrl(s.image_url);
@@ -1725,9 +1841,9 @@
               <div style="display:flex;align-items:center;gap:10px">
                 <div class="img-preview-thumb" style="width:42px;height:42px">${img ? `<img src="${img}">` : esc(s.icon || '🌐')}</div>
                 <div>
-                  <b>${esc(s.name)}</b>
+                  <b>${esc(tr(s.name))}</b>
                   <span class="status-chip">${esc(s.category || 'auto')}</span>
-                  <span class="status-chip ${s.work_status === 'closed' ? 'cancel' : 'done'}">${s.work_status === 'closed' ? 'কাজ বন্ধ' : 'কাজ চালু'}</span>
+                  <span class="status-chip ${s.work_status === 'closed' ? 'cancel' : 'done'}">${s.work_status === 'closed' ? (currentLang === 'en' ? 'Closed' : 'কাজ বন্ধ') : (currentLang === 'en' ? 'Open' : 'কাজ চালু')}</span>
                   <div class="muted">${esc(s.description)} · <b>৳ ${Number(s.price || 0)}</b></div>
                 </div>
               </div>
@@ -1756,10 +1872,9 @@
       const isClosed = cms.work_open === false || (svc && svc.work_status === 'closed');
       workClosedBox.classList.toggle('hidden', !isClosed);
       applyForm.classList.toggle('hidden', isClosed);
-      workClosedHeading.textContent = currentLang === 'en' ? 'Work Closed' : (cms.work_closed_title || 'কাজ বন্ধ');
-      workClosedDesc.textContent = currentLang === 'en' ? 'Options will appear here when work reopens.' : (cms.work_closed_sub || 'কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।');
-      if (svc) workCardTitle.textContent = svc.name;
-      else workCardTitle.textContent = LANG_DICT[currentLang].fileSvcOrder;
+      workClosedHeading.textContent = tr(cms.work_closed_title || 'কাজ বন্ধ');
+      workClosedDesc.textContent = tr(cms.work_closed_sub || 'কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।');
+      workCardTitle.textContent = svc ? tr(svc.name) : LANG_DICT[currentLang].fileSvcOrder;
     }
 
     function onServiceChange() {
@@ -1774,7 +1889,9 @@
       directPayFields.classList.toggle('hidden', !isDirect);
       if (isDirect) {
         const num = siteSettings[mode] || siteSettings.whatsapp;
-        directPayHint.innerHTML = `<b>${mode.toUpperCase()}</b>: <b>${esc(num)}</b> — টাকা পাঠিয়ে নাম্বার ও TrxID দিন।`;
+        directPayHint.innerHTML = currentLang === 'en'
+          ? `<b>${mode.toUpperCase()}</b>: <b>${esc(num)}</b> — Send payment and enter Sender Number & TrxID.`
+          : `<b>${mode.toUpperCase()}</b>: <b>${esc(num)}</b> — টাকা পাঠিয়ে নাম্বার ও TrxID দিন।`;
       }
     }
 
@@ -1798,19 +1915,19 @@
     }
 
     if (!window.supabase || !window.supabase.createClient) {
-      authConfig.classList.remove('hidden'); authConfig.textContent = 'Supabase SDK লোড হয়নি।';
+      authConfig.classList.remove('hidden'); authConfig.textContent = 'Supabase SDK failed to load.';
     } else if (SUPABASE_URL.startsWith('https://') && KEY.length > 30) {
       db = window.supabase.createClient(SUPABASE_URL, KEY, { auth: { storage: smartStorage, persistSession: true, autoRefreshToken: true } });
       loadSharedConfig();
       db.auth.getSession().then(r => { if (r.data.session) start(r.data.session.user); })
-        .catch(e => showAuthMsg('Supabase সংযোগ ব্যর্থ: ' + e.message, 'error'));
+        .catch(e => showAuthMsg('Supabase connection failed: ' + e.message, 'error'));
     }
 
-    applySettingsUI(); renderServicesUI(); setLang(currentLang);
+    setLang(currentLang);
 
     login.onsubmit = async e => {
       e.preventDefault();
-      if (!db) return showAuthMsg('Supabase সংযোগ সেটআপ হয়নি।', 'error');
+      if (!db) return showAuthMsg('Supabase not configured.', 'error');
       try { localStorage.setItem('os_remember', rememberChk.checked ? '1' : '0'); } catch (ex) {}
       let r = await db.auth.signInWithPassword({ email: le.value, password: lp.value });
       if (r.error) return showAuthMsg(r.error.message, 'error');
@@ -1819,21 +1936,21 @@
 
     signup.onsubmit = async e => {
       e.preventDefault();
-      if (!db) return showAuthMsg('Supabase সংযোগ সেটআপ হয়নি।', 'error');
-      if (siteSettings.allow_signup === false) return showAuthMsg('রেজিস্ট্রেশন বন্ধ আছে।', 'error');
+      if (!db) return showAuthMsg('Supabase not configured.', 'error');
+      if (siteSettings.allow_signup === false) return showAuthMsg(currentLang === 'en' ? 'Registration is closed.' : 'রেজিস্ট্রেশন বন্ধ আছে।', 'error');
       let r = await db.auth.signUp({ email: se.value, password: sw.value, options: { data: { full_name: sn.value, phone: sp.value } } });
       if (r.error) return showAuthMsg(r.error.message, 'error');
-      showAuthMsg('Registration সফল। Inbox চেক করে ইমেইল confirm করুন।', 'success');
+      showAuthMsg(currentLang === 'en' ? 'Registration successful! Check inbox to confirm email.' : 'Registration সফল। Inbox চেক করে ইমেইল confirm করুন।', 'success');
       signup.reset(); switchAuth('login');
     };
 
     async function forgotPassword() {
       if (!db) return;
       const email = le.value.trim();
-      if (!email) return showAuthMsg('আগে ইমেইল বক্সে আপনার ইমেইল লিখুন।');
+      if (!email) return showAuthMsg(currentLang === 'en' ? 'Enter your email first.' : 'আগে ইমেইল বক্সে আপনার ইমেইল লিখুন।');
       const r = await db.auth.resetPasswordForEmail(email);
       if (r.error) return showAuthMsg(r.error.message, 'error');
-      showAuthMsg('পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।', 'success');
+      showAuthMsg(currentLang === 'en' ? 'Password reset link sent to your email.' : 'পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।', 'success');
     }
 
     async function start(u) {
@@ -1873,18 +1990,23 @@
           sessionStorage.setItem('os_popup_seen', '1');
           const online = cms.admin_online !== false;
           asCircle.textContent = online ? '✓' : '✕'; asCircle.classList.toggle('offline', !online);
-          asTitle.textContent = 'এডমিন স্ট্যাটাস: ' + (online ? 'অনলাইন' : 'অফলাইন');
-          asGreet.textContent = cms.popup_greet || 'আসসালামু আলাইকুম 🥰';
+          asTitle.textContent = currentLang === 'en'
+            ? ('Admin Status: ' + (online ? 'Online' : 'Offline'))
+            : ('এডমিন স্ট্যাটাস: ' + (online ? 'অনলাইন' : 'অফলাইন'));
+          asGreet.textContent = tr(cms.popup_greet || 'আসসালামু আলাইকুম 🥰');
           adminStatusModal.classList.remove('hidden');
         }
       }
+      setLang(currentLang);
     }
 
     function updateBalanceUI() {
       const bStr = userBalance.toFixed(2);
       topBalVal.textContent = bStr; heroBalVal.textContent = userBalance.toFixed(0);
       lowBalWarn.classList.toggle('hidden', userBalance >= 20);
-      payMode.options[0].textContent = `${currentLang === 'en' ? 'Wallet Balance' : 'ওয়ালেট ব্যালেন্স থেকে'} (৳ ${bStr})`;
+      if (payMode && payMode.options.length > 0) {
+        payMode.options[0].textContent = `${currentLang === 'en' ? 'Wallet Balance' : 'ওয়ালেট ব্যালেন্স থেকে'} (৳ ${bStr})`;
+      }
     }
 
     async function logout(reasonMsg) {
@@ -1892,7 +2014,7 @@
       try { localStorage.removeItem('os_remember'); sessionStorage.removeItem('os_popup_seen'); } catch (e) {}
       user = null; admin = false; userBalance = 0; clearAlerts();
       appShell.classList.add('hidden'); authGate.classList.remove('hidden'); document.body.classList.remove('logged-in');
-      showAuthMsg(reasonMsg || 'Logout সফল।', reasonMsg ? '' : 'success');
+      showAuthMsg(reasonMsg || (currentLang === 'en' ? 'Logged out successfully.' : 'Logout সফল।'), reasonMsg ? '' : 'success');
     }
 
     function renderRecentOrdersTable() {
@@ -1903,18 +2025,49 @@
         return `
           <div class="recent-bar-row">
             <span>${idx + 1}</span>
-            <span style="font-weight:700">${esc(a.service)}</span>
+            <span style="font-weight:700">${esc(tr(a.service))}</span>
             <span class="muted" style="font-size:11px;word-break:break-word">${esc(a.details || '').slice(0, 45)}</span>
-            <span><span class="status-chip ${cls}">${esc(a.status)}</span></span>
+            <span><span class="status-chip ${cls}">${esc(tr(a.status))}</span></span>
             <span>
               ${hasAdminFile
                 ? `<button type="button" class="green btn-sm" onclick="downloadAnyFile('${esc(a.admin_file_url)}','${esc(a.admin_file_name || 'delivered_file')}')">⬇️ ${currentLang === 'en' ? 'Download' : 'ডাউনলোড'}</button>`
                 : `<span class="muted">—</span>`}
             </span>
             <span><b>৳${Number(a.amount || 0)}</b></span>
-            <span class="muted" style="font-size:11px">${new Date(a.created_at).toLocaleDateString('bn-BD')}</span>
+            <span class="muted" style="font-size:11px">${new Date(a.created_at).toLocaleDateString(currentLang === 'en' ? 'en-US' : 'bn-BD')}</span>
           </div>`;
       }).join('') || `<div class="muted" style="text-align:center;padding:18px">${currentLang === 'en' ? 'No orders yet.' : 'এখনো কোনো অর্ডার নেই।'}</div>`;
+    }
+
+    function renderCustomerLists() {
+      const dateLoc = currentLang === 'en' ? 'en-US' : 'bn-BD';
+      mineApps.innerHTML = myAppsCache.map(a => {
+        const cls = a.status === 'সম্পন্ন' ? 'done' : (a.status === 'বাতিল' ? 'cancel' : '');
+        const hasAdminFile = !!safeFileUrl(a.admin_file_url);
+        const hasCustFile = !!safeFileUrl(a.customer_file_url);
+        return `
+          <div class="app-card">
+            <div class="app-top"><b>${esc(tr(a.service))}</b><span class="status-chip ${cls}">${esc(tr(a.status))}</span></div>
+            <div class="muted" style="margin-top:6px">
+              ${Number(a.amount) > 0 ? `${currentLang === 'en' ? 'Fee' : 'ফি'}: ৳${a.amount} (${esc(a.payment_method || '')}) · ` : ''}
+              ${new Date(a.created_at).toLocaleString(dateLoc)}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              ${hasCustFile ? `<button type="button" class="light btn-sm" onclick="downloadAnyFile('${esc(a.customer_file_url)}','${esc(a.customer_file_name || 'my_file')}')">📎 ${currentLang === 'en' ? 'Your File' : 'আপনার ফাইল'}: ${esc(a.customer_file_name || 'File')}</button>` : ''}
+              ${hasAdminFile ? `<button type="button" class="green btn-sm" onclick="downloadAnyFile('${esc(a.admin_file_url)}','${esc(a.admin_file_name || 'completed_file')}')">⬇️ ${currentLang === 'en' ? 'Download Delivered File' : 'ডেলিভারি ফাইল ডাউনলোড'} (${esc(a.admin_file_name || 'File')})</button>` : ''}
+            </div>
+            ${a.admin_note ? `<div class="notice success" style="margin:8px 0 0;padding:8px 10px">${currentLang === 'en' ? 'Admin Note' : 'অ্যাডমিন নোট'}: ${esc(a.admin_note)}</div>` : ''}
+          </div>`;
+      }).join('') || `<div class="muted">${currentLang === 'en' ? 'No orders yet.' : 'এখনো কোনো আবেদন নেই।'}</div>`;
+
+      mineRecharges.innerHTML = myRechargesCache.map(r => {
+        const cls = r.status === 'approved' ? 'done' : (r.status === 'rejected' ? 'cancel' : 'pending');
+        return `
+          <div class="app-card">
+            <div class="app-top"><b>৳ ${Number(r.amount).toFixed(2)} — ${esc(r.method)}</b><span class="status-chip ${cls}">${esc(tr(r.status))}</span></div>
+            <div class="muted" style="margin-top:5px">${currentLang === 'en' ? 'Number' : 'নাম্বার'}: ${esc(r.sender_number)} · TrxID: ${esc(r.trx_id)}</div>
+          </div>`;
+      }).join('') || `<div class="muted">${currentLang === 'en' ? 'No recharge history yet.' : 'এখনো কোনো রিচার্জ নেই।'}</div>`;
     }
 
     async function loadCustomerData() {
@@ -1942,37 +2095,9 @@
       sumTotalRechAmt.textContent = totalRechAmt; sumTotalSpend.textContent = totalSpend;
 
       renderRecentOrdersTable();
-
-      mineApps.innerHTML = myAppsCache.map(a => {
-        const cls = a.status === 'সম্পন্ন' ? 'done' : (a.status === 'বাতিল' ? 'cancel' : '');
-        const hasAdminFile = !!safeFileUrl(a.admin_file_url);
-        const hasCustFile = !!safeFileUrl(a.customer_file_url);
-        return `
-          <div class="app-card">
-            <div class="app-top"><b>${esc(a.service)}</b><span class="status-chip ${cls}">${esc(a.status)}</span></div>
-            <div class="muted" style="margin-top:6px">
-              ${Number(a.amount) > 0 ? `ফি: ৳${a.amount} (${esc(a.payment_method || '')}) · ` : ''}
-              ${new Date(a.created_at).toLocaleString('bn-BD')}
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-              ${hasCustFile ? `<button type="button" class="light btn-sm" onclick="downloadAnyFile('${esc(a.customer_file_url)}','${esc(a.customer_file_name || 'my_file')}')">📎 আপনার ফাইল: ${esc(a.customer_file_name || 'File')}</button>` : ''}
-              ${hasAdminFile ? `<button type="button" class="green btn-sm" onclick="downloadAnyFile('${esc(a.admin_file_url)}','${esc(a.admin_file_name || 'completed_file')}')">⬇️ ডেলিভারি ফাইল ডাউনলোড (${esc(a.admin_file_name || 'File')})</button>` : ''}
-            </div>
-            ${a.admin_note ? `<div class="notice success" style="margin:8px 0 0;padding:8px 10px">অ্যাডমিন নোট: ${esc(a.admin_note)}</div>` : ''}
-          </div>`;
-      }).join('') || '<div class="muted">এখনো কোনো আবেদন নেই।</div>';
-
-      mineRecharges.innerHTML = myRechargesCache.map(r => {
-        const cls = r.status === 'approved' ? 'done' : (r.status === 'rejected' ? 'cancel' : 'pending');
-        return `
-          <div class="app-card">
-            <div class="app-top"><b>৳ ${Number(r.amount).toFixed(2)} — ${esc(r.method)}</b><span class="status-chip ${cls}">${esc(r.status)}</span></div>
-            <div class="muted" style="margin-top:5px">নাম্বার: ${esc(r.sender_number)} · TrxID: ${esc(r.trx_id)}</div>
-          </div>`;
-      }).join('') || '<div class="muted">এখনো কোনো রিচার্জ নেই।</div>';
+      renderCustomerLists();
     }
 
-    // ==================== CUSTOMER SUBMIT ORDER + FILE + WA/EMAIL ====================
     applyForm.onsubmit = async e => {
       e.preventDefault();
       const svc = servicesList.find(s => s.name === cs.value);
@@ -1980,10 +2105,10 @@
       const mode = payMode.value;
 
       if (mode === 'wallet' && price > 0 && userBalance < price) {
-        return showMsg(`আপনার ওয়ালেট ব্যালেন্স অপর্যাপ্ত (প্রয়োজন ৳${price})।`, 'error');
+        return showMsg(currentLang === 'en' ? `Insufficient wallet balance (need ৳${price}).` : `আপনার ওয়ালেট ব্যালেন্স অপর্যাপ্ত (প্রয়োজন ৳${price})।`, 'error');
       }
       if (['bkash', 'nagad', 'rocket'].includes(mode) && (!ordSender.value.trim() || !ordTrx.value.trim())) {
-        return showMsg('পেমেন্ট নাম্বার ও TrxID লিখুন।', 'error');
+        return showMsg(currentLang === 'en' ? 'Enter sender number and TrxID.' : 'পেমেন্ট নাম্বার ও TrxID লিখুন।', 'error');
       }
 
       submitOrderBtn.disabled = true;
@@ -1991,9 +2116,7 @@
 
       try {
         let custFile = { url: '', name: '' };
-        if (cFile.files && cFile.files[0]) {
-          custFile = await uploadOrderFile(cFile.files[0], 'customer');
-        }
+        if (cFile.files && cFile.files[0]) custFile = await uploadOrderFile(cFile.files[0], 'customer');
 
         const extraFields = {
           customer_whatsapp: cwa.value.trim(),
@@ -2008,14 +2131,11 @@
             p_details: cd.value, p_amount: price, p_method: 'wallet', p_trx_id: ''
           });
           if (!rpcRes.error) {
-            if (rpcRes.data && (extraFields.customer_whatsapp || extraFields.customer_email || extraFields.customer_file_url)) {
-              await db.from('applications').update(extraFields).eq('id', rpcRes.data).catch(() => {});
-            } else {
-              // Update latest order by this user if RPC doesn't return id
-              const latest = await db.from('applications').select('id').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle();
-              if (latest.data?.id) await db.from('applications').update(extraFields).eq('id', latest.data.id).catch(() => {});
+            const latest = await db.from('applications').select('id').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle();
+            if (latest.data?.id && (extraFields.customer_whatsapp || extraFields.customer_email || extraFields.customer_file_url)) {
+              await db.from('applications').update(extraFields).eq('id', latest.data.id).catch(() => {});
             }
-            showMsg('ব্যালেন্স থেকে পেমেন্টসহ আবেদন সফলভাবে জমা হয়েছে!', 'success');
+            showMsg(currentLang === 'en' ? 'Order submitted & paid from wallet!' : 'ব্যালেন্স থেকে পেমেন্টসহ আবেদন সফলভাবে জমা হয়েছে!', 'success');
             cFile.value = ''; cd.value = ''; loadCustomerData(); return;
           }
         }
@@ -2030,14 +2150,14 @@
 
         let r = await db.from('applications').insert(payload);
         if (r.error && String(r.error.message).toLowerCase().includes('column')) {
-          return showMsg('নতুন ফাইল ও WhatsApp/Email কলাম সেভ করতে Supabase SQL Editor-এ দেওয়া SQL-টি রান করুন।', 'error');
+          return showMsg(currentLang === 'en' ? 'Please run the SQL migration in Supabase first.' : 'নতুন ফাইল ও WhatsApp/Email কলাম সেভ করতে Supabase SQL Editor-এ দেওয়া SQL-টি রান করুন।', 'error');
         }
         if (r.error) return showMsg(r.error.message, 'error');
-        showMsg('আবেদন ও ফাইল সফলভাবে জমা হয়েছে!', 'success');
+        showMsg(currentLang === 'en' ? 'Order submitted successfully!' : 'আবেদন ও ফাইল সফলভাবে জমা হয়েছে!', 'success');
         cFile.value = ''; cd.value = ''; ordSender.value = ''; ordTrx.value = '';
         await loadCustomerData();
       } catch (err) {
-        showMsg(err.message || 'ফাইল আপলোডে সমস্যা হয়েছে।', 'error');
+        showMsg(err.message || 'Upload error.', 'error');
       } finally {
         submitOrderBtn.disabled = false;
         submitOrderBtn.textContent = LANG_DICT[currentLang].submitOrder;
@@ -2050,8 +2170,8 @@
         user_id: user.id, user_name: user.user_metadata?.full_name || user.email, user_email: user.email,
         method: rMethod.value, sender_number: rSender.value, trx_id: rTrx.value, amount: Number(rAmount.value)
       });
-      if (r.error) return showMsg('ত্রুটি: ' + r.error.message, 'error');
-      showMsg('রিচার্জ রিকোয়েস্ট পাঠানো হয়েছে!', 'success');
+      if (r.error) return showMsg('Error: ' + r.error.message, 'error');
+      showMsg(currentLang === 'en' ? 'Recharge request sent!' : 'রিচার্জ রিকোয়েস্ট পাঠানো হয়েছে!', 'success');
       rechargeForm.reset(); loadCustomerData(); navTo('history');
     };
 
@@ -2066,11 +2186,12 @@
     }
 
     function renderAdminApps() {
+      if (!allApps) return;
       const q = (appSearch.value || '').toLowerCase();
       const st = appFilter.value;
       const list = adminAppsCache.filter(a => (!st || a.status === st) && (!q || `${a.customer_name} ${a.phone} ${a.customer_whatsapp} ${a.customer_email} ${a.service} ${a.details}`.toLowerCase().includes(q)));
 
-      allApps.innerHTML = '<table><tr><th>গ্রাহক ও যোগাযোগ</th><th>সেবা, বিবরণ ও ফাইল</th><th>পেমেন্ট</th><th>কাজ সম্পন্ন ও ফাইল আপলোড</th></tr>' + list.map(a => {
+      allApps.innerHTML = '<table><tr><th>' + (currentLang === 'en' ? 'Customer' : 'গ্রাহক ও যোগাযোগ') + '</th><th>' + (currentLang === 'en' ? 'Service & File' : 'সেবা, বিবরণ ও ফাইল') + '</th><th>' + (currentLang === 'en' ? 'Payment' : 'পেমেন্ট') + '</th><th>' + (currentLang === 'en' ? 'Deliver File & Update' : 'কাজ সম্পন্ন ও ফাইল আপলোড') + '</th></tr>' + list.map(a => {
         const waNum = String(a.customer_whatsapp || '').replace(/\D/g, '');
         const hasCustFile = !!safeFileUrl(a.customer_file_url);
         const hasAdminFile = !!safeFileUrl(a.admin_file_url);
@@ -2083,24 +2204,24 @@
             ${a.customer_email ? `<br><span class="muted" style="font-size:11.5px">✉️ ${esc(a.customer_email)}</span>` : ''}
           </td>
           <td>
-            <b>${esc(a.service)}</b><br>
+            <b>${esc(tr(a.service))}</b><br>
             <span class="muted">${esc(a.details)}</span><br>
-            ${hasCustFile ? `<button type="button" class="light btn-sm" style="margin-top:6px" onclick="downloadAnyFile('${esc(a.customer_file_url)}','${esc(a.customer_file_name || 'customer_file')}')">📥 কাস্টমারের ফাইল: ${esc(a.customer_file_name || 'Download')}</button><br>` : ''}
-            <small class="muted">${new Date(a.created_at).toLocaleString('bn-BD')}</small>
+            ${hasCustFile ? `<button type="button" class="light btn-sm" style="margin-top:6px" onclick="downloadAnyFile('${esc(a.customer_file_url)}','${esc(a.customer_file_name || 'customer_file')}')">📥 ${currentLang === 'en' ? 'Customer File' : 'কাস্টমারের ফাইল'}: ${esc(a.customer_file_name || 'Download')}</button><br>` : ''}
+            <small class="muted">${new Date(a.created_at).toLocaleString(currentLang === 'en' ? 'en-US' : 'bn-BD')}</small>
           </td>
           <td>${Number(a.amount) > 0 ? `<b>৳${a.amount}</b><br>` : ''}<span class="muted">${esc(a.payment_method || '-')}</span>${a.trx_id ? `<br><code>${esc(a.trx_id)}</code>` : ''}</td>
           <td style="min-width:225px">
             <select id="s${a.id}" style="margin-bottom:7px;padding:8px">
-              <option ${a.status === 'নতুন' ? 'selected' : ''}>নতুন</option>
-              <option ${a.status === 'প্রক্রিয়াধীন' ? 'selected' : ''}>প্রক্রিয়াধীন</option>
-              <option ${a.status === 'সম্পন্ন' ? 'selected' : ''}>সম্পন্ন</option>
-              <option ${a.status === 'বাতিল' ? 'selected' : ''}>বাতিল</option>
+              <option value="নতুন" ${a.status === 'নতুন' ? 'selected' : ''}>${currentLang === 'en' ? 'New' : 'নতুন'}</option>
+              <option value="প্রক্রিয়াধীন" ${a.status === 'প্রক্রিয়াধীন' ? 'selected' : ''}>${currentLang === 'en' ? 'Processing' : 'প্রক্রিয়াধীন'}</option>
+              <option value="সম্পন্ন" ${a.status === 'সম্পন্ন' ? 'selected' : ''}>${currentLang === 'en' ? 'Completed' : 'সম্পন্ন'}</option>
+              <option value="বাতিল" ${a.status === 'বাতিল' ? 'selected' : ''}>${currentLang === 'en' ? 'Cancelled' : 'বাতিল'}</option>
             </select>
             <input id="n${a.id}" value="${esc(a.admin_note || '')}" placeholder="Admin note" style="margin-bottom:7px;padding:8px">
             <div style="background:var(--card-bg);border:1px dashed var(--border-strong);border-radius:10px;padding:7px;margin-bottom:8px">
-              <div style="font-size:11px;font-weight:700;margin-bottom:4px">📤 ডেলিভারি ফাইল (সব ফাইল):</div>
+              <div style="font-size:11px;font-weight:700;margin-bottom:4px">📤 ${currentLang === 'en' ? 'Deliver File (All Files):' : 'ডেলিভারি ফাইল (সব ফাইল):'}</div>
               <input type="file" id="af${a.id}" accept="*/*" style="margin:0;padding:3px;font-size:11px">
-              ${hasAdminFile ? `<div style="margin-top:4px;font-size:11px;color:#10b981">✓ আপলোডকৃত: ${esc(a.admin_file_name || 'File')}</div>` : ''}
+              ${hasAdminFile ? `<div style="margin-top:4px;font-size:11px;color:#10b981">✓ ${esc(a.admin_file_name || 'File')}</div>` : ''}
             </div>
             <div style="display:flex;gap:6px">
               <button class="btn-sm" style="flex:1" onclick="upd('${a.id}')">Save & Send</button>
@@ -2113,31 +2234,26 @@
 
     async function upd(id) {
       try {
-        const updateObj = {
-          status: document.getElementById('s' + id).value,
-          admin_note: document.getElementById('n' + id).value
-        };
+        const updateObj = { status: document.getElementById('s' + id).value, admin_note: document.getElementById('n' + id).value };
         const fileEl = document.getElementById('af' + id);
         if (fileEl && fileEl.files && fileEl.files[0]) {
-          showMsg('ফাইল আপলোড হচ্ছে, একটু অপেক্ষা করুন...');
+          showMsg(currentLang === 'en' ? 'Uploading file...' : 'ফাইল আপলোড হচ্ছে, একটু অপেক্ষা করুন...');
           const up = await uploadOrderFile(fileEl.files[0], 'admin_delivery');
           updateObj.admin_file_url = up.url;
           updateObj.admin_file_name = up.name;
         }
         const r = await db.from('applications').update(updateObj).eq('id', id);
         if (r.error) return showMsg(r.error.message, 'error');
-        showMsg('আবেদন আপডেট ও ফাইল ডেলিভারি সেভ হয়েছে!', 'success');
+        showMsg(currentLang === 'en' ? 'Order & file saved!' : 'আবেদন আপডেট ও ফাইল ডেলিভারি সেভ হয়েছে!', 'success');
         loadAllAdmin();
-      } catch (err) {
-        showMsg(err.message, 'error');
-      }
+      } catch (err) { showMsg(err.message, 'error'); }
     }
 
     async function delApp(id) {
-      if (!confirm('এই আবেদনটি ডিলিট করতে চান?')) return;
+      if (!confirm(currentLang === 'en' ? 'Delete this order?' : 'এই আবেদনটি ডিলিট করতে চান?')) return;
       const r = await db.from('applications').delete().eq('id', id);
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('আবেদন ডিলিট হয়েছে।', 'success'); loadAllAdmin();
+      showMsg('Deleted.', 'success'); loadAllAdmin();
     }
 
     async function loadRechargesAdmin() {
@@ -2153,24 +2269,24 @@
               <div class="muted">নাম্বার: ${esc(x.sender_number)} · TrxID: <b>${esc(x.trx_id)}</b></div>
             </div>
             <div style="display:flex;gap:8px;align-items:center">
-              <span class="status-chip ${x.status === 'approved' ? 'done' : (x.status === 'rejected' ? 'cancel' : 'pending')}">${esc(x.status)}</span>
+              <span class="status-chip ${x.status === 'approved' ? 'done' : (x.status === 'rejected' ? 'cancel' : 'pending')}">${esc(tr(x.status))}</span>
               ${x.status === 'pending' ? `<button class="green btn-sm" onclick="handleRecharge('${x.id}','approved')">Approve</button><button class="danger btn-sm" onclick="handleRecharge('${x.id}','rejected')">Reject</button>` : ''}
             </div>
           </div>
-        </div>`).join('') || '<div class="muted">কোনো রিচার্জ রিকোয়েস্ট নেই।</div>';
+        </div>`).join('') || '<div class="muted">No recharge requests.</div>';
     }
 
     async function handleRecharge(id, status) {
       const rpc = await db.rpc('approve_recharge', { p_recharge_id: id, p_status: status, p_note: '' });
-      if (rpc.error) return showMsg('ত্রুটি: ' + rpc.error.message, 'error');
-      showMsg(status === 'approved' ? 'অনুমোদন সফল!' : 'বাতিল হয়েছে।', 'success'); loadRechargesAdmin();
+      if (rpc.error) return showMsg('Error: ' + rpc.error.message, 'error');
+      showMsg(status === 'approved' ? 'Approved!' : 'Rejected.', 'success'); loadRechargesAdmin();
     }
 
     manualBalForm.onsubmit = async e => {
       e.preventDefault();
       const rpc = await db.rpc('admin_adjust_balance', { p_email: mbEmail.value.trim(), p_delta: Number(mbAmount.value) });
       if (rpc.error) return showMsg(rpc.error.message, 'error');
-      showMsg('ব্যালেন্স আপডেট হয়েছে!', 'success'); manualBalForm.reset();
+      showMsg('Balance updated!', 'success'); manualBalForm.reset();
     };
 
     function editService(idx) {
@@ -2200,30 +2316,30 @@
       const isUuid = /^[0-9a-f-]{20,}$/i.test(esId.value);
       let r = isUuid ? await db.from('services').update(row).eq('id', esId.value) : await db.from('services').insert({ ...row, sort_order: servicesList.length + 1 });
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('সার্ভিস সেভ হয়েছে!', 'success'); resetServiceForm(); await loadSharedConfig();
+      showMsg('Service saved!', 'success'); resetServiceForm(); await loadSharedConfig();
     };
 
     async function deleteService(idx) {
       const s = servicesList[idx];
-      if (!confirm(`"${s.name}" ডিলিট করতে চান?`)) return;
+      if (!confirm(`Delete "${s.name}"?`)) return;
       if (!/^[0-9a-f-]{20,}$/i.test(String(s.id))) { servicesList.splice(idx, 1); renderServicesUI(); return; }
       const r = await db.from('services').delete().eq('id', s.id);
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('ডিলিট হয়েছে।', 'success'); await loadSharedConfig();
+      showMsg('Deleted.', 'success'); await loadSharedConfig();
     }
 
     async function importDefaultServicesToDb() {
-      if (!confirm('নতুন ৩৬টি সার্ভিস ডাটাবেসে যোগ করতে চান?')) return;
+      if (!confirm('Import all 36 default services into database?')) return;
       const existingNames = new Set(servicesList.map(s => s.name.toLowerCase()));
       const toInsert = DEFAULT_SERVICES.filter(s => !existingNames.has(s.name.toLowerCase())).map((s, idx) => ({
         name: s.name, description: s.description, price: s.price, tag: s.tag, icon: s.icon,
         category: s.category, image_url: s.image_url, action_type: s.action_type, work_status: 'open',
         is_active: true, sort_order: servicesList.length + idx + 1
       }));
-      if (!toInsert.length) return showMsg('সব ডিফল্ট সার্ভিস ইতিমধ্যেই আছে।', 'success');
+      if (!toInsert.length) return showMsg('All default services already exist.', 'success');
       const r = await db.from('services').insert(toInsert);
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg(`${toInsert.length}টি সার্ভিস যোগ হয়েছে!`, 'success'); await loadSharedConfig();
+      showMsg(`${toInsert.length} services imported!`, 'success'); await loadSharedConfig();
     }
 
     settingsForm.onsubmit = async e => {
@@ -2260,7 +2376,7 @@
 
       let r = await db.from('site_settings').upsert(fullRow);
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('সব সেটিংস সেভ হয়েছে!', 'success'); await loadSharedConfig(); renderServicesUI();
+      showMsg('All settings saved!', 'success'); await loadSharedConfig(); renderServicesUI();
     };
 
     async function saveThemeAsSiteDefault() {
@@ -2268,25 +2384,25 @@
       const cmsPayload = { ...(siteSettings.cms_config || DEFAULT_CMS), default_theme: activeColors };
       const r = await db.from('site_settings').upsert({ id: 1, cms_config: cmsPayload });
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('থিম সবার জন্য সেভ হয়েছে!', 'success'); toggleColorDrawer(false);
+      showMsg('Theme saved as site default!', 'success'); toggleColorDrawer(false);
     }
 
     async function loadNotifyStatus() {
       const r = await db.rpc('get_notify_status');
       if (r.error || !r.data) return;
       nfTgChat.value = r.data.tg_chat_id || ''; nfWaPhone.value = r.data.wa_phone || '';
-      notifyStatusText.innerHTML = `Telegram ${r.data.has_tg_token ? '<b style="color:#10b981">সেট ✓</b>' : 'নেই'} · WhatsApp ${r.data.has_wa_apikey ? '<b style="color:#10b981">সেট ✓</b>' : 'নেই'}`;
+      notifyStatusText.innerHTML = `Telegram ${r.data.has_tg_token ? '<b style="color:#10b981">Set ✓</b>' : 'Not set'} · WhatsApp ${r.data.has_wa_apikey ? '<b style="color:#10b981">Set ✓</b>' : 'Not set'}`;
     }
     notifyForm.onsubmit = async e => {
       e.preventDefault();
       const r = await db.rpc('save_notify_secrets', { p_tg_token: nfTgToken.value.trim(), p_tg_chat_id: nfTgChat.value.trim(), p_wa_phone: nfWaPhone.value.trim(), p_wa_apikey: nfWaKey.value.trim() });
       if (r.error) return showMsg(r.error.message, 'error');
-      nfTgToken.value = ''; nfWaKey.value = ''; showMsg('নোটিফিকেশন সেভ হয়েছে!', 'success'); loadNotifyStatus();
+      nfTgToken.value = ''; nfWaKey.value = ''; showMsg('Notification settings saved!', 'success'); loadNotifyStatus();
     };
     async function testAlertNow() {
       const r = await db.rpc('test_admin_alert');
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('টেস্ট মেসেজ পাঠানো হয়েছে!', 'success');
+      showMsg('Test message sent!', 'success');
     }
   </script>
 </body>
