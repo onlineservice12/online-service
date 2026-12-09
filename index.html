@@ -32,6 +32,8 @@
       --green: #10b981;
       --red: #ef4444;
       --shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+      --card-radius: 16px;
+      --grid-cols-mob: 2;
     }
 
     body.dark-mode {
@@ -67,130 +69,59 @@
 
     button, .btn {
       background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff;
-      border: 0;
-      border-radius: 12px;
-      padding: 12px 17px;
-      font-weight: 750;
-      font-size: 14px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      color: #fff; border: 0; border-radius: 12px; padding: 12px 17px;
+      font-weight: 750; font-size: 14px; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       transition: filter .15s, transform .15s;
     }
     button:hover, .btn:hover { filter: brightness(1.07); transform: translateY(-1px); text-decoration: none; }
-    button.light, .btn.light {
-      background: var(--surface2);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-    }
-    button.green, .btn-wa {
-      background: linear-gradient(135deg, #22c55e, #10b981);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.22);
-    }
-    button.danger {
-      background: rgba(239, 68, 68, 0.13);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #ef4444;
-    }
-    .btn-app {
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: var(--primary);
-    }
+    button.light, .btn.light { background: var(--surface2); border: 1px solid var(--border-strong); color: var(--text); }
+    button.green, .btn-wa { background: linear-gradient(135deg, #22c55e, #10b981); color: #fff; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.22); }
+    button.danger { background: rgba(239, 68, 68, 0.13); border: 1px solid rgba(239, 68, 68, 0.35); color: #ef4444; }
+    .btn-app { background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.35); color: var(--primary); }
     .btn-full { width: 100%; }
     .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
 
-    label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
     input, select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      background: var(--input-bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      color: var(--text);
-      font: inherit;
-      font-size: 14px;
-      outline: none;
-      margin: 0 0 14px;
+      width: 100%; padding: 12px 14px; background: var(--input-bg);
+      border: 1px solid var(--border-strong); border-radius: 12px; color: var(--text);
+      font: inherit; font-size: 14px; outline: none; margin: 0 0 14px;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
-    }
-    textarea { min-height: 86px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14); }
+    textarea { min-height: 92px; resize: vertical; }
 
     .notice {
-      padding: 12px 15px;
-      border-radius: 12px;
-      margin: 10px 0;
-      font-size: 13.5px;
-      line-height: 1.55;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      color: #b45309;
+      padding: 12px 15px; border-radius: 12px; margin: 10px 0; font-size: 13.5px; line-height: 1.55;
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.32); color: #b45309;
     }
     body.dark-mode .notice { color: #fcd34d; }
-    .notice.success {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: #059669;
-    }
+    .notice.success { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); color: #059669; }
     body.dark-mode .notice.success { color: #6ee7b7; }
-    .notice.error {
-      background: rgba(239, 68, 68, 0.12);
-      border-color: rgba(239, 68, 68, 0.35);
-      color: #dc2626;
-    }
+    .notice.error { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35); color: #dc2626; }
     body.dark-mode .notice.error { color: #fca5a5; }
+    .notice.info { background: rgba(2, 132, 199, 0.08); border-color: rgba(2, 132, 199, 0.25); color: var(--text); }
 
-    /* BRAND LOGO */
     .brand-badge {
       width: 40px; height: 40px; border-radius: 11px;
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       display: grid; place-items: center; font-weight: 850; font-size: 14px; color: #fff;
-      overflow: hidden; flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+      overflow: hidden; flex-shrink: 0; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
     }
     .brand-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .brand-name { font-weight: 800; font-size: 16px; line-height: 1.15; color: var(--text); }
     .brand-sub { font-size: 11px; color: var(--muted); }
 
-    /* LANG SWITCHER */
-    .lang-pill {
-      display: inline-flex; align-items: center; background: var(--surface2);
-      border: 1px solid var(--border-strong); border-radius: 999px; padding: 2px;
-    }
-    .lang-btn {
-      background: transparent; border: 0; color: var(--muted); font-size: 11px;
-      font-weight: 800; padding: 4px 8px; border-radius: 999px;
-    }
+    .lang-pill { display: inline-flex; align-items: center; background: var(--surface2); border: 1px solid var(--border-strong); border-radius: 999px; padding: 2px; }
+    .lang-btn { background: transparent; border: 0; color: var(--muted); font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px; }
     .lang-btn:hover { transform: none; filter: none; }
     .lang-btn.active { background: var(--primary); color: #fff; }
 
     /* PRE-LOGIN GATE */
     #authGate { min-height: 100vh; display: flex; flex-direction: column; background: var(--card-bg); }
-    .login-top-status {
-      background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14), transparent 55%), #07111a;
-      padding: 18px 14px 22px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
+    .login-top-status { background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14), transparent 55%), #07111a; padding: 18px 14px 22px; border-bottom: 1px solid rgba(255,255,255,0.08); }
     .login-status-inner { max-width: 460px; margin: auto; }
-    .sys-head-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; color: #e2e8f0;
-    }
+    .sys-head-bar { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; color: #e2e8f0; }
     .sys-dot-row { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14px; }
     .sys-dot { width: 10px; height: 10px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22); }
     .sys-clock { font-family: ui-monospace, monospace; font-size: 13.5px; color: #2dd4bf; font-weight: 700; }
@@ -206,11 +137,7 @@
     .auth-wrap { width: 100%; max-width: 460px; margin: 0 auto; padding: 24px 18px 34px; }
     .auth-brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
     .auth-brand-left { display: flex; align-items: center; gap: 10px; }
-    .access-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 800; letter-spacing: .6px;
-      background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); color: #0891b2; margin-bottom: 14px;
-    }
+    .access-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .6px; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); color: #0891b2; margin-bottom: 14px; }
     .auth-title { font-size: 27px; font-weight: 850; margin: 0 0 6px; color: var(--text); }
     .auth-sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--surface2); padding: 5px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 18px; }
@@ -289,7 +216,7 @@
     main { max-width: 1100px; margin: auto; padding: 14px 14px 36px; }
     .panel, .card {
       background: var(--card-bg); border: 1px solid var(--border);
-      border-radius: 18px; padding: 18px; margin: 12px 0; box-shadow: var(--shadow);
+      border-radius: var(--card-radius); padding: 18px; margin: 12px 0; box-shadow: var(--shadow);
     }
     .panel-accent-top { border-top: 3px solid var(--primary); }
 
@@ -303,49 +230,29 @@
 
     /* WORK CLOSED SCREEN */
     .work-head-row { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-    .work-head-ico {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
-    }
-    .work-closed-box {
-      border: 1.5px dashed #fca5a5; border-radius: 18px; padding: 48px 20px;
-      text-align: center; background: rgba(239, 68, 68, 0.02); margin: 8px 0 4px;
-    }
-    .power-off-circle {
-      width: 66px; height: 66px; border-radius: 50%; margin: 0 auto 14px;
-      background: #ef5340; color: #fff; display: grid; place-items: center;
-      box-shadow: 0 10px 24px rgba(239, 83, 64, 0.3);
-    }
+    .work-head-ico { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+    .work-closed-box { border: 1.5px dashed #fca5a5; border-radius: 18px; padding: 48px 20px; text-align: center; background: rgba(239, 68, 68, 0.02); margin: 8px 0 4px; }
+    .power-off-circle { width: 66px; height: 66px; border-radius: 50%; margin: 0 auto 14px; background: #ef5340; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(239, 83, 64, 0.3); }
     .work-closed-title { font-size: 21px; font-weight: 850; color: #ef5340; margin: 0 0 8px; }
     .work-closed-sub { font-size: 14px; color: var(--muted); margin: 0; }
 
     /* RECENT ORDERS TABLE BAR */
-    .recent-bar-head {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; border-radius: 999px; padding: 8px 14px;
-      display: grid; grid-template-columns: 28px 1.2fr 1.4fr .9fr 1fr .7fr .9fr;
-      gap: 6px; font-size: 11.5px; font-weight: 800; text-align: center; align-items: center;
-    }
-    .recent-bar-row {
-      display: grid; grid-template-columns: 28px 1.2fr 1.4fr .9fr 1fr .7fr .9fr;
-      gap: 6px; padding: 10px 10px; border-bottom: 1px solid var(--border);
-      font-size: 12px; align-items: center; text-align: center;
-    }
-    @media (max-width: 680px) {
-      .recent-orders-scroll { overflow-x: auto; }
-      .recent-bar-head, .recent-bar-row { min-width: 560px; }
-    }
+    .recent-bar-head { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-radius: 999px; padding: 8px 14px; display: grid; grid-template-columns: 28px 1.2fr 1.4fr .9fr 1fr .7fr .9fr; gap: 6px; font-size: 11.5px; font-weight: 800; text-align: center; align-items: center; }
+    .recent-bar-row { display: grid; grid-template-columns: 28px 1.2fr 1.4fr .9fr 1fr .7fr .9fr; gap: 6px; padding: 10px 10px; border-bottom: 1px solid var(--border); font-size: 12px; align-items: center; text-align: center; }
+    @media (max-width: 680px) { .recent-orders-scroll { overflow-x: auto; } .recent-bar-head, .recent-bar-row { min-width: 560px; } }
 
-    /* DASHBOARD CARDS */
-    .dash-banner-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 12px; margin-bottom: 12px; box-shadow: var(--shadow); text-align: center; overflow: hidden; }
+    /* DASHBOARD & DESIGN TEMPLATES */
+    .dash-banner-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 12px; margin-bottom: 12px; box-shadow: var(--shadow); text-align: center; overflow: hidden; }
     .dash-banner-card img { max-width: 100%; max-height: 140px; object-fit: contain; border-radius: 12px; display: block; margin: auto; }
-    .user-info-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 15px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .user-info-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 15px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
     .user-info-top { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; }
     .user-avatar-lg { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; font-weight: 900; font-size: 20px; display: grid; place-items: center; flex-shrink: 0; }
     .user-role-tag { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(2, 132, 199, 0.1); color: var(--primary); border: 1px solid rgba(2, 132, 199, 0.25); }
 
     .balance-hero { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border-radius: 20px; padding: 20px; margin: 12px 0 18px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 14px 32px rgba(2, 132, 199, 0.28); }
+    .balance-hero.hero-darkgold { background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #b45309 100%); box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35); }
+    .balance-hero.hero-emerald { background: linear-gradient(135deg, #047857 0%, #10b981 100%); box-shadow: 0 14px 32px rgba(16, 185, 129, 0.28); }
+    .balance-hero.hero-sunset { background: linear-gradient(135deg, #be123c 0%, #f97316 100%); box-shadow: 0 14px 32px rgba(249, 115, 22, 0.28); }
     .balance-hero::after { content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%; background: rgba(255,255,255,.09); top: -50px; right: -40px; pointer-events: none; }
     .bh-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; position: relative; z-index: 2; }
     .bh-amount { font-size: 32px; font-weight: 900; margin: 4px 0 14px; }
@@ -366,9 +273,9 @@
     .cat-header-ico.other { background: #8b5cf6; }
     .cat-header-pill { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
 
-    .svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .svc-grid { display: grid; grid-template-columns: repeat(var(--grid-cols-mob), minmax(0, 1fr)); gap: 11px; }
     @media (min-width: 760px) { .svc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .svc-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 16px 12px; text-align: center; cursor: pointer; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; transition: transform .15s, border-color .15s; position: relative; }
+    .svc-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 16px 12px; text-align: center; cursor: pointer; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; transition: transform .15s, border-color .15s; position: relative; }
     .svc-card:hover { transform: translateY(-2px); border-color: var(--primary); }
     .svc-closed-tag { position: absolute; top: 8px; right: 8px; background: rgba(239,68,68,0.14); color: #ef4444; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
     .svc-card-icon { width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center; font-size: 23px; overflow: hidden; flex-shrink: 0; }
@@ -376,13 +283,26 @@
     .svc-card-title { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.3; }
     .svc-card-price { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 750; }
 
-    .summary-grid-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin: 18px 0 10px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: center; }
+    /* DESIGN STUDIO TEMPLATES */
+    body.tpl-glass .svc-card, body.tpl-glass .panel, body.tpl-glass .user-info-card {
+      background: rgba(255,255,255,0.68); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.45);
+    }
+    body.dark-mode.tpl-glass .svc-card, body.dark-mode.tpl-glass .panel, body.dark-mode.tpl-glass .user-info-card {
+      background: rgba(17,26,46,0.68); border: 1px solid rgba(255,255,255,0.12);
+    }
+    body.tpl-compact .svc-grid { grid-template-columns: 1fr !important; }
+    @media (min-width: 760px) { body.tpl-compact .svc-grid { grid-template-columns: 1fr 1fr !important; } }
+    body.tpl-compact .svc-card { flex-direction: row; justify-content: space-between; text-align: left; padding: 11px 14px; }
+    body.tpl-compact .svc-card-title { flex: 1; margin: 0 8px; }
+    body.tpl-bold .svc-card { border-top: 3px solid var(--primary); box-shadow: 0 10px 24px rgba(2,132,199,0.1); }
+
+    .summary-grid-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 16px; margin: 18px 0 10px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: center; }
     .sum-item small { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     .sum-item b { font-size: 18px; font-weight: 850; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 14px 0 18px; }
     @media (min-width: 760px) { .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .stat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); }
+    .stat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 14px 16px; box-shadow: var(--shadow); }
     .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 650; }
     .stat-val { font-size: 20px; font-weight: 850; }
 
@@ -414,6 +334,25 @@
 
     .file-drop-box { border: 1.5px dashed var(--primary); border-radius: 12px; padding: 12px; background: rgba(2, 132, 199, 0.04); margin-bottom: 14px; }
 
+    /* LIVE CHAT UI */
+    .chat-fab {
+      position: fixed; left: 16px; bottom: 76px; z-index: 45;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff; border: 0; border-radius: 999px; padding: 11px 16px;
+      font-size: 13px; font-weight: 800; box-shadow: 0 8px 24px rgba(2, 132, 199, 0.42);
+    }
+    .chat-badge-dot { background: #ef4444; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 999px; }
+    .chat-box-wrap { display: flex; flex-direction: column; height: 68vh; max-height: 520px; }
+    .chat-msgs { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 9px; background: var(--surface2); border-radius: 14px; border: 1px solid var(--border); margin-bottom: 10px; }
+    .chat-bubble { max-width: 82%; padding: 9px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; word-break: break-word; }
+    .chat-bubble.me { align-self: flex-end; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-bottom-right-radius: 4px; }
+    .chat-bubble.other { align-self: flex-start; background: var(--card-bg); color: var(--text); border: 1px solid var(--border-strong); border-bottom-left-radius: 4px; }
+    .chat-meta { font-size: 10px; opacity: .75; margin-top: 4px; display: block; }
+    .chat-split { display: grid; grid-template-columns: 240px 1fr; gap: 12px; }
+    @media (max-width: 720px) { .chat-split { grid-template-columns: 1fr; } }
+    .chat-user-item { padding: 10px 12px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--border); margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .chat-user-item.active { border-color: var(--primary); background: rgba(2, 132, 199, 0.1); }
+
     footer { max-width: 1100px; margin: 18px auto 0; padding: 20px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; line-height: 1.65; }
     .foot-bottom { padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--dim); text-align: center; margin-top: 12px; }
 
@@ -424,12 +363,13 @@
 
     .wa-fab { position: fixed; right: 16px; bottom: 76px; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42); z-index: 45; }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(3, 7, 18, 0.72); backdrop-filter: blur(5px); z-index: 95; display: grid; place-items: center; padding: 16px; }
-    .modal-box { width: 100%; max-width: 410px; background: var(--card-bg); border: 1px solid var(--border-strong); border-radius: 22px; padding: 24px 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .modal-bg { position: fixed; inset: 0; background: rgba(3, 7, 18, 0.72); backdrop-filter: blur(5px); z-index: 95; display: grid; place-items: center; padding: 14px; }
+    .modal-box { width: 100%; max-width: 440px; background: var(--card-bg); border: 1px solid var(--border-strong); border-radius: 22px; padding: 20px 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
     .os-step { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin: 9px 0; font-size: 13px; line-height: 1.55; }
     .status-check-circle { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 14px; border: 4px solid #86efac; color: #22c55e; display: grid; place-items: center; font-size: 34px; }
     .status-check-circle.offline { border-color: #fca5a5; color: #ef4444; }
   </style>
+  <style id="customDesignCssTag"></style>
 </head>
 <body>
 
@@ -582,9 +522,11 @@
         <div id="profileMenu" class="profile-menu hidden">
           <div class="profile-head"><b id="menuUserName">গ্রাহক</b><span id="menuUserEmail"></span></div>
           <button class="menu-item" onclick="navTo('dash');toggleProfileMenu(false)" data-i18n="menuDash">🏠 ড্যাশবোর্ড</button>
+          <button class="menu-item customer-only" onclick="openCustomerChat();toggleProfileMenu(false)" data-i18n="liveChatMenu">💬 লাইভ চ্যাট (সাপোর্ট)</button>
           <button class="menu-item customer-only" onclick="navTo('recharge');toggleProfileMenu(false)" data-i18n="menuRech">💳 ব্যালেন্স রিচার্জ</button>
           <button class="menu-item customer-only" onclick="navTo('history');toggleProfileMenu(false)" data-i18n="menuHist">🕒 কাজের ও রিচার্জ হিস্টোরি</button>
           <button class="menu-item" onclick="toggleColorDrawer(true);toggleProfileMenu(false)" data-i18n="menuColor">🎨 কাস্টম কালার সেটিংস</button>
+          <button class="menu-item admin-only hidden" onclick="openAdminTab('design');toggleProfileMenu(false)">🎨 ডিজাইন স্টুডিও</button>
           <button class="menu-item admin-only hidden" onclick="openAdminTab('settings');toggleProfileMenu(false)" data-i18n="menuSiteEdit">⚙️ সাইট ও হেডিং এডিট</button>
           <button class="menu-item install-trigger" onclick="installApp();toggleProfileMenu(false)" data-i18n="menuInstall">📲 অ্যাপ ইনস্টল</button>
           <button class="menu-item danger" onclick="logout();toggleProfileMenu(false)" data-i18n="menuLogout">🚪 লগআউট</button>
@@ -605,11 +547,14 @@
 
       <div>
         <button class="drawer-link" onclick="navTo('dash');toggleDrawer(false)" data-i18n="menuDash">🏠 ড্যাশবোর্ড</button>
+        <button class="drawer-link customer-only" onclick="openCustomerChat();toggleDrawer(false)" data-i18n="liveChatMenu">💬 লাইভ চ্যাট (সাপোর্ট)</button>
         <button class="drawer-link customer-only" onclick="navTo('recharge');toggleDrawer(false)" data-i18n="rechNow">💳 রিচার্জ করুন</button>
         <button class="drawer-link admin-only hidden" onclick="openAdminTab('orders');toggleDrawer(false)" data-i18n="admOrdersNav">📋 আবেদন ও ফাইল ডেলিভারি</button>
+        <button class="drawer-link admin-only hidden" onclick="openAdminTab('chat');toggleDrawer(false)" data-i18n="admChatNav">💬 লাইভ চ্যাট ইনবক্স</button>
         <button class="drawer-link admin-only hidden" onclick="openAdminTab('payments');toggleDrawer(false)" data-i18n="admPayNav">💰 রিচার্জ ও পেমেন্ট</button>
         <button class="drawer-link admin-only hidden" onclick="openAdminTab('services');toggleDrawer(false)" data-i18n="admSvcNav">🛠️ সার্ভিস ও ফটো এডিট</button>
-        <button class="drawer-link admin-only hidden" onclick="openAdminTab('settings');toggleDrawer(false)" data-i18n="admSetNav">⚙️ সাইট, হেডিং ও কাজ বন্ধ/চালু</button>
+        <button class="drawer-link admin-only hidden" onclick="openAdminTab('design');toggleDrawer(false)" data-i18n="admDesignNav">🎨 ডিজাইন স্টুডিও</button>
+        <button class="drawer-link admin-only hidden" onclick="openAdminTab('settings');toggleDrawer(false)" data-i18n="admSetNav">⚙️ সাইট ও হেডিং এডিট</button>
       </div>
 
       <div class="customer-only">
@@ -674,6 +619,7 @@
       <!-- CUSTOMER PANEL -->
       <div id="customerPanel">
         <section id="view-dash">
+          <div id="customTopBlock"></div>
           <div id="dashBannerBox" class="dash-banner-card hidden"><img id="dashBannerImg" alt="Banner"></div>
 
           <div class="user-info-card">
@@ -687,10 +633,13 @@
                 <div class="muted" id="dashUserMeta" style="margin-top:3px;word-break:break-all"></div>
               </div>
             </div>
-            <button type="button" class="btn-sm" style="border-radius:999px;padding:9px 18px" onclick="navTo('recharge')" data-i18n="plusRech">+ রিচার্জ করুন</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn-sm" style="border-radius:999px;padding:9px 18px" onclick="navTo('recharge')" data-i18n="plusRech">+ রিচার্জ করুন</button>
+              <button type="button" class="light btn-sm" style="border-radius:999px;padding:9px 16px" onclick="openCustomerChat()" data-i18n="liveChatBtn">💬 লাইভ চ্যাট</button>
+            </div>
           </div>
 
-          <div class="balance-hero">
+          <div id="heroBalCard" class="balance-hero">
             <div class="bh-top-row">
               <div>
                 <div style="font-size:13px;font-weight:700;opacity:.92" id="heroBalLabel">বর্তমান ব্যালেন্স</div>
@@ -717,6 +666,7 @@
             <div class="sum-item"><small data-i18n="pendRech">পেন্ডিং রিচার্জ</small><b style="color:#f59e0b"><span id="cStatPendRech">0</span></b></div>
             <div class="sum-item"><small data-i18n="totalSpend">মোট খরচ</small><b style="color:#8b5cf6">৳<span id="sumTotalSpend">0</span></b></div>
           </div>
+          <div id="customBottomBlock"></div>
         </section>
 
         <section id="view-services" class="hidden"><div id="allServicesSections"></div></section>
@@ -754,6 +704,12 @@
               <label for="cs" data-i18n="selectSvc">সেবা নির্বাচন করুন</label>
               <select id="cs" required onchange="onServiceChange()"></select>
 
+              <!-- BIG SERVICE DESCRIPTION / GUIDE DISPLAY -->
+              <div id="selectedDescBox" class="notice info hidden" style="margin-top:0;white-space:pre-line">
+                <b style="display:block;margin-bottom:4px" data-i18n="svcGuideTitle">📌 সার্ভিস বিবরণ ও নির্দেশনা:</b>
+                <span id="selectedDescText"></span>
+              </div>
+
               <div id="selectedPriceBox" class="notice" style="margin-top:0">
                 <span data-i18n="svcFee">সার্ভিস ফি</span>: ৳ <b id="ordPrice">0.00</b>
               </div>
@@ -788,7 +744,6 @@
             </form>
           </div>
 
-          <!-- RECENT FILE ORDERS CARD -->
           <div class="panel panel-accent-top">
             <div class="work-head-row">
               <div class="work-head-ico">☰</div>
@@ -847,7 +802,7 @@
             <div id="mineApps"></div>
           </div>
           <div class="panel">
-            <h3 style="margin-top:0" data-i18n="rechHistTitle">রিচার্জ হিস্টোরি</h3>
+            <h3 style="margin:0" data-i18n="rechHistTitle">রিচার্জ হিস্টোরি</h3>
             <div id="mineRecharges"></div>
           </div>
         </section>
@@ -860,7 +815,7 @@
           <div class="bh-amount" style="font-size:25px;margin:6px 0" id="adminHeroName">অ্যাডমিন ড্যাশবোর্ড</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <span class="cat-header-pill" id="adminEmailPill">Admin</span>
-            <span class="cat-header-pill" data-i18n="admPillSub">ফাইল ডেলিভারি + ফুল CMS</span>
+            <span class="cat-header-pill" data-i18n="admPillSub">লাইভ চ্যাট + ডিজাইন স্টুডিও</span>
           </div>
         </div>
 
@@ -873,9 +828,11 @@
 
         <div class="admin-tabs">
           <button id="atab-orders" class="admin-tab active" onclick="openAdminTab('orders')" data-i18n="admOrdersNav">📋 আবেদন ও ফাইল ডেলিভারি</button>
+          <button id="atab-chat" class="admin-tab" onclick="openAdminTab('chat')" data-i18n="admChatNav">💬 লাইভ চ্যাট <span id="admChatBadge" class="chat-badge-dot hidden">0</span></button>
           <button id="atab-payments" class="admin-tab" onclick="openAdminTab('payments')" data-i18n="admPayNav">💰 রিচার্জ ও পেমেন্ট</button>
           <button id="atab-services" class="admin-tab" onclick="openAdminTab('services')" data-i18n="admSvcNav">🛠️ সার্ভিস ও ফটো এডিট</button>
-          <button id="atab-settings" class="admin-tab" onclick="openAdminTab('settings')" data-i18n="admSetNav">⚙️ সাইট, হেডিং ও কাজ বন্ধ/চালু</button>
+          <button id="atab-design" class="admin-tab" onclick="openAdminTab('design')" data-i18n="admDesignNav">🎨 ডিজাইন স্টুডিও</button>
+          <button id="atab-settings" class="admin-tab" onclick="openAdminTab('settings')" data-i18n="admSetNav">⚙️ সাইট ও হেডিং এডিট</button>
         </div>
 
         <div id="asec-orders" class="panel">
@@ -892,9 +849,37 @@
           <div id="allApps"></div>
         </div>
 
+        <!-- ADMIN LIVE CHAT TAB -->
+        <div id="asec-chat" class="panel hidden">
+          <div class="app-top" style="margin-bottom:12px">
+            <h3 style="margin:0">💬 কাস্টমার লাইভ চ্যাট ইনবক্স</h3>
+            <button class="light btn-sm" onclick="loadAdminChats()">Refresh</button>
+          </div>
+          <div class="chat-split">
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px">কাস্টমার তালিকা</div>
+              <div id="adminChatUsers"><div class="muted">কোনো মেসেজ নেই।</div></div>
+            </div>
+            <div class="chat-box-wrap" style="height:440px">
+              <div class="app-top" style="margin-bottom:8px">
+                <b id="adminChatActiveUser">যেকোনো কাস্টমার সিলেক্ট করুন</b>
+                <button type="button" id="adminClearChatBtn" class="danger btn-sm hidden" onclick="deleteActiveUserChat()">চ্যাট ডিলিট</button>
+              </div>
+              <div id="adminChatThread" class="chat-msgs"><div class="muted" style="text-align:center;margin:auto">বাম পাশ থেকে একজন কাস্টমার সিলেক্ট করুন।</div></div>
+              <form id="adminChatReplyForm" class="hidden" style="display:flex;flex-direction:column;gap:7px">
+                <div style="display:flex;gap:7px">
+                  <input id="adminChatInput" placeholder="উত্তর লিখুন..." style="margin:0;flex:1">
+                  <button type="submit" class="btn-sm" style="padding:0 16px">পাঠান</button>
+                </div>
+                <input type="file" id="adminChatFile" accept="*/*" style="margin:0;padding:5px;font-size:11.5px">
+              </form>
+            </div>
+          </div>
+        </div>
+
         <div id="asec-payments" class="panel hidden">
           <div class="app-top" style="margin-bottom:12px">
-            <h3 style="margin:0">রিচার্জ রিকোয়েস্ট ও ব্যালেন্স</h3>
+            <h3 style="margin:0">রিচার্জ রিকোয়েস্ট ও ব্যালেন্স হিস্টোরি</h3>
             <button class="light btn-sm" onclick="loadRechargesAdmin()">Refresh</button>
           </div>
           <div id="allRecharges"></div>
@@ -907,9 +892,10 @@
           </form>
         </div>
 
+        <!-- ADMIN SERVICE EDITOR WITH LARGE DESCRIPTION BOX -->
         <div id="asec-services" class="panel hidden">
           <div class="app-top" style="margin-bottom:12px">
-            <h3 style="margin:0">সার্ভিস, ফটো/লগো ও কাজ চালু/বন্ধ</h3>
+            <h3 style="margin:0">সার্ভিস, বড় ডিসক্রিপশন, ফটো/লগো ও কাজ চালু/বন্ধ</h3>
             <button type="button" class="light btn-sm" onclick="importDefaultServicesToDb()">📥 সব নতুন ডিফল্ট সার্ভিস যোগ করুন</button>
           </div>
 
@@ -925,17 +911,15 @@
                 </select>
               </div>
               <div><label>এই সার্ভিসের কাজ চালু না বন্ধ?</label>
-                <select id="esWorkStatus">
-                  <option value="open">কাজ চালু (Open)</option>
-                  <option value="closed">কাজ বন্ধ (Closed দেখাবে)</option>
-                </select>
+                <select id="esWorkStatus"><option value="open">কাজ চালু (Open)</option><option value="closed">কাজ বন্ধ (Closed)</option></select>
               </div>
             </div>
+
+            <label>সার্ভিসের বিস্তারিত বিবরণ ও নির্দেশনা (বড় বক্স — কাস্টমার অর্ডার করার সময় দেখতে পাবে)</label>
+            <textarea id="esDesc" rows="5" style="min-height:130px" placeholder="এখানে সার্ভিসের নিয়মাবলি, কী কী ডকুমেন্ট লাগবে এবং ডেলিভারি সময় সম্পর্কে বিস্তারিত লিখুন..." required></textarea>
+
             <div class="row2">
-              <div><label>বিবরণ</label><input id="esDesc" placeholder="সংক্ষিপ্ত বিবরণ" required></div>
               <div><label>মূল্য (৳)</label><input id="esPrice" type="number" min="0" value="0" required></div>
-            </div>
-            <div class="row2">
               <div><label>ট্যাগ ব্যাজ</label><input id="esTag" placeholder="অটো / অর্ডার / কোর্স"></div>
               <div><label>আইকন (ইমোজি)</label><input id="esIcon" value="🌐"></div>
               <div><label>ক্লিক করলে কী হবে?</label>
@@ -944,14 +928,15 @@
                   <option value="history">কাজের হিস্টোরি দেখাবে</option>
                   <option value="recharge_history">রিচার্জ হিস্টোরি দেখাবে</option>
                   <option value="whatsapp">WhatsApp সাপোর্টে যাবে</option>
+                  <option value="chat">লাইভ চ্যাট খুলবে</option>
                   <option value="link">কাস্টম লিংক খুলবে</option>
                 </select>
               </div>
-              <div><label>অবস্থা (দেখাবে কি না)</label><select id="esActive"><option value="true">Live (চালু)</option><option value="false">লুকানো</option></select></div>
+              <div><label>অবস্থা</label><select id="esActive"><option value="true">Live (চালু)</option><option value="false">লুকানো</option></select></div>
             </div>
             <div id="esCustomLinkWrap" class="hidden"><label>কাস্টম লিংক</label><input id="esActionUrl" placeholder="https://..."></div>
 
-            <label>সার্ভিসের ফটো বা লোগো (গ্যালারি থেকে আপলোড অথবা ইমেজ লিংক দিন)</label>
+            <label>সার্ভিসের ফটো বা লোগো</label>
             <div class="img-preview-box">
               <div class="img-preview-thumb" id="esImgThumb">🌐</div>
               <div style="flex:1;min-width:0">
@@ -971,19 +956,76 @@
           <div id="adminServiceList"></div>
         </div>
 
+        <!-- NO-CODE DESIGN STUDIO TAB -->
+        <div id="asec-design" class="panel hidden">
+          <h3 style="margin-top:0">🎨 নো-কোড ডিজাইন ও লেআউট স্টুডিও</h3>
+          <p class="muted">HTML কোড এডিট না করেই এখান থেকে পুরো ওয়েবসাইটের ডিজাইন, কার্ড স্টাইল, হিরো কার্ড, কাস্টম ব্যানার বা নতুন ব্লক যোগ করতে পারবেন।</p>
+          <form id="designForm">
+            <div class="row2">
+              <div><label>ওয়েবসাইট লেআউট টেমপ্লেট</label>
+                <select id="dsLayout">
+                  <option value="classic">Classic Cards (ডিফল্ট)</option>
+                  <option value="glass">Glassmorphism Modern (স্বচ্ছ গ্লাস ডিজাইন)</option>
+                  <option value="compact">Compact List Pro (লিস্ট ডিজাইন)</option>
+                  <option value="bold">Bold Accent Cards (বোল্ড ডিজাইন)</option>
+                </select>
+              </div>
+              <div><label>ব্যালেন্স হিরো কার্ড স্টাইল</label>
+                <select id="dsHeroStyle">
+                  <option value="blue">Ocean Gradient (ডিফল্ট নীল)</option>
+                  <option value="darkgold">Luxury Dark & Gold</option>
+                  <option value="emerald">Fresh Emerald Green</option>
+                  <option value="sunset">Sunset Rose Orange</option>
+                </select>
+              </div>
+            </div>
+            <div class="row2">
+              <div><label>মোবাইলে সার্ভিস কলাম</label>
+                <select id="dsCols">
+                  <option value="2">২ কলাম (ডিফল্ট)</option>
+                  <option value="1">১ কলাম (বড় কার্ড)</option>
+                  <option value="3">৩ কলাম (মিনি কার্ড)</option>
+                </select>
+              </div>
+              <div><label>কার্ডের কোণা গোলাকার (Radius)</label>
+                <select id="dsRadius">
+                  <option value="16px">মাঝারি গোলাকার (16px)</option>
+                  <option value="8px">বক্স স্টাইল (8px)</option>
+                  <option value="24px">বেশি গোলাকার (24px)</option>
+                </select>
+              </div>
+            </div>
+
+            <label>হোম পেজের উপরে কাস্টম ডিজাইন / ব্যানার ব্লক (ঐচ্ছিক)</label>
+            <div class="chip-row">
+              <button type="button" class="amt-chip" onclick="insertDesignSnippet('dsCustomTopHtml','banner')">+ প্রোমো ব্যানার ব্লক</button>
+              <button type="button" class="amt-chip" onclick="insertDesignSnippet('dsCustomTopHtml','card')">+ বাটন কার্ড ব্লক</button>
+              <button type="button" class="amt-chip" onclick="insertDesignSnippet('dsCustomTopHtml','clear')">মুছুন</button>
+            </div>
+            <textarea id="dsCustomTopHtml" rows="4" placeholder="এখানে কাস্টম HTML/ব্যানার ব্লক বসবে অথবা উপরের বাটনে ক্লিক করে ১ ক্লিকে যোগ করুন..."></textarea>
+
+            <label>হোম পেজের নিচে কাস্টম ডিজাইন ব্লক (ঐচ্ছিক)</label>
+            <div class="chip-row">
+              <button type="button" class="amt-chip" onclick="insertDesignSnippet('dsCustomBottomHtml','notice')">+ স্পেশাল অফার বক্স</button>
+              <button type="button" class="amt-chip" onclick="insertDesignSnippet('dsCustomBottomHtml','clear')">মুছুন</button>
+            </div>
+            <textarea id="dsCustomBottomHtml" rows="4" placeholder="নিচের কাস্টম ব্লক..."></textarea>
+
+            <label>কাস্টম CSS স্টাইল (অ্যাডভান্সড — চাইলে নিজস্ব CSS দিন)</label>
+            <textarea id="dsCustomCss" rows="4" style="font-family:monospace;font-size:12.5px" placeholder="যেমন: .svc-card { border-color: #0284c7; }"></textarea>
+
+            <button class="btn-full" type="submit">ডিজাইন সেভ ও লাইভ করুন</button>
+          </form>
+        </div>
+
         <div id="asec-settings" class="panel hidden">
           <h3 style="margin-top:0">পূর্ণ ওয়েবসাইট, হেডিং, লগো ও কাজ চালু/বন্ধ সেটিংস</h3>
           <form id="settingsForm">
             <h4 style="margin:8px 0 10px;color:#ef4444">০. অর্ডার / কাজের গ্লোবাল স্ট্যাটাস (কাজ চালু / বন্ধ)</h4>
             <div class="row2">
-              <div><label>সব অর্ডার কাজ</label>
-                <select id="stWorkOpen">
-                  <option value="true">কাজ চালু (সবাই অর্ডার করতে পারবে)</option>
-                  <option value="false">কাজ বন্ধ (স্ক্রিনশটের মতো "কাজ বন্ধ" দেখাবে)</option>
-                </select>
-              </div>
-              <div><label>কাজ বন্ধ থাকলে শিরোনাম</label><input id="stWorkClosedTitle" placeholder="কাজ বন্ধ"></div>
-              <div><label>কাজ বন্ধ থাকলে বিবরণ</label><input id="stWorkClosedSub" placeholder="কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।"></div>
+              <div><label>সব অর্ডার কাজ</label><select id="stWorkOpen"><option value="true">কাজ চালু</option><option value="false">কাজ বন্ধ</option></select></div>
+              <div><label>কাজ বন্ধ থাকলে শিরোনাম</label><input id="stWorkClosedTitle"></div>
+              <div><label>কাজ বন্ধ থাকলে বিবরণ</label><input id="stWorkClosedSub"></div>
             </div>
 
             <h4 style="margin:12px 0 10px;color:var(--primary)">১. ব্র্যান্ডিং, লোগো ও ব্যানার</h4>
@@ -1023,7 +1065,7 @@
             <h4 style="margin:12px 0 10px;color:var(--primary)">২. লগইন পেজ ও ড্যাশবোর্ড হেডিং</h4>
             <div class="row2">
               <div><label>লগইন টপ স্ট্যাটাস হেডিং</label><input id="stSysTitle"></div>
-              <div><label>ACCESS PANEL ব্যাজ লেখা</label><input id="stPanelBadge"></div>
+              <div><label>ACCESS PANEL ব্যাজ</label><input id="stPanelBadge"></div>
               <div><label>লগইন স্বাগতম শিরোনাম</label><input id="stLoginTitle"></div>
               <div><label>লগইন উপ-শিরোনাম</label><input id="stLoginSub"></div>
             </div>
@@ -1092,6 +1134,11 @@
       <div class="foot-bottom">© <span class="yr-span"></span> <span class="site-name-txt">Online Service</span>. All rights reserved.</div>
     </footer>
 
+    <!-- CUSTOMER FLOATING LIVE CHAT + WHATSAPP -->
+    <button id="chatFab" type="button" class="chat-fab customer-only" onclick="openCustomerChat()">
+      💬 <span data-i18n="liveChatShort">Live Chat</span> <span id="chatUnreadBadge" class="chat-badge-dot hidden">0</span>
+    </button>
+
     <a id="waFab" class="wa-fab" href="https://wa.me/8801577250647" target="_blank" title="WhatsApp">
       <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.1-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.3-.4.5l-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.4-.3.7-.2.3.1 1.9.9 2.2 1 .3.2.5.3.6.4.1.2.1.9-.1 1.6z"/></svg>
     </a>
@@ -1104,12 +1151,36 @@
       <button id="bn-recharge" class="bnav-btn" onclick="navTo('recharge')">💳<span data-i18n="navRech">রিচার্জ</span></button>
     </nav>
 
-    <nav id="adminBottomNav" class="bottom-nav hidden" style="grid-template-columns:repeat(4,1fr)">
+    <nav id="adminBottomNav" class="bottom-nav hidden" style="grid-template-columns:repeat(5,1fr)">
       <button id="abn-orders" class="bnav-btn active" onclick="openAdminTab('orders')">📋<span data-i18n="navApply">আবেদন</span></button>
+      <button id="abn-chat" class="bnav-btn" onclick="openAdminTab('chat')">💬<span data-i18n="abChat">চ্যাট</span></button>
       <button id="abn-payments" class="bnav-btn" onclick="openAdminTab('payments')">💰<span data-i18n="abPay">পেমেন্ট</span></button>
       <button id="abn-services" class="bnav-btn" onclick="openAdminTab('services')">🛠️<span data-i18n="navSvc">সার্ভিস</span></button>
-      <button id="abn-settings" class="bnav-btn" onclick="openAdminTab('settings')">⚙️<span data-i18n="abSet">সেটিংস</span></button>
+      <button id="abn-design" class="bnav-btn" onclick="openAdminTab('design')">🎨<span data-i18n="abDesign">ডিজাইন</span></button>
     </nav>
+  </div>
+
+  <!-- CUSTOMER LIVE CHAT MODAL -->
+  <div id="chatModal" class="modal-bg hidden" onclick="if(event.target===this)closeCustomerChat()">
+    <div class="modal-box">
+      <div class="app-top" style="margin-bottom:10px">
+        <div>
+          <b style="font-size:16px" data-i18n="chatSupportTitle">💬 সরাসরি লাইভ চ্যাট</b>
+          <div class="muted" style="font-size:11.5px" data-i18n="chatSupportSub">অ্যাডমিনের সাথে সরাসরি কথা বলুন</div>
+        </div>
+        <button class="icon-btn" style="width:34px;height:34px" onclick="closeCustomerChat()">✕</button>
+      </div>
+      <div class="chat-box-wrap">
+        <div id="chatMessagesBox" class="chat-msgs"></div>
+        <form id="chatForm" style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;gap:7px">
+            <input id="chatInput" data-i18n-ph="phChatMsg" placeholder="আপনার মেসেজ লিখুন..." style="margin:0;flex:1">
+            <button type="submit" class="btn-sm" style="padding:0 16px" data-i18n="sendBtn">পাঠান</button>
+          </div>
+          <input type="file" id="chatFile" accept="*/*" style="margin:0;padding:5px;font-size:11.5px">
+        </form>
+      </div>
+    </div>
   </div>
 
   <!-- ADMIN ONLINE STATUS MODAL -->
@@ -1163,7 +1234,8 @@
         pwMinLbl: 'পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)', registerBtn: 'Register করুন',
         haveAccount: 'আগে থেকেই একাউন্ট আছে?', installBtn: '📲 অ্যাপ ইনস্টল করুন (Android · iOS · PC)',
         signupClosedMsg: 'নতুন একাউন্ট খোলা বন্ধ আছে। যোগাযোগ করুন:',
-        menuDash: '🏠 ড্যাশবোর্ড', menuRech: '💳 ব্যালেন্স রিচার্জ', menuHist: '🕒 কাজের ও রিচার্জ হিস্টোরি',
+        menuDash: '🏠 ড্যাশবোর্ড', liveChatMenu: '💬 লাইভ চ্যাট (সাপোর্ট)', liveChatBtn: '💬 লাইভ চ্যাট', liveChatShort: 'লাইভ চ্যাট',
+        menuRech: '💳 ব্যালেন্স রিচার্জ', menuHist: '🕒 কাজের ও রিচার্জ হিস্টোরি',
         menuColor: '🎨 কাস্টম কালার সেটিংস', menuSiteEdit: '⚙️ সাইট ও হেডিং এডিট',
         menuInstall: '📲 অ্যাপ ইনস্টল', menuLogout: '🚪 লগআউট', rechNow: '💳 রিচার্জ করুন',
         autoSvc: '⚡ অটো সার্ভিস', orderSvc: '📚 অর্ডার সার্ভিস', otherSvc: '🪪 সনদ ও অন্যান্য সার্ভিস',
@@ -1181,7 +1253,8 @@
         pendRech: 'পেন্ডিং রিচার্জ', totalSpend: 'মোট খরচ',
         fileSvcOrder: 'ফাইল সার্ভিস অর্ডার', selectOptionOrder: 'অপশন সিলেক্ট করে অর্ডার করুন',
         custWaOpt: 'WhatsApp নাম্বার (ঐচ্ছিক)', custEmailOpt: 'ইমেইল (ঐচ্ছিক)',
-        selectSvc: 'সেবা নির্বাচন করুন', svcFee: 'সার্ভিস ফি', payMethod: 'পেমেন্ট মাধ্যম',
+        selectSvc: 'সেবা নির্বাচন করুন', svcGuideTitle: '📌 সার্ভিস বিবরণ ও নির্দেশনা:',
+        svcFee: 'সার্ভিস ফি', payMethod: 'পেমেন্ট মাধ্যম',
         senderNum: 'আপনার পেমেন্ট নাম্বার', detailsLbl: 'কাজের বিবরণ (CV / ডকুমেন্ট বা বিস্তারিত তথ্য লিখুন)',
         custFileLbl: 'ফাইল সংযুক্ত করুন (ঐচ্ছিক — CV, ফটো, PDF, DOC, ZIP সব ফাইল)',
         allFilesOk: 'সর্বোচ্চ ৫ MB পর্যন্ত যেকোনো ফাইল আপলোড করতে পারবেন।',
@@ -1191,17 +1264,18 @@
         balRechTitle: 'ব্যালেন্স রিচার্জ', quickAmt: 'দ্রুত অ্যামাউন্ট বাছাই করুন', amtLbl: 'টাকার পরিমাণ (৳)',
         sendRechReq: 'রিচার্জ রিকোয়েস্ট পাঠান', workHistTitle: 'কাজের হিস্টোরি ও ডেলিভারি ফাইল',
         rechHistTitle: 'রিচার্জ হিস্টোরি', navHome: 'হোম', navSvc: 'সার্ভিস', navApply: 'আবেদন',
-        navHist: 'হিস্টোরি', navRech: 'রিচার্জ', okBtn: 'ঠিক আছে', abPay: 'পেমেন্ট', abSet: 'সেটিংস',
-        admOrdersNav: '📋 আবেদন ও ফাইল ডেলিভারি', admPayNav: '💰 রিচার্জ ও পেমেন্ট',
-        admSvcNav: '🛠️ সার্ভিস ও ফটো এডিট', admSetNav: '⚙️ সাইট, হেডিং ও কাজ বন্ধ/চালু',
-        admPillSub: 'ফাইল ডেলিভারি + ফুল CMS', admTotalApp: 'মোট আবেদন', admOpenApp: 'নতুন / চলমান',
+        navHist: 'হিস্টোরি', navRech: 'রিচার্জ', okBtn: 'ঠিক আছে', abPay: 'পেমেন্ট', abChat: 'চ্যাট', abDesign: 'ডিজাইন',
+        admOrdersNav: '📋 আবেদন ও ফাইল ডেলিভারি', admChatNav: '💬 লাইভ চ্যাট', admPayNav: '💰 রিচার্জ ও পেমেন্ট',
+        admSvcNav: '🛠️ সার্ভিস ও ফটো এডিট', admDesignNav: '🎨 ডিজাইন স্টুডিও', admSetNav: '⚙️ সাইট ও হেডিং এডিট',
+        admPillSub: 'লাইভ চ্যাট + ডিজাইন স্টুডিও', admTotalApp: 'মোট আবেদন', admOpenApp: 'নতুন / চলমান',
         admOrdersTitle: 'সকল গ্রাহকের আবেদন ও ফাইল ডেলিভারি',
+        chatSupportTitle: '💬 সরাসরি লাইভ চ্যাট', chatSupportSub: 'অ্যাডমিনের সাথে সরাসরি কথা বলুন', sendBtn: 'পাঠান',
         noticeModalTitle: 'জরুরি নোটিশ', installGuideTitle: '📲 অ্যাপ ইনস্টল গাইড',
         osAndroid: '🤖 Android (Chrome): ⋮ → Install app / Add to Home screen।',
         osIos: '🍎 iPhone (Safari): Share (⬆️) → Add to Home Screen।',
         osPc: '💻 PC (Chrome / Edge): Address bar-এ Install (⊕) আইকন।',
         phFullName: 'আপনার পূর্ণ নাম', phOrderDetails: 'সেবা সংক্রান্ত প্রয়োজনীয় তথ্য লিখুন...',
-        phAdmSearch: 'নাম, মোবাইল, WhatsApp বা সার্ভিস দিয়ে খুঁজুন...'
+        phAdmSearch: 'নাম, মোবাইল, WhatsApp বা সার্ভিস দিয়ে খুঁজুন...', phChatMsg: 'আপনার মেসেজ লিখুন...'
       },
       en: {
         ls1t: 'Secure Access', ls1s: 'Encrypted Login Session',
@@ -1216,7 +1290,8 @@
         pwMinLbl: 'Password (min 8 chars)', registerBtn: 'Register',
         haveAccount: 'Already have an account?', installBtn: '📲 Install App (Android · iOS · PC)',
         signupClosedMsg: 'New account registration is currently closed. Contact:',
-        menuDash: '🏠 Dashboard', menuRech: '💳 Balance Recharge', menuHist: '🕒 Work & Recharge History',
+        menuDash: '🏠 Dashboard', liveChatMenu: '💬 Live Chat (Support)', liveChatBtn: '💬 Live Chat', liveChatShort: 'Live Chat',
+        menuRech: '💳 Balance Recharge', menuHist: '🕒 Work & Recharge History',
         menuColor: '🎨 Custom Color Settings', menuSiteEdit: '⚙️ Site & Headings Editor',
         menuInstall: '📲 Install App', menuLogout: '🚪 Logout', rechNow: '💳 Recharge Now',
         autoSvc: '⚡ Auto Services', orderSvc: '📚 Order Services', otherSvc: '🪪 Certificates & Others',
@@ -1234,7 +1309,8 @@
         pendRech: 'Pending Recharge', totalSpend: 'Total Spend',
         fileSvcOrder: 'File & Service Order', selectOptionOrder: 'Select an option to place your order',
         custWaOpt: 'WhatsApp Number (Optional)', custEmailOpt: 'Email (Optional)',
-        selectSvc: 'Select Service', svcFee: 'Service Fee', payMethod: 'Payment Method',
+        selectSvc: 'Select Service', svcGuideTitle: '📌 Service Details & Instructions:',
+        svcFee: 'Service Fee', payMethod: 'Payment Method',
         senderNum: 'Your Sender Number', detailsLbl: 'Order Details (Write CV / document or work details)',
         custFileLbl: 'Attach File (Optional — All Files: CV, Photo, PDF, DOC, ZIP)',
         allFilesOk: 'Upload any file type up to 5 MB.',
@@ -1244,89 +1320,54 @@
         balRechTitle: 'Balance Recharge', quickAmt: 'Quick Select Amount', amtLbl: 'Amount (৳)',
         sendRechReq: 'Send Recharge Request', workHistTitle: 'Work History & Delivered Files',
         rechHistTitle: 'Recharge History', navHome: 'Home', navSvc: 'Services', navApply: 'Order',
-        navHist: 'History', navRech: 'Recharge', okBtn: 'OK', abPay: 'Payment', abSet: 'Settings',
-        admOrdersNav: '📋 Orders & File Delivery', admPayNav: '💰 Recharge & Balance',
-        admSvcNav: '🛠️ Services & Photos', admSetNav: '⚙️ Site, Headings & Work Status',
-        admPillSub: 'File Delivery + Full CMS', admTotalApp: 'Total Orders', admOpenApp: 'New / Active',
+        navHist: 'History', navRech: 'Recharge', okBtn: 'OK', abPay: 'Payment', abChat: 'Chat', abDesign: 'Design',
+        admOrdersNav: '📋 Orders & Delivery', admChatNav: '💬 Live Chat', admPayNav: '💰 Recharge & Balance',
+        admSvcNav: '🛠️ Services & Photos', admDesignNav: '🎨 Design Studio', admSetNav: '⚙️ Site & Headings',
+        admPillSub: 'Live Chat + Design Studio', admTotalApp: 'Total Orders', admOpenApp: 'New / Active',
         admOrdersTitle: 'All Customer Orders & File Delivery',
+        chatSupportTitle: '💬 Live Support Chat', chatSupportSub: 'Chat directly with Admin', sendBtn: 'Send',
         noticeModalTitle: 'Important Notice', installGuideTitle: '📲 App Install Guide',
         osAndroid: '🤖 Android (Chrome): Tap ⋮ → Install app or Add to Home screen.',
         osIos: '🍎 iPhone (Safari): Tap Share (⬆️) → Add to Home Screen.',
         osPc: '💻 PC (Chrome / Edge): Click Install (⊕) in the address bar.',
         phFullName: 'Your full name', phOrderDetails: 'Write necessary details for your order...',
-        phAdmSearch: 'Search by name, mobile, WhatsApp or service...'
+        phAdmSearch: 'Search by name, mobile, WhatsApp or service...', phChatMsg: 'Write your message...'
       }
     };
 
-    // DYNAMIC BANGLA -> ENGLISH DICTIONARY (FOR CMS HEADINGS, SERVICES, TAGS, STATUSES)
     const BN_TO_EN_MAP = {
-      'সিস্টেম সচল': 'System Active',
-      'স্বাগতম! 👋': 'Welcome! 👋',
+      'সিস্টেম সচল': 'System Active', 'স্বাগতম! 👋': 'Welcome! 👋',
       'আপনার অ্যাকাউন্টে সাইন ইন করুন': 'Sign in to your account',
       'একসাথে সবকিছু সমাধান': 'All Solutions in One Place',
-      'অটো সার্ভিস': 'Auto Services',
-      'ইনস্ট্যান্ট অটো': 'Instant Auto',
-      'অর্ডার সার্ভিস': 'Order Services',
-      'সব অর্ডার': 'All Orders',
-      'সনদ ও অন্যান্য সার্ভিস': 'Certificates & Others',
-      'সার্ভিস সমূহ': 'All Services',
-      'বর্তমান ব্যালেন্স': 'Current Balance',
-      'ড্যাশবোর্ড নোটিশ': 'Dashboard Notice',
-      'কাজ বন্ধ': 'Work Closed',
-      'কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।': 'Options will appear here once work reopens.',
+      'অটো সার্ভিস': 'Auto Services', 'ইনস্ট্যান্ট অটো': 'Instant Auto',
+      'অর্ডার সার্ভিস': 'Order Services', 'সব অর্ডার': 'All Orders',
+      'সনদ ও অন্যান্য সার্ভিস': 'Certificates & Others', 'সার্ভিস সমূহ': 'All Services',
+      'বর্তমান ব্যালেন্স': 'Current Balance', 'ড্যাশবোর্ড নোটিশ': 'Dashboard Notice',
+      'কাজ বন্ধ': 'Work Closed', 'কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।': 'Options will appear here once work reopens.',
       'আসসালামু আলাইকুম 🥰': 'Assalamu Alaikum 🥰',
       'আমাদের সকল অনলাইন সেবা ২৪ ঘণ্টা চালু রয়েছে।': 'All our online services are open 24/7.',
-      'আমাদের সকল অনলাইন সেবা ২৪ ঘণ্টা চালু রয়েছে। সরাসরি সাপোর্ট এবং নতুন সার্ভিস সম্পর্কে জানতে WhatsApp করুন।': 'All our online services are available 24/7. Contact us on WhatsApp for direct support.',
+      'আমাদের অনলাইন সেবা কেন্দ্র ২৪ ঘণ্টা চালু রয়েছে।': 'Our online service center is open 24/7.',
       'উপরের নাম্বারে Send Money করে Transaction ID লিখে রিকোয়েস্ট পাঠান।': 'Send Money to any number above and submit your Transaction ID.',
-      'উপরের নাম্বারে Send Money করে Transaction ID (TrxID) লিখে রিকোয়েস্ট পাঠান।': 'Send Money to any number above and submit your Transaction ID (TrxID).',
       'আমরা সরকারি ওয়েবসাইট নই; আবেদনকারীর অনুমতি নিয়ে অনলাইন ফর্ম পূরণে সহায়তা করি। OTP, পাসওয়ার্ড বা পূর্ণ পরিচয়পত্র নম্বর শেয়ার করবেন না।': 'We are not a government website; we assist with online form filling with applicant consent. Never share OTP, passwords, or full NID numbers.',
-      // Statuses & Tags
       'নতুন': 'New', 'প্রক্রিয়াধীন': 'Processing', 'সম্পন্ন': 'Completed', 'বাতিল': 'Cancelled',
       'pending': 'Pending', 'approved': 'Approved', 'rejected': 'Rejected',
       'অটো': 'Auto', 'অর্ডার': 'Order', 'লিস্ট': 'List', 'সনদ': 'Certificate',
       'সার্ভিস': 'Service', 'শপ': 'Shop', 'কোর্স': 'Course', 'হেল্প': 'Help', 'হিস্টোরি': 'History', 'ফ্রি': 'Free',
-      'ব্যবহারকারী': 'User', 'গ্রাহক': 'Customer', 'অ্যাডমিন ড্যাশবোর্ড': 'Admin Dashboard',
-      // Default Services
-      'সার্ভার কপি': 'Server Copy',
-      'সাইন টু সার্ভার কপি': 'Sign to Server Copy',
-      'Sn to SV লিস্ট': 'Sn to SV List',
-      'টিন সার্টিফিকেট': 'TIN Certificate',
-      'সিগনেচার কপি': 'Signature Copy',
-      'জন্ম নিবন্ধন অটো': 'Birth Reg Auto',
-      'সাইন কপি অর্ডার': 'Sign Copy Order',
-      'আইডি কার্ড অর্ডার': 'ID Card Order',
-      'অর্ডার টেক্স': 'Text Order',
-      'অর্ডার ফাইল': 'File Order',
-      'বায়োমেট্রিক যে কোন সিম': 'Biometric Any SIM',
-      'ভাতা আবেদন কপি': 'Allowance Application Copy',
-      'সুরক্ষা কার্ড তৈরি': 'Surokkha Card Create',
-      'সুরক্ষা কার্ড লিস্ট': 'Surokkha Card List',
-      'ট্রেড লাইসেন্স': 'Trade License',
-      'নাগরিক সনদ': 'Citizen Certificate',
-      'ওয়ারিশ সনদ': 'Heir Certificate',
-      'প্রত্যয়ন সনদ': 'Attestation Certificate',
-      'Certificate সার্ভিস': 'Certificate Service',
-      'CV মেইকার': 'CV Maker',
-      'ডিজিটাল শপ': 'Digital Shop',
-      'ভিডিও ও সার্ভিস': 'Video & Course',
-      'সাপোর্ট সেন্টার': 'Support Center',
-      'কাজের হিস্টোরি': 'Work History',
-      'রিচার্জ হিস্টোরি': 'Recharge History',
-      // Old default service names
-      'নতুন পাসপোর্ট / রিনিউ': 'New Passport / Renewal',
-      'নতুন পাসপোর্ট': 'New Passport',
-      'জাতীয় পরিচয়পত্র সহায়তা': 'NID Correction & Help',
-      'জন্ম ও মৃত্যু নিবন্ধন': 'Birth & Death Registration',
-      'পুলিশ ক্লিয়ারেন্স': 'Police Clearance',
-      'ভিসা ও টিকিট সেবা': 'Visa & Ticket Help',
-      'সিভি ও চাকরির আবেদন': 'CV & Job Application'
+      'সার্ভার কপি': 'Server Copy', 'সাইন টু সার্ভার কপি': 'Sign to Server Copy', 'Sn to SV লিস্ট': 'Sn to SV List',
+      'টিন সার্টিফিকেট': 'TIN Certificate', 'সিগনেচার কপি': 'Signature Copy', 'জন্ম নিবন্ধন অটো': 'Birth Reg Auto',
+      'সাইন কপি অর্ডার': 'Sign Copy Order', 'আইডি কার্ড অর্ডার': 'ID Card Order', 'অর্ডার টেক্স': 'Text Order',
+      'অর্ডার ফাইল': 'File Order', 'বায়োমেট্রিক যে কোন সিম': 'Biometric Any SIM', 'ভাতা আবেদন কপি': 'Allowance Application Copy',
+      'সুরক্ষা কার্ড তৈরি': 'Surokkha Card Create', 'সুরক্ষা কার্ড লিস্ট': 'Surokkha Card List',
+      'ট্রেড লাইসেন্স': 'Trade License', 'নাগরিক সনদ': 'Citizen Certificate', 'ওয়ারিশ সনদ': 'Heir Certificate',
+      'প্রত্যয়ন সনদ': 'Attestation Certificate', 'Certificate সার্ভিস': 'Certificate Service',
+      'CV মেইকার': 'CV Maker', 'ডিজিটাল শপ': 'Digital Shop', 'ভিডিও ও সার্ভিস': 'Video & Course',
+      'সাপোর্ট সেন্টার': 'Support Center', 'কাজের হিস্টোরি': 'Work History', 'রিচার্জ হিস্টোরি': 'Recharge History'
     };
 
     function tr(txt) {
       const s = String(txt ?? '');
       if (currentLang !== 'en') return s;
-      if (BN_TO_EN_MAP[s]) return BN_TO_EN_MAP[s];
-      return s;
+      return BN_TO_EN_MAP[s] || s;
     }
 
     let currentLang = localStorage.getItem('os_lang') || 'bn';
@@ -1347,7 +1388,6 @@
         if (dict[k]) el.placeholder = dict[k];
       });
 
-      // Translate dynamic sections & lists immediately
       if (typeof renderPresetButtons === 'function') renderPresetButtons();
       if (typeof applySettingsUI === 'function') applySettingsUI();
       if (typeof renderServicesUI === 'function') renderServicesUI();
@@ -1389,7 +1429,7 @@
       else installModal.classList.remove('hidden');
     }
 
-    // ==================== THEME & COLOR ENGINE ====================
+    // ==================== THEME & DESIGN STUDIO ENGINE ====================
     const THEME_PRESETS = [
       { id: 'purple', nameBn: 'ডিফল্ট পার্পল', nameEn: 'Default Purple', p: '#6366F1', s: '#7C3AED', auto: '#F97316', order: '#0EA5E9' },
       { id: 'ocean', nameBn: 'ওশান ব্লু', nameEn: 'Ocean Blue', p: '#0284C7', s: '#2563EB', auto: '#F97316', order: '#0EA5E9' },
@@ -1463,7 +1503,7 @@
 
     const IDLE_MS = 20 * 60 * 1000;
     let lastActiveAt = Date.now();
-    function checkIdle() { if (user && Date.now() - lastActiveAt > IDLE_MS) { logout(currentLang === 'en' ? 'Auto-logged out for security.' : 'অটো-লগআউট হয়েছে।'); return true; } return false; }
+    function checkIdle() { if (user && Date.now() - lastActiveAt > IDLE_MS) { logout(currentLang === 'en' ? 'Auto-logged out.' : 'অটো-লগআউট হয়েছে।'); return true; } return false; }
     function touchActivity() { if (user && !checkIdle()) lastActiveAt = Date.now(); }
     ['click', 'keydown', 'touchstart', 'input'].forEach(ev => document.addEventListener(ev, touchActivity, { passive: true }));
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkIdle(); });
@@ -1471,6 +1511,7 @@
 
     let db = null, user = null, admin = false, userBalance = 0;
     let adminAppsCache = [], myAppsCache = [], myRechargesCache = [], allRechargesCache = [];
+    let chatPollTimer = null, allChatsCache = [], activeAdminChatUid = '';
 
     const DEFAULT_CMS = {
       work_open: true,
@@ -1491,7 +1532,8 @@
       popup_show: true,
       admin_online: true,
       popup_greet: 'আসসালামু আলাইকুম 🥰',
-      disclaimer: 'আমরা সরকারি ওয়েবসাইট নই; আবেদনকারীর অনুমতি নিয়ে অনলাইন ফর্ম পূরণে সহায়তা করি। OTP, পাসওয়ার্ড বা পূর্ণ পরিচয়পত্র নম্বর শেয়ার করবেন না।'
+      disclaimer: 'আমরা সরকারি ওয়েবসাইট নই; আবেদনকারীর অনুমতি নিয়ে অনলাইন ফর্ম পূরণে সহায়তা করি। OTP, পাসওয়ার্ড বা পূর্ণ পরিচয়পত্র নম্বর শেয়ার করবেন না।',
+      design: { layout: 'classic', cols: '2', radius: '16px', heroStyle: 'blue', topHtml: '', bottomHtml: '', customCss: '' }
     };
 
     const DEFAULT_SETTINGS = {
@@ -1513,7 +1555,6 @@
       { id: 'd7', category: 'auto', name: 'জন্ম নিবন্ধন অটো', description: 'অনলাইন জন্ম নিবন্ধন অটো', price: 10, tag: 'অটো', icon: '👶', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
       { id: 'd8', category: 'auto', name: 'Face Bypass', description: 'ফেস ভেরিফিকেশন সহায়তা', price: 40, tag: 'অটো', icon: '👤', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
       { id: 'd9', category: 'auto', name: 'Nagad Pin Reset', description: 'নগদ পিন রিসেট সহায়তা', price: 100, tag: 'অটো', icon: '🔑', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
-
       { id: 'd10', category: 'order', name: 'সাইন কপি অর্ডার', description: 'এনআইডি সাইন কপি অর্ডার', price: 220, tag: 'অর্ডার', icon: '📑', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
       { id: 'd11', category: 'order', name: 'আইডি কার্ড অর্ডার', description: 'আইডি কার্ড অর্ডার সেবা', price: 230, tag: 'অর্ডার', icon: '🪪', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
       { id: 'd12', category: 'order', name: 'অর্ডার টেক্স', description: 'টেক্সট ফরম্যাট অর্ডার', price: 0, tag: 'অর্ডার', icon: '📃', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
@@ -1528,7 +1569,6 @@
       { id: 'd21', category: 'order', name: 'ভাতা আবেদন কপি', description: 'ভাতা আবেদন কপি উত্তোলন', price: 50, tag: 'অর্ডার', icon: '🤝', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
       { id: 'd22', category: 'order', name: 'Call list 3month', description: '৩ মাসের কল লিস্ট অর্ডার', price: 0, tag: 'অর্ডার', icon: '📞', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
       { id: 'd23', category: 'order', name: 'Call list 6month', description: '৬ মাসের কল লিস্ট অর্ডার', price: 0, tag: 'অর্ডার', icon: '☎️', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
-
       { id: 'd24', category: 'other', name: 'সুরক্ষা কার্ড তৈরি', description: 'সুরক্ষা কার্ড তৈরি সেবা', price: 50, tag: 'অর্ডার', icon: '🛡️', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
       { id: 'd25', category: 'other', name: 'সুরক্ষা কার্ড লিস্ট', description: 'সুরক্ষা কার্ড তালিকা', price: 0, tag: 'লিস্ট', icon: '📑', image_url: '', action_type: 'history', work_status: 'open', is_active: true },
       { id: 'd26', category: 'other', name: 'ট্রেড লাইসেন্স', description: 'ট্রেড লাইসেন্স আবেদন', price: 100, tag: 'সনদ', icon: '🏪', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
@@ -1539,7 +1579,7 @@
       { id: 'd31', category: 'other', name: 'CV মেইকার', description: 'প্রফেশনাল সিভি তৈরি', price: 20, tag: 'সার্ভিস', icon: '📄', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
       { id: 'd32', category: 'other', name: 'ডিজিটাল শপ', description: 'ডিজিটাল প্রোডাক্ট শপ', price: 0, tag: 'শপ', icon: '🛍️', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
       { id: 'd33', category: 'other', name: 'ভিডিও ও সার্ভিস', description: 'ভিডিও টিউটোরিয়াল ও কোর্স', price: 0, tag: 'কোর্স', icon: '▶️', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
-      { id: 'd34', category: 'other', name: 'সাপোর্ট সেন্টার', description: 'সরাসরি এডমিন সাপোর্ট', price: 0, tag: 'হেল্প', icon: '🎧', image_url: '', action_type: 'whatsapp', work_status: 'open', is_active: true },
+      { id: 'd34', category: 'other', name: 'সাপোর্ট সেন্টার', description: 'সরাসরি এডমিন সাপোর্ট', price: 0, tag: 'হেল্প', icon: '🎧', image_url: '', action_type: 'chat', work_status: 'open', is_active: true },
       { id: 'd35', category: 'other', name: 'কাজের হিস্টোরি', description: 'আপনার সকল কাজের তালিকা', price: 0, tag: 'হিস্টোরি', icon: '🕒', image_url: '', action_type: 'history', work_status: 'open', is_active: true },
       { id: 'd36', category: 'other', name: 'রিচার্জ হিস্টোরি', description: 'ব্যালেন্স রিচার্জ তালিকা', price: 0, tag: 'হিস্টোরি', icon: '🧾', image_url: '', action_type: 'recharge_history', work_status: 'open', is_active: true }
     ];
@@ -1565,10 +1605,8 @@
     function switchAuth(tab) {
       if (tab === 'signup' && siteSettings.allow_signup === false) return;
       const isLogin = tab === 'login';
-      loginBox.classList.toggle('hidden', !isLogin);
-      signupBox.classList.toggle('hidden', isLogin);
-      tabLogin.classList.toggle('active', isLogin);
-      tabSignup.classList.toggle('active', !isLogin);
+      loginBox.classList.toggle('hidden', !isLogin); signupBox.classList.toggle('hidden', isLogin);
+      tabLogin.classList.toggle('active', isLogin); tabSignup.classList.toggle('active', !isLogin);
     }
 
     function toggleDrawer(open) { drawer.classList.toggle('hidden', !open); drawerBackdrop.classList.toggle('hidden', !open); }
@@ -1586,21 +1624,20 @@
       scrollTo(0, 0);
     }
 
-    function openOrderView(svcName = '') {
-      navTo('apply');
-      if (svcName) cs.value = svcName;
-      onServiceChange();
-    }
+    function openOrderView(svcName = '') { navTo('apply'); if (svcName) cs.value = svcName; onServiceChange(); }
 
     function openAdminTab(tab) {
-      ['orders', 'payments', 'services', 'settings'].forEach(t => {
+      ['orders', 'chat', 'payments', 'services', 'design', 'settings'].forEach(t => {
         document.getElementById('asec-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('atab-' + t).classList.toggle('active', t === tab);
-        document.getElementById('abn-' + t).classList.toggle('active', t === tab);
+        const b = document.getElementById('abn-' + t);
+        if (b) b.classList.toggle('active', t === tab);
       });
+      if (tab === 'chat') loadAdminChats();
       scrollTo(0, 0);
     }
 
+    // ==================== ALL-FILE UPLOAD & DOWNLOAD ====================
     function readFileAsDataURL(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1680,6 +1717,58 @@
     }
     esActionType.addEventListener('change', () => esCustomLinkWrap.classList.toggle('hidden', esActionType.value !== 'link'));
 
+    // ==================== NO-CODE DESIGN STUDIO APPLY ====================
+    function applyDesignStudio() {
+      const cms = { ...DEFAULT_CMS, ...(siteSettings.cms_config || {}) };
+      const d = { ...DEFAULT_CMS.design, ...(cms.design || {}) };
+      document.body.classList.remove('tpl-classic', 'tpl-glass', 'tpl-compact', 'tpl-bold');
+      document.body.classList.add('tpl-' + (d.layout || 'classic'));
+      document.documentElement.style.setProperty('--grid-cols-mob', d.cols || '2');
+      document.documentElement.style.setProperty('--card-radius', d.radius || '16px');
+
+      heroBalCard.classList.remove('hero-blue', 'hero-darkgold', 'hero-emerald', 'hero-sunset');
+      if (d.heroStyle && d.heroStyle !== 'blue') heroBalCard.classList.add('hero-' + d.heroStyle);
+
+      customTopBlock.innerHTML = d.topHtml || '';
+      customBottomBlock.innerHTML = d.bottomHtml || '';
+      customDesignCssTag.textContent = d.customCss || '';
+
+      dsLayout.value = d.layout || 'classic';
+      dsCols.value = d.cols || '2';
+      dsRadius.value = d.radius || '16px';
+      dsHeroStyle.value = d.heroStyle || 'blue';
+      dsCustomTopHtml.value = d.topHtml || '';
+      dsCustomBottomHtml.value = d.bottomHtml || '';
+      dsCustomCss.value = d.customCss || '';
+    }
+
+    function insertDesignSnippet(targetId, type) {
+      const el = document.getElementById(targetId);
+      if (type === 'clear') { el.value = ''; return; }
+      if (type === 'banner') {
+        el.value += `\n<div style="background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;padding:16px;border-radius:16px;margin-bottom:12px;text-align:center">\n  <b style="font-size:16px">🎉 বিশেষ অফার চলছে!</b>\n  <div style="font-size:13px;opacity:.9;margin-top:4px">সব অনলাইন সেবায় দ্রুত ডেলিভারি ও সেরা সাপোর্ট।</div>\n</div>`;
+      } else if (type === 'card') {
+        el.value += `\n<div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:10px">\n  <div><b>📌 সরাসরি সহায়তা</b><div class="muted">যেকোনো প্রয়োজনে লাইভ চ্যাট করুন</div></div>\n  <button type="button" class="btn-sm" onclick="openCustomerChat()">💬 চ্যাট</button>\n</div>`;
+      } else if (type === 'notice') {
+        el.value += `\n<div class="notice success" style="text-align:center">\n  <b>✅ ১০০% বিশ্বস্ত ও দ্রুত সেবা — যেকোনো সমস্যায় সাপোর্ট নিন।</b>\n</div>`;
+      }
+    }
+
+    designForm.onsubmit = async e => {
+      e.preventDefault();
+      const cmsPayload = {
+        ...(siteSettings.cms_config || DEFAULT_CMS),
+        design: {
+          layout: dsLayout.value, cols: dsCols.value, radius: dsRadius.value, heroStyle: dsHeroStyle.value,
+          topHtml: dsCustomTopHtml.value, bottomHtml: dsCustomBottomHtml.value, customCss: dsCustomCss.value
+        }
+      };
+      const r = await db.from('site_settings').upsert({ id: 1, cms_config: cmsPayload });
+      if (r.error) return showMsg(r.error.message, 'error');
+      showMsg('নতুন ডিজাইন সেভ ও লাইভ হয়েছে!', 'success');
+      await loadSharedConfig();
+    };
+
     function applySettingsUI() {
       const cms = { ...DEFAULT_CMS, ...(siteSettings.cms_config || {}) };
       const siteName = siteSettings.site_name || 'Online Service';
@@ -1740,7 +1829,6 @@
           <button type="button" class="light btn-sm" onclick="copyText('${esc(m.num)}')">${currentLang === 'en' ? 'Copy' : 'কপি'}</button>
         </div>`).join('') || `<div class="muted">${currentLang === 'en' ? 'No payment number set.' : 'পেমেন্ট নাম্বার সেট করা নেই।'}</div>`;
 
-      // Update PayMode options
       if (payMode && payMode.options.length >= 5) {
         payMode.options[1].textContent = currentLang === 'en' ? 'bKash (Direct Payment + TrxID)' : 'bKash (সরাসরি পেমেন্ট + TrxID)';
         payMode.options[2].textContent = currentLang === 'en' ? 'Nagad (Direct Payment + TrxID)' : 'Nagad (সরাসরি পেমেন্ট + TrxID)';
@@ -1748,7 +1836,6 @@
         payMode.options[4].textContent = currentLang === 'en' ? 'Pay Later / After Work' : 'কাজ শেষে / যোগাযোগ করে পেমেন্ট';
       }
 
-      // Admin settings fields
       stWorkOpen.value = String(cms.work_open !== false);
       stWorkClosedTitle.value = cms.work_closed_title || 'কাজ বন্ধ';
       stWorkClosedSub.value = cms.work_closed_sub || 'কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।';
@@ -1768,6 +1855,7 @@
       stNagad.value = siteSettings.nagad || ''; stRocket.value = siteSettings.rocket || '';
       stPayNote.value = siteSettings.payment_note || ''; stSignup.value = String(allowSignup);
 
+      applyDesignStudio();
       updateWorkStateUI();
     }
 
@@ -1843,8 +1931,8 @@
                 <div>
                   <b>${esc(tr(s.name))}</b>
                   <span class="status-chip">${esc(s.category || 'auto')}</span>
-                  <span class="status-chip ${s.work_status === 'closed' ? 'cancel' : 'done'}">${s.work_status === 'closed' ? (currentLang === 'en' ? 'Closed' : 'কাজ বন্ধ') : (currentLang === 'en' ? 'Open' : 'কাজ চালু')}</span>
-                  <div class="muted">${esc(s.description)} · <b>৳ ${Number(s.price || 0)}</b></div>
+                  <span class="status-chip ${s.work_status === 'closed' ? 'cancel' : 'done'}">${s.work_status === 'closed' ? 'কাজ বন্ধ' : 'কাজ চালু'}</span>
+                  <div class="muted">${esc(String(s.description || '').slice(0, 90))} · <b>৳ ${Number(s.price || 0)}</b></div>
                 </div>
               </div>
               <div style="display:flex;gap:7px">
@@ -1862,6 +1950,7 @@
       const act = s.action_type || 'apply';
       if (act === 'history' || act === 'recharge_history') { navTo('history'); return; }
       if (act === 'whatsapp') { window.open(waFab.href, '_blank'); return; }
+      if (act === 'chat') { openCustomerChat(); return; }
       if (act === 'link' && safeUrl(s.action_url)) { window.open(safeUrl(s.action_url), '_blank'); return; }
       openOrderView(s.name);
     }
@@ -1880,6 +1969,13 @@
     function onServiceChange() {
       const svc = servicesList.find(s => s.name === cs.value);
       ordPrice.textContent = (svc ? Number(svc.price || 0) : 0).toFixed(2);
+      if (svc && svc.description) {
+        selectedDescBox.classList.remove('hidden');
+        selectedDescText.textContent = svc.description;
+      } else {
+        selectedDescBox.classList.add('hidden');
+        selectedDescText.textContent = '';
+      }
       toggleDirectPay();
       updateWorkStateUI();
     }
@@ -1940,7 +2036,7 @@
       if (siteSettings.allow_signup === false) return showAuthMsg(currentLang === 'en' ? 'Registration is closed.' : 'রেজিস্ট্রেশন বন্ধ আছে।', 'error');
       let r = await db.auth.signUp({ email: se.value, password: sw.value, options: { data: { full_name: sn.value, phone: sp.value } } });
       if (r.error) return showAuthMsg(r.error.message, 'error');
-      showAuthMsg(currentLang === 'en' ? 'Registration successful! Check inbox to confirm email.' : 'Registration সফল। Inbox চেক করে ইমেইল confirm করুন।', 'success');
+      showAuthMsg(currentLang === 'en' ? 'Registration successful! Check inbox.' : 'Registration সফল। Inbox চেক করুন।', 'success');
       signup.reset(); switchAuth('login');
     };
 
@@ -1950,7 +2046,7 @@
       if (!email) return showAuthMsg(currentLang === 'en' ? 'Enter your email first.' : 'আগে ইমেইল বক্সে আপনার ইমেইল লিখুন।');
       const r = await db.auth.resetPasswordForEmail(email);
       if (r.error) return showAuthMsg(r.error.message, 'error');
-      showAuthMsg(currentLang === 'en' ? 'Password reset link sent to your email.' : 'পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।', 'success');
+      showAuthMsg(currentLang === 'en' ? 'Password reset link sent.' : 'পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।', 'success');
     }
 
     async function start(u) {
@@ -1975,24 +2071,25 @@
       custBottomNav.classList.toggle('hidden', admin); adminBottomNav.classList.toggle('hidden', !admin);
       topBalPill.classList.toggle('hidden', admin);
 
+      if (chatPollTimer) clearInterval(chatPollTimer);
       if (admin) {
         adminHeroName.textContent = displayName; adminEmailPill.textContent = '👤 ' + (u.email || '');
-        openAdminTab('orders'); loadAllAdmin(); loadRechargesAdmin(); loadNotifyStatus();
+        openAdminTab('orders'); loadAllAdmin(); loadRechargesAdmin(); loadNotifyStatus(); loadAdminChats();
+        chatPollTimer = setInterval(loadAdminChats, 6000);
       } else {
         if (!cn.value) cn.value = displayName;
         if (!cp.value) cp.value = phone;
         if (!cwa.value) cwa.value = phone;
         if (!cemail.value) cemail.value = u.email || '';
-        navTo('dash'); loadCustomerData();
+        navTo('dash'); loadCustomerData(); loadCustomerChat();
+        chatPollTimer = setInterval(loadCustomerChat, 5000);
 
         const cms = siteSettings.cms_config || DEFAULT_CMS;
         if (cms.popup_show !== false && !sessionStorage.getItem('os_popup_seen')) {
           sessionStorage.setItem('os_popup_seen', '1');
           const online = cms.admin_online !== false;
           asCircle.textContent = online ? '✓' : '✕'; asCircle.classList.toggle('offline', !online);
-          asTitle.textContent = currentLang === 'en'
-            ? ('Admin Status: ' + (online ? 'Online' : 'Offline'))
-            : ('এডমিন স্ট্যাটাস: ' + (online ? 'অনলাইন' : 'অফলাইন'));
+          asTitle.textContent = currentLang === 'en' ? ('Admin Status: ' + (online ? 'Online' : 'Offline')) : ('এডমিন স্ট্যাটাস: ' + (online ? 'অনলাইন' : 'অফলাইন'));
           asGreet.textContent = tr(cms.popup_greet || 'আসসালামু আলাইকুম 🥰');
           adminStatusModal.classList.remove('hidden');
         }
@@ -2010,7 +2107,8 @@
     }
 
     async function logout(reasonMsg) {
-      if (db) await db.auth.signOut().catch(() => {});
+      if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
+      if (db) { try { await db.auth.signOut(); } catch (_) {} }
       try { localStorage.removeItem('os_remember'); sessionStorage.removeItem('os_popup_seen'); } catch (e) {}
       user = null; admin = false; userBalance = 0; clearAlerts();
       appShell.classList.add('hidden'); authGate.classList.remove('hidden'); document.body.classList.remove('logged-in');
@@ -2098,6 +2196,7 @@
       renderCustomerLists();
     }
 
+    // ==================== FIXED ORDER SUBMIT (NO .catch ON SUPABASE BUILDER!) ====================
     applyForm.onsubmit = async e => {
       e.preventDefault();
       const svc = servicesList.find(s => s.name === cs.value);
@@ -2131,12 +2230,16 @@
             p_details: cd.value, p_amount: price, p_method: 'wallet', p_trx_id: ''
           });
           if (!rpcRes.error) {
-            const latest = await db.from('applications').select('id').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle();
-            if (latest.data?.id && (extraFields.customer_whatsapp || extraFields.customer_email || extraFields.customer_file_url)) {
-              await db.from('applications').update(extraFields).eq('id', latest.data.id).catch(() => {});
-            }
+            try {
+              const latest = await db.from('applications').select('id').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle();
+              if (latest.data?.id && (extraFields.customer_whatsapp || extraFields.customer_email || extraFields.customer_file_url)) {
+                await db.from('applications').update(extraFields).eq('id', latest.data.id);
+              }
+            } catch (_) {}
             showMsg(currentLang === 'en' ? 'Order submitted & paid from wallet!' : 'ব্যালেন্স থেকে পেমেন্টসহ আবেদন সফলভাবে জমা হয়েছে!', 'success');
-            cFile.value = ''; cd.value = ''; loadCustomerData(); return;
+            cFile.value = ''; cd.value = '';
+            await loadCustomerData();
+            return;
           }
         }
 
@@ -2148,16 +2251,16 @@
           ...extraFields
         };
 
-        let r = await db.from('applications').insert(payload);
+        const r = await db.from('applications').insert(payload);
         if (r.error && String(r.error.message).toLowerCase().includes('column')) {
-          return showMsg(currentLang === 'en' ? 'Please run the SQL migration in Supabase first.' : 'নতুন ফাইল ও WhatsApp/Email কলাম সেভ করতে Supabase SQL Editor-এ দেওয়া SQL-টি রান করুন।', 'error');
+          return showMsg(currentLang === 'en' ? 'Please run the SQL in Supabase first.' : 'নতুন ফাইল ও WhatsApp/Email কলাম সেভ করতে Supabase SQL Editor-এ দেওয়া SQL-টি রান করুন।', 'error');
         }
         if (r.error) return showMsg(r.error.message, 'error');
         showMsg(currentLang === 'en' ? 'Order submitted successfully!' : 'আবেদন ও ফাইল সফলভাবে জমা হয়েছে!', 'success');
         cFile.value = ''; cd.value = ''; ordSender.value = ''; ordTrx.value = '';
         await loadCustomerData();
       } catch (err) {
-        showMsg(err.message || 'Upload error.', 'error');
+        showMsg(err?.message || 'Upload error.', 'error');
       } finally {
         submitOrderBtn.disabled = false;
         submitOrderBtn.textContent = LANG_DICT[currentLang].submitOrder;
@@ -2175,7 +2278,160 @@
       rechargeForm.reset(); loadCustomerData(); navTo('history');
     };
 
-    // ==================== ADMIN ORDERS & ALL-FILE DELIVERY ====================
+    // ==================== LIVE CHAT SYSTEM (CUSTOMER & ADMIN) ====================
+    function openCustomerChat() {
+      chatModal.classList.remove('hidden');
+      loadCustomerChat(true);
+    }
+    function closeCustomerChat() { chatModal.classList.add('hidden'); }
+
+    async function loadCustomerChat(markRead = false) {
+      if (!db || !user || admin) return;
+      const r = await db.from('live_chats').select('*').eq('user_id', user.id).order('created_at', { ascending: true });
+      if (r.error) {
+        if (chatMessagesBox) chatMessagesBox.innerHTML = `<div class="muted" style="text-align:center;margin:auto">লাইভ চ্যাট চালু করতে Supabase-এ নতুন SQL রান করুন।</div>`;
+        return;
+      }
+      const msgs = r.data || [];
+      const unread = msgs.filter(m => m.sender === 'admin' && !m.is_read).length;
+      chatUnreadBadge.classList.toggle('hidden', unread === 0);
+      chatUnreadBadge.textContent = unread;
+
+      if (markRead && unread > 0) {
+        try { await db.from('live_chats').update({ is_read: true }).eq('user_id', user.id).eq('sender', 'admin'); } catch (_) {}
+        chatUnreadBadge.classList.add('hidden');
+      }
+
+      chatMessagesBox.innerHTML = msgs.map(m => {
+        const isMe = m.sender === 'user';
+        const hasAtt = !!safeFileUrl(m.attachment_url);
+        return `
+          <div class="chat-bubble ${isMe ? 'me' : 'other'}">
+            ${esc(m.message)}
+            ${hasAtt ? `<div style="margin-top:6px"><button type="button" class="${isMe ? 'light' : 'green'} btn-sm" onclick="downloadAnyFile('${esc(m.attachment_url)}','${esc(m.attachment_name || 'file')}')">📎 ${esc(m.attachment_name || 'File')}</button></div>` : ''}
+            <span class="chat-meta">${isMe ? (currentLang === 'en' ? 'You' : 'আপনি') : 'Admin'} · ${new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+          </div>`;
+      }).join('') || `<div class="muted" style="text-align:center;margin:auto">${currentLang === 'en' ? 'No messages yet. Say hello to Admin!' : 'কোনো মেসেজ নেই। এখান থেকে সরাসরি অ্যাডমিনের সাথে কথা বলুন!'}</div>`;
+
+      chatMessagesBox.scrollTop = chatMessagesBox.scrollHeight;
+    }
+
+    chatForm.onsubmit = async e => {
+      e.preventDefault();
+      const txt = chatInput.value.trim();
+      const file = chatFile.files && chatFile.files[0];
+      if (!txt && !file) return;
+      try {
+        let att = { url: '', name: '' };
+        if (file) att = await uploadOrderFile(file, 'chat');
+        const r = await db.from('live_chats').insert({
+          user_id: user.id,
+          user_name: dashUserFullName.textContent || user.email,
+          user_email: user.email || '',
+          sender: 'user',
+          message: txt || (file ? file.name : ''),
+          attachment_url: att.url,
+          attachment_name: att.name,
+          is_read: false
+        });
+        if (r.error) return showMsg(r.error.message, 'error');
+        chatInput.value = ''; chatFile.value = '';
+        await loadCustomerChat(true);
+      } catch (err) { showMsg(err.message, 'error'); }
+    };
+
+    async function loadAdminChats() {
+      if (!db || !admin) return;
+      const r = await db.from('live_chats').select('*').order('created_at', { ascending: true });
+      if (r.error) { adminChatUsers.innerHTML = `<div class="muted">live_chats SQL রান করুন।</div>`; return; }
+      allChatsCache = r.data || [];
+
+      const unreadTotal = allChatsCache.filter(m => m.sender === 'user' && !m.is_read).length;
+      admChatBadge.classList.toggle('hidden', unreadTotal === 0);
+      admChatBadge.textContent = unreadTotal;
+
+      const byUser = {};
+      allChatsCache.forEach(m => {
+        if (!byUser[m.user_id]) byUser[m.user_id] = { uid: m.user_id, name: m.user_name || m.user_email || 'Customer', email: m.user_email || '', msgs: [], unread: 0 };
+        byUser[m.user_id].msgs.push(m);
+        if (m.sender === 'user' && !m.is_read) byUser[m.user_id].unread++;
+      });
+
+      const userList = Object.values(byUser).sort((a, b) => new Date(b.msgs[b.msgs.length - 1].created_at) - new Date(a.msgs[a.msgs.length - 1].created_at));
+      adminChatUsers.innerHTML = userList.map(u => `
+        <div class="chat-user-item ${activeAdminChatUid === u.uid ? 'active' : ''}" onclick="selectAdminChatUser('${u.uid}')">
+          <div style="min-width:0">
+            <b style="font-size:13px">${esc(u.name)}</b>
+            <div class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(u.msgs[u.msgs.length - 1].message)}</div>
+          </div>
+          ${u.unread > 0 ? `<span class="chat-badge-dot">${u.unread}</span>` : ''}
+        </div>`).join('') || '<div class="muted">কোনো কাস্টমার চ্যাট নেই।</div>';
+
+      if (activeAdminChatUid && byUser[activeAdminChatUid]) renderAdminChatThread(byUser[activeAdminChatUid]);
+    }
+
+    async function selectAdminChatUser(uid) {
+      activeAdminChatUid = uid;
+      try { await db.from('live_chats').update({ is_read: true }).eq('user_id', uid).eq('sender', 'user'); } catch (_) {}
+      await loadAdminChats();
+    }
+
+    function renderAdminChatThread(uObj) {
+      adminChatActiveUser.textContent = `${uObj.name} (${uObj.email})`;
+      adminClearChatBtn.classList.remove('hidden');
+      adminChatReplyForm.classList.remove('hidden');
+      adminChatThread.innerHTML = uObj.msgs.map(m => {
+        const isMe = m.sender === 'admin';
+        const hasAtt = !!safeFileUrl(m.attachment_url);
+        return `
+          <div class="chat-bubble ${isMe ? 'me' : 'other'}">
+            ${esc(m.message)}
+            ${hasAtt ? `<div style="margin-top:6px"><button type="button" class="${isMe ? 'light' : 'green'} btn-sm" onclick="downloadAnyFile('${esc(m.attachment_url)}','${esc(m.attachment_name || 'file')}')">📎 ${esc(m.attachment_name || 'File')}</button></div>` : ''}
+            <span class="chat-meta">${isMe ? 'Admin' : esc(uObj.name)} · ${new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+          </div>`;
+      }).join('');
+      adminChatThread.scrollTop = adminChatThread.scrollHeight;
+    }
+
+    adminChatReplyForm.onsubmit = async e => {
+      e.preventDefault();
+      if (!activeAdminChatUid) return;
+      const txt = adminChatInput.value.trim();
+      const file = adminChatFile.files && adminChatFile.files[0];
+      if (!txt && !file) return;
+      try {
+        let att = { url: '', name: '' };
+        if (file) att = await uploadOrderFile(file, 'chat');
+        const targetMsgs = allChatsCache.filter(m => m.user_id === activeAdminChatUid);
+        const ref = targetMsgs[0] || {};
+        const r = await db.from('live_chats').insert({
+          user_id: activeAdminChatUid,
+          user_name: ref.user_name || '',
+          user_email: ref.user_email || '',
+          sender: 'admin',
+          message: txt || (file ? file.name : ''),
+          attachment_url: att.url,
+          attachment_name: att.name,
+          is_read: false
+        });
+        if (r.error) return showMsg(r.error.message, 'error');
+        adminChatInput.value = ''; adminChatFile.value = '';
+        await loadAdminChats();
+      } catch (err) { showMsg(err.message, 'error'); }
+    };
+
+    async function deleteActiveUserChat() {
+      if (!activeAdminChatUid || !confirm('এই কাস্টমারের পুরো চ্যাট ডিলিট করতে চান?')) return;
+      const r = await db.from('live_chats').delete().eq('user_id', activeAdminChatUid);
+      if (r.error) return showMsg(r.error.message, 'error');
+      activeAdminChatUid = '';
+      adminClearChatBtn.classList.add('hidden');
+      adminChatReplyForm.classList.add('hidden');
+      adminChatThread.innerHTML = '<div class="muted" style="margin:auto">চ্যাট ডিলিট হয়েছে।</div>';
+      loadAdminChats();
+    }
+
+    // ==================== ADMIN ORDERS & RECHARGE DELETE ====================
     async function loadAllAdmin() {
       const r = await db.from('applications').select('*').order('created_at', { ascending: false });
       if (r.error) { allApps.textContent = r.error.message; return; }
@@ -2206,20 +2462,20 @@
           <td>
             <b>${esc(tr(a.service))}</b><br>
             <span class="muted">${esc(a.details)}</span><br>
-            ${hasCustFile ? `<button type="button" class="light btn-sm" style="margin-top:6px" onclick="downloadAnyFile('${esc(a.customer_file_url)}','${esc(a.customer_file_name || 'customer_file')}')">📥 ${currentLang === 'en' ? 'Customer File' : 'কাস্টমারের ফাইল'}: ${esc(a.customer_file_name || 'Download')}</button><br>` : ''}
+            ${hasCustFile ? `<button type="button" class="light btn-sm" style="margin-top:6px" onclick="downloadAnyFile('${esc(a.customer_file_url)}','${esc(a.customer_file_name || 'customer_file')}')">📥 কাস্টমারের ফাইল: ${esc(a.customer_file_name || 'Download')}</button><br>` : ''}
             <small class="muted">${new Date(a.created_at).toLocaleString(currentLang === 'en' ? 'en-US' : 'bn-BD')}</small>
           </td>
           <td>${Number(a.amount) > 0 ? `<b>৳${a.amount}</b><br>` : ''}<span class="muted">${esc(a.payment_method || '-')}</span>${a.trx_id ? `<br><code>${esc(a.trx_id)}</code>` : ''}</td>
           <td style="min-width:225px">
             <select id="s${a.id}" style="margin-bottom:7px;padding:8px">
-              <option value="নতুন" ${a.status === 'নতুন' ? 'selected' : ''}>${currentLang === 'en' ? 'New' : 'নতুন'}</option>
-              <option value="প্রক্রিয়াধীন" ${a.status === 'প্রক্রিয়াধীন' ? 'selected' : ''}>${currentLang === 'en' ? 'Processing' : 'প্রক্রিয়াধীন'}</option>
-              <option value="সম্পন্ন" ${a.status === 'সম্পন্ন' ? 'selected' : ''}>${currentLang === 'en' ? 'Completed' : 'সম্পন্ন'}</option>
-              <option value="বাতিল" ${a.status === 'বাতিল' ? 'selected' : ''}>${currentLang === 'en' ? 'Cancelled' : 'বাতিল'}</option>
+              <option value="নতুন" ${a.status === 'নতুন' ? 'selected' : ''}>নতুন</option>
+              <option value="প্রক্রিয়াধীন" ${a.status === 'প্রক্রিয়াধীন' ? 'selected' : ''}>প্রক্রিয়াধীন</option>
+              <option value="সম্পন্ন" ${a.status === 'সম্পন্ন' ? 'selected' : ''}>সম্পন্ন</option>
+              <option value="বাতিল" ${a.status === 'বাতিল' ? 'selected' : ''}>বাতিল</option>
             </select>
             <input id="n${a.id}" value="${esc(a.admin_note || '')}" placeholder="Admin note" style="margin-bottom:7px;padding:8px">
             <div style="background:var(--card-bg);border:1px dashed var(--border-strong);border-radius:10px;padding:7px;margin-bottom:8px">
-              <div style="font-size:11px;font-weight:700;margin-bottom:4px">📤 ${currentLang === 'en' ? 'Deliver File (All Files):' : 'ডেলিভারি ফাইল (সব ফাইল):'}</div>
+              <div style="font-size:11px;font-weight:700;margin-bottom:4px">📤 ডেলিভারি ফাইল (সব ফাইল):</div>
               <input type="file" id="af${a.id}" accept="*/*" style="margin:0;padding:3px;font-size:11px">
               ${hasAdminFile ? `<div style="margin-top:4px;font-size:11px;color:#10b981">✓ ${esc(a.admin_file_name || 'File')}</div>` : ''}
             </div>
@@ -2237,20 +2493,20 @@
         const updateObj = { status: document.getElementById('s' + id).value, admin_note: document.getElementById('n' + id).value };
         const fileEl = document.getElementById('af' + id);
         if (fileEl && fileEl.files && fileEl.files[0]) {
-          showMsg(currentLang === 'en' ? 'Uploading file...' : 'ফাইল আপলোড হচ্ছে, একটু অপেক্ষা করুন...');
+          showMsg('ফাইল আপলোড হচ্ছে, একটু অপেক্ষা করুন...');
           const up = await uploadOrderFile(fileEl.files[0], 'admin_delivery');
           updateObj.admin_file_url = up.url;
           updateObj.admin_file_name = up.name;
         }
         const r = await db.from('applications').update(updateObj).eq('id', id);
         if (r.error) return showMsg(r.error.message, 'error');
-        showMsg(currentLang === 'en' ? 'Order & file saved!' : 'আবেদন আপডেট ও ফাইল ডেলিভারি সেভ হয়েছে!', 'success');
+        showMsg('আবেদন আপডেট ও ফাইল ডেলিভারি সেভ হয়েছে!', 'success');
         loadAllAdmin();
       } catch (err) { showMsg(err.message, 'error'); }
     }
 
     async function delApp(id) {
-      if (!confirm(currentLang === 'en' ? 'Delete this order?' : 'এই আবেদনটি ডিলিট করতে চান?')) return;
+      if (!confirm('এই আবেদনটি ডিলিট করতে চান?')) return;
       const r = await db.from('applications').delete().eq('id', id);
       if (r.error) return showMsg(r.error.message, 'error');
       showMsg('Deleted.', 'success'); loadAllAdmin();
@@ -2266,27 +2522,36 @@
         <div class="app-card">
           <div class="app-top">
             <div><b>${esc(x.user_name || x.user_email)}</b> — <b style="color:#10b981">৳ ${Number(x.amount).toFixed(2)}</b> (${esc(x.method)})
-              <div class="muted">নাম্বার: ${esc(x.sender_number)} · TrxID: <b>${esc(x.trx_id)}</b></div>
+              <div class="muted">নাম্বার: ${esc(x.sender_number)} · TrxID: <b>${esc(x.trx_id)}</b> · ${new Date(x.created_at).toLocaleString('bn-BD')}</div>
             </div>
-            <div style="display:flex;gap:8px;align-items:center">
+            <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
               <span class="status-chip ${x.status === 'approved' ? 'done' : (x.status === 'rejected' ? 'cancel' : 'pending')}">${esc(tr(x.status))}</span>
               ${x.status === 'pending' ? `<button class="green btn-sm" onclick="handleRecharge('${x.id}','approved')">Approve</button><button class="danger btn-sm" onclick="handleRecharge('${x.id}','rejected')">Reject</button>` : ''}
+              <button class="danger btn-sm" onclick="delRecharge('${x.id}')" title="হিস্টোরি ডিলিট করুন">🗑️ Delete</button>
             </div>
           </div>
-        </div>`).join('') || '<div class="muted">No recharge requests.</div>';
+        </div>`).join('') || '<div class="muted">কোনো রিচার্জ রিকোয়েস্ট নেই।</div>';
     }
 
     async function handleRecharge(id, status) {
       const rpc = await db.rpc('approve_recharge', { p_recharge_id: id, p_status: status, p_note: '' });
       if (rpc.error) return showMsg('Error: ' + rpc.error.message, 'error');
-      showMsg(status === 'approved' ? 'Approved!' : 'Rejected.', 'success'); loadRechargesAdmin();
+      showMsg(status === 'approved' ? 'অনুমোদন সফল!' : 'বাতিল হয়েছে।', 'success'); loadRechargesAdmin();
+    }
+
+    async function delRecharge(id) {
+      if (!confirm('এই ব্যালেন্স/রিচার্জ হিস্টোরিটি স্থায়ীভাবে ডিলিট করতে চান?')) return;
+      const r = await db.from('recharges').delete().eq('id', id);
+      if (r.error) return showMsg('ডিলিট হয়নি (SQL রান করা হয়েছে তো?): ' + r.error.message, 'error');
+      showMsg('রিচার্জ হিস্টোরি ডিলিট হয়েছে!', 'success');
+      loadRechargesAdmin();
     }
 
     manualBalForm.onsubmit = async e => {
       e.preventDefault();
       const rpc = await db.rpc('admin_adjust_balance', { p_email: mbEmail.value.trim(), p_delta: Number(mbAmount.value) });
       if (rpc.error) return showMsg(rpc.error.message, 'error');
-      showMsg('Balance updated!', 'success'); manualBalForm.reset();
+      showMsg('ব্যালেন্স আপডেট হয়েছে!', 'success'); manualBalForm.reset();
     };
 
     function editService(idx) {
@@ -2316,7 +2581,7 @@
       const isUuid = /^[0-9a-f-]{20,}$/i.test(esId.value);
       let r = isUuid ? await db.from('services').update(row).eq('id', esId.value) : await db.from('services').insert({ ...row, sort_order: servicesList.length + 1 });
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('Service saved!', 'success'); resetServiceForm(); await loadSharedConfig();
+      showMsg('সার্ভিস সেভ হয়েছে!', 'success'); resetServiceForm(); await loadSharedConfig();
     };
 
     async function deleteService(idx) {
@@ -2329,23 +2594,23 @@
     }
 
     async function importDefaultServicesToDb() {
-      if (!confirm('Import all 36 default services into database?')) return;
+      if (!confirm('নতুন সব ডিফল্ট সার্ভিস ডাটাবেসে যোগ করতে চান?')) return;
       const existingNames = new Set(servicesList.map(s => s.name.toLowerCase()));
       const toInsert = DEFAULT_SERVICES.filter(s => !existingNames.has(s.name.toLowerCase())).map((s, idx) => ({
         name: s.name, description: s.description, price: s.price, tag: s.tag, icon: s.icon,
         category: s.category, image_url: s.image_url, action_type: s.action_type, work_status: 'open',
         is_active: true, sort_order: servicesList.length + idx + 1
       }));
-      if (!toInsert.length) return showMsg('All default services already exist.', 'success');
+      if (!toInsert.length) return showMsg('সব ডিফল্ট সার্ভিস ইতিমধ্যেই আছে।', 'success');
       const r = await db.from('services').insert(toInsert);
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg(`${toInsert.length} services imported!`, 'success'); await loadSharedConfig();
+      showMsg(`${toInsert.length}টি সার্ভিস যোগ হয়েছে!`, 'success'); await loadSharedConfig();
     }
 
     settingsForm.onsubmit = async e => {
       e.preventDefault();
       const cmsPayload = {
-        ...(siteSettings.cms_config || {}),
+        ...(siteSettings.cms_config || DEFAULT_CMS),
         work_open: stWorkOpen.value === 'true',
         work_closed_title: stWorkClosedTitle.value.trim() || 'কাজ বন্ধ',
         work_closed_sub: stWorkClosedSub.value.trim() || 'কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।',
@@ -2376,7 +2641,7 @@
 
       let r = await db.from('site_settings').upsert(fullRow);
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('All settings saved!', 'success'); await loadSharedConfig(); renderServicesUI();
+      showMsg('সব সেটিংস সেভ হয়েছে!', 'success'); await loadSharedConfig(); renderServicesUI();
     };
 
     async function saveThemeAsSiteDefault() {
@@ -2384,25 +2649,25 @@
       const cmsPayload = { ...(siteSettings.cms_config || DEFAULT_CMS), default_theme: activeColors };
       const r = await db.from('site_settings').upsert({ id: 1, cms_config: cmsPayload });
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('Theme saved as site default!', 'success'); toggleColorDrawer(false);
+      showMsg('থিম সবার জন্য সেভ হয়েছে!', 'success'); toggleColorDrawer(false);
     }
 
     async function loadNotifyStatus() {
       const r = await db.rpc('get_notify_status');
       if (r.error || !r.data) return;
       nfTgChat.value = r.data.tg_chat_id || ''; nfWaPhone.value = r.data.wa_phone || '';
-      notifyStatusText.innerHTML = `Telegram ${r.data.has_tg_token ? '<b style="color:#10b981">Set ✓</b>' : 'Not set'} · WhatsApp ${r.data.has_wa_apikey ? '<b style="color:#10b981">Set ✓</b>' : 'Not set'}`;
+      notifyStatusText.innerHTML = `Telegram ${r.data.has_tg_token ? '<b style="color:#10b981">সেট ✓</b>' : 'নেই'} · WhatsApp ${r.data.has_wa_apikey ? '<b style="color:#10b981">সেট ✓</b>' : 'নেই'}`;
     }
     notifyForm.onsubmit = async e => {
       e.preventDefault();
       const r = await db.rpc('save_notify_secrets', { p_tg_token: nfTgToken.value.trim(), p_tg_chat_id: nfTgChat.value.trim(), p_wa_phone: nfWaPhone.value.trim(), p_wa_apikey: nfWaKey.value.trim() });
       if (r.error) return showMsg(r.error.message, 'error');
-      nfTgToken.value = ''; nfWaKey.value = ''; showMsg('Notification settings saved!', 'success'); loadNotifyStatus();
+      nfTgToken.value = ''; nfWaKey.value = ''; showMsg('নোটিফিকেশন সেভ হয়েছে!', 'success'); loadNotifyStatus();
     };
     async function testAlertNow() {
       const r = await db.rpc('test_admin_alert');
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('Test message sent!', 'success');
+      showMsg('টেস্ট মেসেজ পাঠানো হয়েছে!', 'success');
     }
   </script>
 </body>
