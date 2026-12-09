@@ -154,7 +154,7 @@
     }
     body.dark-mode .notice.error { color: #fca5a5; }
 
-    /* BRAND LOGO BOX */
+    /* BRAND LOGO */
     .brand-badge {
       width: 40px; height: 40px; border-radius: 11px;
       background: linear-gradient(135deg, var(--primary), var(--secondary));
@@ -163,16 +163,23 @@
       box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
     }
     .brand-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-name { font-weight: 800; font-size: 16.5px; line-height: 1.15; color: var(--text); }
+    .brand-name { font-weight: 800; font-size: 16px; line-height: 1.15; color: var(--text); }
     .brand-sub { font-size: 11px; color: var(--muted); }
 
-    /* PRE-LOGIN GATE (SCREEN 1 STYLE) */
-    #authGate {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: var(--card-bg);
+    /* LANG SWITCHER */
+    .lang-pill {
+      display: inline-flex; align-items: center; background: var(--surface2);
+      border: 1px solid var(--border-strong); border-radius: 999px; padding: 2px;
     }
+    .lang-btn {
+      background: transparent; border: 0; color: var(--muted); font-size: 11px;
+      font-weight: 800; padding: 4px 8px; border-radius: 999px;
+    }
+    .lang-btn:hover { transform: none; filter: none; }
+    .lang-btn.active { background: var(--primary); color: #fff; }
+
+    /* PRE-LOGIN GATE */
+    #authGate { min-height: 100vh; display: flex; flex-direction: column; background: var(--card-bg); }
     .login-top-status {
       background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14), transparent 55%), #07111a;
       padding: 18px 14px 22px;
@@ -185,318 +192,194 @@
       border-radius: 14px; padding: 11px 14px; margin-bottom: 12px; color: #e2e8f0;
     }
     .sys-dot-row { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14px; }
-    .sys-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: #10b981;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
-    }
+    .sys-dot { width: 10px; height: 10px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22); }
     .sys-clock { font-family: ui-monospace, monospace; font-size: 13.5px; color: #2dd4bf; font-weight: 700; }
-    .sys-cards-box {
-      background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px; overflow: hidden;
-    }
-    .sys-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #f1f5f9;
-    }
+    .sys-cards-box { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; }
+    .sys-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #f1f5f9; }
     .sys-item:last-child { border-bottom: 0; }
     .sys-item-left { display: flex; align-items: center; gap: 11px; }
-    .sys-ico {
-      width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,0.06);
-      display: grid; place-items: center; font-size: 16px;
-    }
+    .sys-ico { width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,0.06); display: grid; place-items: center; font-size: 16px; }
     .sys-item b { display: block; font-size: 13.5px; }
     .sys-item small { font-size: 11.5px; color: #94a3b8; }
     .sys-on { font-size: 11.5px; font-weight: 800; color: #10b981; letter-spacing: .5px; }
 
     .auth-wrap { width: 100%; max-width: 460px; margin: 0 auto; padding: 24px 18px 34px; }
-    .auth-brand { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
-    .auth-brand-left { display: flex; align-items: center; gap: 12px; }
+    .auth-brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+    .auth-brand-left { display: flex; align-items: center; gap: 10px; }
     .access-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .6px;
-      background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); color: #0891b2;
-      margin-bottom: 14px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: .6px;
+      background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); color: #0891b2; margin-bottom: 14px;
     }
     .auth-title { font-size: 27px; font-weight: 850; margin: 0 0 6px; color: var(--text); }
     .auth-sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
-
-    .auth-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: var(--surface2); padding: 5px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 18px;
-    }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--surface2); padding: 5px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 18px; }
     .auth-tab { background: transparent; color: var(--muted); padding: 9px; border-radius: 9px; font-size: 13.5px; font-weight: 700; }
     .auth-tab.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; }
-
     .input-box { position: relative; margin-bottom: 14px; }
     .input-box input { padding-left: 42px; margin: 0; }
     .input-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--dim); pointer-events: none; display: grid; place-items: center; }
-    .pw-toggle {
-      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-      background: transparent; border: 0; color: var(--primary); font-size: 12.5px; font-weight: 700; padding: 4px 6px;
-    }
+    .pw-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: transparent; border: 0; color: var(--primary); font-size: 12.5px; font-weight: 700; padding: 4px 6px; }
     .pw-toggle:hover { transform: translateY(-50%); filter: none; }
-
     .auth-row { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 16px; font-size: 13px; }
     .chk-wrap { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; margin: 0; font-weight: 600; }
     .chk-wrap input { width: 16px; height: 16px; margin: 0; accent-color: var(--primary); }
-    .login-submit-btn {
-      background: linear-gradient(135deg, #064e5b, #0e7490);
-      padding: 14px 18px; font-size: 15px; border-radius: 13px;
-    }
+    .login-submit-btn { background: linear-gradient(135deg, #064e5b, #0e7490); padding: 14px 18px; font-size: 15px; border-radius: 13px; }
     .auth-switch-line { text-align: center; margin: 14px 0; font-size: 13.5px; color: var(--muted); }
-    .auth-note {
-      background: rgba(245, 158, 11, 0.09); border: 1px solid rgba(245, 158, 11, 0.25);
-      border-radius: 12px; padding: 12px 14px; font-size: 12px; line-height: 1.55; color: #b45309; margin-top: 14px;
-    }
+    .auth-note { background: rgba(245, 158, 11, 0.09); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 12px; padding: 12px 14px; font-size: 12px; line-height: 1.55; color: #b45309; margin-top: 14px; }
     body.dark-mode .auth-note { color: #fcd34d; }
     .auth-footer { text-align: center; color: var(--dim); font-size: 12px; margin-top: 16px; }
 
     /* TOPBAR */
     .topbar {
       position: sticky; top: 0; z-index: 40;
-      background: var(--nav-bg);
-      border-bottom: 1px solid var(--border);
-      padding: 10px max(14px, calc((100% - 1100px) / 2));
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--nav-bg); border-bottom: 1px solid var(--border);
+      padding: 10px max(12px, calc((100% - 1100px) / 2));
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
       box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
     }
-    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 7px; position: relative; }
-    .icon-btn {
-      width: 38px; height: 38px; border-radius: 10px; background: var(--surface2);
-      border: 1px solid var(--border-strong); color: var(--text); display: grid; place-items: center; padding: 0;
-    }
-    .brand-link { display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0; }
-    .theme-switch {
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px;
-      background: var(--surface2); border: 1px solid var(--border-strong); border-radius: 999px;
-    }
-    .theme-opt {
-      width: 28px; height: 28px; border-radius: 50%; border: 0; background: transparent;
-      color: var(--muted); padding: 0; font-size: 14px; display: grid; place-items: center;
-    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 6px; position: relative; }
+    .icon-btn { width: 36px; height: 36px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border-strong); color: var(--text); display: grid; place-items: center; padding: 0; }
+    .brand-link { display: flex; align-items: center; gap: 8px; cursor: pointer; min-width: 0; }
+    .theme-switch { display: inline-flex; align-items: center; gap: 3px; padding: 2px; background: var(--surface2); border: 1px solid var(--border-strong); border-radius: 999px; }
+    .theme-opt { width: 26px; height: 26px; border-radius: 50%; border: 0; background: transparent; color: var(--muted); padding: 0; font-size: 13px; display: grid; place-items: center; }
     .theme-opt.active { background: #f59e0b; color: #fff; }
     body.dark-mode .theme-opt.active { background: var(--primary); }
-    .palette-btn {
-      width: 34px; height: 34px; border-radius: 50%; background: var(--surface2);
-      border: 1px solid var(--border-strong); color: var(--primary); padding: 0; font-size: 16px;
-    }
-    .bal-pill {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 5px; border: 0;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
-    }
-    .avatar-btn {
-      width: 34px; height: 34px; border-radius: 50%; background: var(--surface2);
-      border: 1px solid var(--border-strong); color: var(--text); font-weight: 800; padding: 0; font-size: 13px;
-    }
+    .palette-btn { width: 32px; height: 32px; border-radius: 50%; background: var(--surface2); border: 1px solid var(--border-strong); color: var(--primary); padding: 0; font-size: 15px; }
+    .bal-pill { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 6px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; border: 0; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
+    .avatar-btn { width: 32px; height: 32px; border-radius: 50%; background: var(--surface2); border: 1px solid var(--border-strong); color: var(--text); font-weight: 800; padding: 0; font-size: 12.5px; }
 
-    .profile-menu {
-      position: absolute; top: 46px; right: 0; width: 245px;
-      background: var(--card-bg); border: 1px solid var(--border-strong); border-radius: 16px;
-      padding: 12px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25); z-index: 60;
-    }
+    .profile-menu { position: absolute; top: 44px; right: 0; width: 245px; background: var(--card-bg); border: 1px solid var(--border-strong); border-radius: 16px; padding: 12px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25); z-index: 60; }
     .profile-head { padding: 6px 8px 12px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
     .profile-head b { display: block; font-size: 14px; }
     .profile-head span { font-size: 12px; color: var(--muted); word-break: break-all; }
-    .menu-item {
-      width: 100%; justify-content: flex-start; background: transparent; border: 0;
-      color: var(--text); padding: 9px 10px; border-radius: 10px; font-size: 13.5px; font-weight: 650;
-    }
+    .menu-item { width: 100%; justify-content: flex-start; background: transparent; border: 0; color: var(--text); padding: 9px 10px; border-radius: 10px; font-size: 13.5px; font-weight: 650; }
     .menu-item:hover { background: var(--surface2); transform: none; }
     .menu-item.danger { color: #ef4444; }
 
-    /* SIDEBAR DRAWER */
+    /* SIDEBAR & COLOR DRAWERS */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(3, 7, 18, 0.55); backdrop-filter: blur(4px); z-index: 70; }
-    .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 295px; max-width: 86vw;
-      background: var(--sidebar-bg); border-right: 1px solid var(--border); z-index: 80;
-      padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-    }
+    .drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 295px; max-width: 86vw; background: var(--sidebar-bg); border-right: 1px solid var(--border); z-index: 80; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
     .drawer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
     .drawer-sec-title { font-size: 11px; color: var(--muted); font-weight: 800; padding: 8px 8px 4px; letter-spacing: .5px; }
-    .drawer-link {
-      width: 100%; justify-content: flex-start; padding: 10px 12px; border-radius: 11px;
-      color: var(--text); font-size: 13.5px; font-weight: 650; background: transparent; gap: 10px;
-    }
+    .drawer-link { width: 100%; justify-content: flex-start; padding: 10px 12px; border-radius: 11px; color: var(--text); font-size: 13.5px; font-weight: 650; background: transparent; gap: 10px; }
     .drawer-link:hover, .drawer-link.active { background: rgba(2, 132, 199, 0.1); color: var(--primary); transform: none; }
     .drawer-link.danger { color: #ef4444; }
-    .drawer-pill-btn {
-      width: 100%; justify-content: space-between; padding: 11px 14px; border-radius: 12px;
-      color: #fff; font-size: 13.5px; font-weight: 750; margin-bottom: 7px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
+    .drawer-pill-btn { width: 100%; justify-content: space-between; padding: 11px 14px; border-radius: 12px; color: #fff; font-size: 13.5px; font-weight: 750; margin-bottom: 7px; }
     .drawer-pill-btn.orange { background: var(--auto-btn); }
     .drawer-pill-btn.sky { background: var(--order-btn); }
-    .drawer-pill-btn.blue { background: var(--secondary); }
     .drawer-pill-btn.green { background: #059669; }
-    .drawer-pill-btn.purple { background: #6366f1; }
     .drawer-sublist { padding: 4px 6px 8px 12px; display: flex; flex-direction: column; gap: 4px; }
-    .drawer-subitem {
-      width: 100%; justify-content: space-between; background: var(--surface2); color: var(--text);
-      padding: 8px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 650; border: 1px solid var(--border);
-    }
+    .drawer-subitem { width: 100%; justify-content: space-between; background: var(--surface2); color: var(--text); padding: 8px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 650; border: 1px solid var(--border); }
 
-    /* CUSTOM COLOR DRAWER (SCREEN 2) */
-    .color-drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; width: 340px; max-width: 92vw;
-      background: var(--card-bg); border-left: 1px solid var(--border); z-index: 90;
-      display: flex; flex-direction: column; box-shadow: -15px 0 45px rgba(0,0,0,0.25);
-    }
-    .color-drawer-head {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 16px;
-    }
+    .color-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 340px; max-width: 92vw; background: var(--card-bg); border-left: 1px solid var(--border); z-index: 90; display: flex; flex-direction: column; box-shadow: -15px 0 45px rgba(0,0,0,0.25); }
+    .color-drawer-head { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 16px; }
     .color-drawer-body { padding: 16px; overflow-y: auto; flex: 1; }
     .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px; }
-    .preset-btn {
-      background: var(--surface2); border: 1px solid var(--border-strong); color: var(--text);
-      padding: 9px 10px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
-      justify-content: flex-start; gap: 8px;
-    }
+    .preset-btn { background: var(--surface2); border: 1px solid var(--border-strong); color: var(--text); padding: 9px 10px; border-radius: 11px; font-size: 12.5px; font-weight: 700; justify-content: flex-start; gap: 8px; }
     .preset-btn.active { border: 2px solid var(--primary); }
     .preset-swatch { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; }
     .picker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .picker-card {
-      background: var(--surface2); border: 1px solid var(--border); border-radius: 11px;
-      padding: 8px 10px; display: flex; align-items: center; gap: 9px; cursor: pointer;
-    }
-    .picker-card input[type=color] {
-      width: 30px; height: 30px; padding: 0; border: 0; border-radius: 7px; margin: 0; cursor: pointer; background: transparent;
-    }
+    .picker-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 11px; padding: 8px 10px; display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .picker-card input[type=color] { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 7px; margin: 0; cursor: pointer; background: transparent; }
     .picker-card b { display: block; font-size: 11.5px; color: var(--text); }
     .picker-card span { font-size: 10.5px; color: var(--muted); font-family: monospace; }
 
-    /* MAIN CONTENT & NOTICE BAR */
+    /* MAIN & PANELS */
     main { max-width: 1100px; margin: auto; padding: 14px 14px 36px; }
     .panel, .card {
       background: var(--card-bg); border: 1px solid var(--border);
       border-radius: 18px; padding: 18px; margin: 12px 0; box-shadow: var(--shadow);
     }
+    .panel-accent-top { border-top: 3px solid var(--primary); }
 
-    .stylish-notice {
-      background: var(--card-bg); border: 1px solid var(--border);
-      border-radius: 14px; padding: 8px 12px; margin: 4px 0 12px;
-      display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); cursor: pointer;
-    }
-    .notice-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; font-size: 11.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; flex-shrink: 0;
-    }
+    .stylish-notice { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 8px 12px; margin: 4px 0 12px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); cursor: pointer; }
+    .notice-badge { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; font-size: 11.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; flex-shrink: 0; }
     .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.35); }
     .marquee-wrap { flex: 1; overflow: hidden; white-space: nowrap; }
-    .marquee-track {
-      display: inline-block; padding-left: 100%; font-size: 13px; font-weight: 600; color: var(--text);
-      animation: marqueeMove 18s linear infinite;
-    }
+    .marquee-track { display: inline-block; padding-left: 100%; font-size: 13px; font-weight: 600; color: var(--text); animation: marqueeMove 18s linear infinite; }
     .stylish-notice:hover .marquee-track { animation-play-state: paused; }
     @keyframes marqueeMove { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-    /* DASHBOARD BANNER + PROFILE + HERO (SCREEN 9) */
-    .dash-banner-card {
-      background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px;
-      padding: 12px; margin-bottom: 12px; box-shadow: var(--shadow); text-align: center; overflow: hidden;
-    }
-    .dash-banner-card img { max-width: 100%; max-height: 140px; object-fit: contain; border-radius: 12px; display: block; margin: auto; }
-
-    .user-info-card {
-      background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px;
-      padding: 15px 16px; margin-bottom: 14px; box-shadow: var(--shadow);
-    }
-    .user-info-top { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; }
-    .user-avatar-lg {
-      width: 48px; height: 48px; border-radius: 14px;
+    /* WORK CLOSED SCREEN (EXACT SCREENSHOT STYLE) */
+    .work-head-row { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .work-head-ico {
+      width: 44px; height: 44px; border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; font-weight: 900; font-size: 20px; display: grid; place-items: center; flex-shrink: 0;
+      color: #fff; display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
     }
-    .user-role-tag {
-      font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
-      background: rgba(2, 132, 199, 0.1); color: var(--primary); border: 1px solid rgba(2, 132, 199, 0.25);
+    .work-closed-box {
+      border: 1.5px dashed #fca5a5; border-radius: 18px; padding: 48px 20px;
+      text-align: center; background: rgba(239, 68, 68, 0.02); margin: 8px 0 4px;
+    }
+    .power-off-circle {
+      width: 66px; height: 66px; border-radius: 50%; margin: 0 auto 14px;
+      background: #ef5340; color: #fff; display: grid; place-items: center;
+      box-shadow: 0 10px 24px rgba(239, 83, 64, 0.3);
+    }
+    .work-closed-title { font-size: 21px; font-weight: 850; color: #ef5340; margin: 0 0 8px; }
+    .work-closed-sub { font-size: 14px; color: var(--muted); margin: 0; }
+
+    /* RECENT ORDERS TABLE BAR (EXACT SCREENSHOT STYLE) */
+    .recent-bar-head {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff; border-radius: 999px; padding: 8px 14px;
+      display: grid; grid-template-columns: 28px 1.2fr 1.4fr .9fr 1fr .7fr .9fr;
+      gap: 6px; font-size: 11.5px; font-weight: 800; text-align: center; align-items: center;
+    }
+    .recent-bar-row {
+      display: grid; grid-template-columns: 28px 1.2fr 1.4fr .9fr 1fr .7fr .9fr;
+      gap: 6px; padding: 10px 10px; border-bottom: 1px solid var(--border);
+      font-size: 12px; align-items: center; text-align: center;
+    }
+    @media (max-width: 680px) {
+      .recent-orders-scroll { overflow-x: auto; }
+      .recent-bar-head, .recent-bar-row { min-width: 560px; }
     }
 
-    .balance-hero {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-      border-radius: 20px; padding: 20px; margin: 12px 0 18px; color: #fff;
-      position: relative; overflow: hidden; box-shadow: 0 14px 32px rgba(2, 132, 199, 0.28);
-    }
-    .balance-hero::after {
-      content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%;
-      background: rgba(255,255,255,.09); top: -50px; right: -40px; pointer-events: none;
-    }
+    /* DASHBOARD CARDS */
+    .dash-banner-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 12px; margin-bottom: 12px; box-shadow: var(--shadow); text-align: center; overflow: hidden; }
+    .dash-banner-card img { max-width: 100%; max-height: 140px; object-fit: contain; border-radius: 12px; display: block; margin: auto; }
+    .user-info-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 15px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .user-info-top { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; }
+    .user-avatar-lg { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; font-weight: 900; font-size: 20px; display: grid; place-items: center; flex-shrink: 0; }
+    .user-role-tag { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(2, 132, 199, 0.1); color: var(--primary); border: 1px solid rgba(2, 132, 199, 0.25); }
+
+    .balance-hero { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border-radius: 20px; padding: 20px; margin: 12px 0 18px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 14px 32px rgba(2, 132, 199, 0.28); }
+    .balance-hero::after { content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%; background: rgba(255,255,255,.09); top: -50px; right: -40px; pointer-events: none; }
     .bh-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; position: relative; z-index: 2; }
     .bh-amount { font-size: 32px; font-weight: 900; margin: 4px 0 14px; }
-    .bh-add-btn {
-      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);
-      color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 750;
-    }
+    .bh-add-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 750; }
     .bh-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; position: relative; z-index: 2; }
-    .bh-mini-card {
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 13px; padding: 10px;
-    }
-    .bh-mini-ico {
-      width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,0.22);
-      display: grid; place-items: center; font-size: 14px; margin-bottom: 6px;
-    }
+    .bh-mini-card { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.18); border-radius: 13px; padding: 10px; }
+    .bh-mini-ico { width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,0.22); display: grid; place-items: center; font-size: 14px; margin-bottom: 6px; }
     .bh-mini-card small { display: block; font-size: 11px; opacity: .9; }
     .bh-mini-card b { display: block; font-size: 16px; margin-top: 2px; }
     .bh-mini-card span { font-size: 11px; opacity: .88; }
-    .low-bal-bar {
-      margin-top: 12px; background: rgba(15, 23, 42, 0.25); border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 12px; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 12px; position: relative; z-index: 2;
-    }
+    .low-bal-bar { margin-top: 12px; background: rgba(15, 23, 42, 0.25); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; position: relative; z-index: 2; }
     .low-bal-btn { background: #fff; color: #dc2626; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
 
-    /* SECTION HEADER BAR & 2-COLUMN SERVICE CARDS (SCREEN 6-9) */
-    .cat-header-bar {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; border-radius: 14px; padding: 10px 14px; margin: 18px 0 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.2);
-    }
+    .cat-header-bar { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-radius: 14px; padding: 10px 14px; margin: 18px 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.2); }
     .cat-header-left { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
-    .cat-header-ico {
-      width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-size: 16px;
-      background: var(--auto-btn);
-    }
+    .cat-header-ico { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; background: var(--auto-btn); }
     .cat-header-ico.order { background: var(--order-btn); }
     .cat-header-ico.other { background: #8b5cf6; }
-    .cat-header-pill {
-      background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-    }
+    .cat-header-pill { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
 
     .svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
     @media (min-width: 760px) { .svc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .svc-card {
-      background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
-      padding: 16px 12px; text-align: center; cursor: pointer; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-      transition: transform .15s, border-color .15s;
-    }
+    .svc-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 16px 12px; text-align: center; cursor: pointer; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; transition: transform .15s, border-color .15s; position: relative; }
     .svc-card:hover { transform: translateY(-2px); border-color: var(--primary); }
-    .svc-card-icon {
-      width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center;
-      font-size: 23px; overflow: hidden; flex-shrink: 0;
-    }
+    .svc-closed-tag { position: absolute; top: 8px; right: 8px; background: rgba(239,68,68,0.14); color: #ef4444; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .svc-card-icon { width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center; font-size: 23px; overflow: hidden; flex-shrink: 0; }
     .svc-card-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; }
     .svc-card-title { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.3; }
-    .svc-card-price {
-      background: var(--surface2); border: 1px solid var(--border); color: var(--muted);
-      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 750;
-    }
+    .svc-card-price { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 750; }
 
-    /* BOTTOM SUMMARY CARD (SCREEN 5) */
-    .summary-grid-card {
-      background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px;
-      padding: 16px; margin: 18px 0 10px; box-shadow: var(--shadow);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: center;
-    }
+    .summary-grid-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin: 18px 0 10px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: center; }
     .sum-item small { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     .sum-item b { font-size: 18px; font-weight: 850; }
 
-    /* ADMIN & FORMS */
     .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 14px 0 18px; }
     @media (min-width: 760px) { .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .stat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); }
@@ -525,48 +408,29 @@
     .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     @media (max-width: 740px) { table { display: block; overflow-x: auto; } .hide-sm { display: none; } }
 
-    .img-preview-box {
-      display: flex; align-items: center; gap: 12px; background: var(--card-bg);
-      border: 1px dashed var(--border-strong); border-radius: 12px; padding: 10px; margin-bottom: 14px;
-    }
-    .img-preview-thumb {
-      width: 52px; height: 52px; border-radius: 10px; background: var(--surface2);
-      display: grid; place-items: center; overflow: hidden; flex-shrink: 0; font-size: 22px;
-    }
+    .img-preview-box { display: flex; align-items: center; gap: 12px; background: var(--card-bg); border: 1px dashed var(--border-strong); border-radius: 12px; padding: 10px; margin-bottom: 14px; }
+    .img-preview-thumb { width: 52px; height: 52px; border-radius: 10px; background: var(--surface2); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; font-size: 22px; }
     .img-preview-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .file-drop-box {
+      border: 1.5px dashed var(--primary); border-radius: 12px; padding: 12px;
+      background: rgba(2, 132, 199, 0.04); margin-bottom: 14px;
+    }
 
     footer { max-width: 1100px; margin: 18px auto 0; padding: 20px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12.5px; line-height: 1.65; }
     .foot-bottom { padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--dim); text-align: center; margin-top: 12px; }
 
-    .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      background: var(--nav-bg); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
-    }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--nav-bg); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px; box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06); }
     .bnav-btn { background: transparent; border: 0; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; padding: 5px 2px; border-radius: 10px; }
     .bnav-btn:hover { transform: none; filter: none; }
     .bnav-btn.active { color: var(--primary); }
 
-    .wa-fab {
-      position: fixed; right: 16px; bottom: 76px; width: 50px; height: 50px; border-radius: 50%;
-      background: linear-gradient(135deg, #25D366, #128C7E); color: #fff;
-      display: grid; place-items: center; box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42); z-index: 45;
-    }
+    .wa-fab { position: fixed; right: 16px; bottom: 76px; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42); z-index: 45; }
 
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(3, 7, 18, 0.72); backdrop-filter: blur(5px);
-      z-index: 95; display: grid; place-items: center; padding: 16px;
-    }
-    .modal-box {
-      width: 100%; max-width: 410px; background: var(--card-bg); border: 1px solid var(--border-strong);
-      border-radius: 22px; padding: 24px 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(3, 7, 18, 0.72); backdrop-filter: blur(5px); z-index: 95; display: grid; place-items: center; padding: 16px; }
+    .modal-box { width: 100%; max-width: 410px; background: var(--card-bg); border: 1px solid var(--border-strong); border-radius: 22px; padding: 24px 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
     .os-step { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin: 9px 0; font-size: 13px; line-height: 1.55; }
-    .status-check-circle {
-      width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 14px;
-      border: 4px solid #86efac; color: #22c55e; display: grid; place-items: center; font-size: 34px;
-    }
+    .status-check-circle { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 14px; border: 4px solid #86efac; color: #22c55e; display: grid; place-items: center; font-size: 34px; }
     .status-check-circle.offline { border-color: #fca5a5; color: #ef4444; }
   </style>
 </head>
@@ -582,15 +446,15 @@
         </div>
         <div class="sys-cards-box">
           <div class="sys-item">
-            <div class="sys-item-left"><div class="sys-ico">🛡️</div><div><b id="ls1Title">নিরাপদ অ্যাক্সেস</b><small id="ls1Sub">এনক্রিপ্টেড লগইন সেশন</small></div></div>
+            <div class="sys-item-left"><div class="sys-ico">🛡️</div><div><b data-i18n="ls1t">নিরাপদ অ্যাক্সেস</b><small data-i18n="ls1s">এনক্রিপ্টেড লগইন সেশন</small></div></div>
             <span class="sys-on">ON</span>
           </div>
           <div class="sys-item">
-            <div class="sys-item-left"><div class="sys-ico">🎧</div><div><b id="ls2Title">২৪/৭ সাপোর্ট</b><small id="ls2Sub">যেকোনো সময় সহায়তা</small></div></div>
+            <div class="sys-item-left"><div class="sys-ico">🎧</div><div><b data-i18n="ls2t">২৪/৭ সাপোর্ট</b><small data-i18n="ls2s">যেকোনো সময় সহায়তা</small></div></div>
             <span class="sys-on">ON</span>
           </div>
           <div class="sys-item">
-            <div class="sys-item-left"><div class="sys-ico">⚡</div><div><b id="ls3Title">দ্রুত প্রসেসিং</b><small id="ls3Sub">নিরবচ্ছিন্ন পারফরম্যান্স</small></div></div>
+            <div class="sys-item-left"><div class="sys-ico">⚡</div><div><b data-i18n="ls3t">দ্রুত প্রসেসিং</b><small data-i18n="ls3s">নিরবচ্ছিন্ন পারফরম্যান্স</small></div></div>
             <span class="sys-on">ON</span>
           </div>
         </div>
@@ -609,14 +473,20 @@
             <div class="brand-sub site-tagline-txt">একসাথে সবকিছু সমাধান</div>
           </div>
         </div>
-        <button type="button" class="btn-app btn-sm install-trigger" onclick="installApp()">📲 অ্যাপ</button>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="lang-pill">
+            <button type="button" class="lang-btn lang-bn active" onclick="setLang('bn')">BN</button>
+            <button type="button" class="lang-btn lang-en" onclick="setLang('en')">EN</button>
+          </div>
+          <button type="button" class="btn-app btn-sm install-trigger" onclick="installApp()">📲</button>
+        </div>
       </div>
 
       <div class="access-pill">&gt;_ <span id="loginPanelBadgeTxt">ACCESS PANEL</span></div>
 
       <div id="authTabs" class="auth-tabs">
-        <button type="button" id="tabLogin" class="auth-tab active" onclick="switchAuth('login')">সাইন ইন</button>
-        <button type="button" id="tabSignup" class="auth-tab" onclick="switchAuth('signup')">সাইন আপ</button>
+        <button type="button" id="tabLogin" class="auth-tab active" onclick="switchAuth('login')" data-i18n="signIn">সাইন ইন</button>
+        <button type="button" id="tabSignup" class="auth-tab" onclick="switchAuth('signup')" data-i18n="signUp">সাইন আপ</button>
       </div>
 
       <div id="loginBox">
@@ -624,76 +494,64 @@
         <p class="auth-sub" id="loginWelcomeSub">আপনার অ্যাকাউন্টে সাইন ইন করুন</p>
 
         <form id="login">
-          <label for="le">ইউজারনেম বা ইমেইল</label>
-          <div class="input-box">
-            <span class="input-ico">👤</span>
-            <input id="le" type="email" placeholder="ইমেইল লিখুন" required>
-          </div>
+          <label for="le" data-i18n="emailLbl">ইউজারনেম বা ইমেইল</label>
+          <div class="input-box"><span class="input-ico">👤</span><input id="le" type="email" placeholder="you@mail.com" required></div>
 
-          <label for="lp">পাসওয়ার্ড</label>
+          <label for="lp" data-i18n="pwLbl">পাসওয়ার্ড</label>
           <div class="input-box">
             <span class="input-ico">🔒</span>
-            <input id="lp" type="password" placeholder="পাসওয়ার্ড লিখুন" style="padding-right:64px" required>
-            <button type="button" class="pw-toggle" onclick="togglePw('lp',this)">দেখুন</button>
+            <input id="lp" type="password" placeholder="••••••••" style="padding-right:64px" required>
+            <button type="button" class="pw-toggle" onclick="togglePw('lp',this)" data-i18n="showPw">দেখুন</button>
           </div>
 
           <div class="auth-row">
-            <label class="chk-wrap"><input id="rememberChk" type="checkbox"> মনে রাখুন</label>
-            <a href="javascript:void(0)" onclick="forgotPassword()" style="font-weight:700">পাসওয়ার্ড ভুলে গেছেন?</a>
+            <label class="chk-wrap"><input id="rememberChk" type="checkbox"> <span data-i18n="rememberMe">মনে রাখুন</span></label>
+            <a href="javascript:void(0)" onclick="forgotPassword()" style="font-weight:700" data-i18n="forgotPw">পাসওয়ার্ড ভুলে গেছেন?</a>
           </div>
 
-          <button class="btn-full login-submit-btn" type="submit">↪ সাইন ইন করুন</button>
+          <button class="btn-full login-submit-btn" type="submit" data-i18n="signInBtn">↪ সাইন ইন করুন</button>
         </form>
 
         <div class="auth-switch-line" id="signupSwitchLine">
-          সদস্য নন? <a href="javascript:void(0)" onclick="switchAuth('signup')" style="font-weight:750">এখনই সাইন আপ করুন</a>
+          <span data-i18n="noAccount">সদস্য নন?</span> <a href="javascript:void(0)" onclick="switchAuth('signup')" style="font-weight:750" data-i18n="signUpNow">এখনই সাইন আপ করুন</a>
         </div>
       </div>
 
       <div id="signupBox" class="hidden">
-        <h1 class="auth-title">নতুন Account</h1>
-        <p class="auth-sub">নতুন একাউন্ট তৈরি করে অনলাইন সেবা ব্যবহার করুন।</p>
+        <h1 class="auth-title" data-i18n="newAccountTitle">নতুন Account</h1>
+        <p class="auth-sub" data-i18n="newAccountSub">নতুন একাউন্ট তৈরি করে অনলাইন সেবা ব্যবহার করুন।</p>
 
         <form id="signup">
-          <label for="sn">আপনার নাম</label>
-          <div class="input-box"><span class="input-ico">👤</span><input id="sn" placeholder="আপনার পূর্ণ নাম" required></div>
-
-          <label for="sp">মোবাইল</label>
+          <label for="sn" data-i18n="yourName">আপনার নাম</label>
+          <div class="input-box"><span class="input-ico">👤</span><input id="sn" required></div>
+          <label for="sp" data-i18n="mobileLbl">মোবাইল</label>
           <div class="input-box"><span class="input-ico">📱</span><input id="sp" placeholder="01XXXXXXXXX" required></div>
-
-          <label for="se">ইমেইল</label>
+          <label for="se" data-i18n="emailOnlyLbl">ইমেইল</label>
           <div class="input-box"><span class="input-ico">✉️</span><input id="se" type="email" placeholder="you@mail.com" required></div>
-
-          <label for="sw">পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)</label>
+          <label for="sw" data-i18n="pwMinLbl">পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)</label>
           <div class="input-box">
             <span class="input-ico">🔒</span>
             <input id="sw" type="password" minlength="8" placeholder="••••••••" style="padding-right:64px" required>
-            <button type="button" class="pw-toggle" onclick="togglePw('sw',this)">দেখুন</button>
+            <button type="button" class="pw-toggle" onclick="togglePw('sw',this)" data-i18n="showPw">দেখুন</button>
           </div>
-
-          <button class="btn-full login-submit-btn" type="submit">Register করুন</button>
+          <button class="btn-full login-submit-btn" type="submit" data-i18n="registerBtn">Register করুন</button>
         </form>
 
         <div class="auth-switch-line">
-          আগে থেকেই একাউন্ট আছে? <a href="javascript:void(0)" onclick="switchAuth('login')" style="font-weight:750">সাইন ইন করুন</a>
+          <span data-i18n="haveAccount">আগে থেকেই একাউন্ট আছে?</span> <a href="javascript:void(0)" onclick="switchAuth('login')" style="font-weight:750" data-i18n="signIn">সাইন ইন</a>
         </div>
       </div>
 
       <div style="display:grid;gap:9px;margin-top:14px">
         <a id="authWaBtn" class="btn btn-wa btn-full" href="https://wa.me/8801577250647" target="_blank">💬 WhatsApp: 01577250647</a>
-        <button type="button" class="btn-app btn-full install-trigger" onclick="installApp()">📲 অ্যাপ ইনস্টল করুন (Android · iOS · PC)</button>
+        <button type="button" class="btn-app btn-full install-trigger" onclick="installApp()" data-i18n="installBtn">📲 অ্যাপ ইনস্টল করুন (Android · iOS · PC)</button>
       </div>
 
       <div id="signupClosedBanner" class="auth-note hidden">
-        নতুন একাউন্ট খোলা <b>বন্ধ</b> আছে। একাউন্ট খুলতে যোগাযোগ করুন: <span id="closedContact">01577250647</span>
+        নতুন একাউন্ট খোলা <b>বন্ধ</b> আছে। যোগাযোগ করুন: <span id="closedContact">01577250647</span>
       </div>
-
-      <div class="auth-note" id="authDisclaimerTxt">
-        আমরা সরকারি ওয়েবসাইট নই; আবেদনকারীর অনুমতি নিয়ে অনলাইন ফর্ম পূরণে সহায়তা করি। OTP, পাসওয়ার্ড বা পূর্ণ পরিচয়পত্র নম্বর শেয়ার করবেন না।
-      </div>
-      <div class="auth-footer">
-        © <span class="yr-span"></span> <span class="site-name-txt">Online Service</span> · <span id="authEmailText">monstervillain420@gmail.com</span>
-      </div>
+      <div class="auth-note" id="authDisclaimerTxt"></div>
+      <div class="auth-footer">© <span class="yr-span"></span> <span class="site-name-txt">Online Service</span> · <span id="authEmailText">monstervillain420@gmail.com</span></div>
     </div>
   </div>
 
@@ -712,28 +570,27 @@
       </div>
 
       <div class="topbar-right">
-        <div class="theme-switch" title="থিম পরিবর্তন করুন">
+        <div class="lang-pill" title="Language">
+          <button type="button" class="lang-btn lang-bn active" onclick="setLang('bn')">BN</button>
+          <button type="button" class="lang-btn lang-en" onclick="setLang('en')">EN</button>
+        </div>
+        <div class="theme-switch" title="Theme">
           <button type="button" id="btnLightMode" class="theme-opt active" onclick="setDarkMode(false)">☀️</button>
           <button type="button" id="btnDarkMode" class="theme-opt" onclick="setDarkMode(true)">🌙</button>
         </div>
-        <button type="button" class="palette-btn" onclick="toggleColorDrawer(true)" title="কাস্টম কালার সেটিংস">🎨</button>
-        <button id="topBalPill" class="bal-pill" onclick="navTo('recharge')">
-          <span>💳 <span id="topBalVal">0.00</span> ৳</span>
-        </button>
+        <button type="button" class="palette-btn" onclick="toggleColorDrawer(true)" title="Color Settings">🎨</button>
+        <button id="topBalPill" class="bal-pill" onclick="navTo('recharge')"><span>💳 <span id="topBalVal">0.00</span> ৳</span></button>
         <button id="avatarBtn" class="avatar-btn" onclick="toggleProfileMenu()">U</button>
 
         <div id="profileMenu" class="profile-menu hidden">
-          <div class="profile-head">
-            <b id="menuUserName">গ্রাহক</b>
-            <span id="menuUserEmail"></span>
-          </div>
-          <button class="menu-item" onclick="navTo('dash');toggleProfileMenu(false)">🏠 ড্যাশবোর্ড</button>
-          <button class="menu-item customer-only" onclick="navTo('recharge');toggleProfileMenu(false)">💳 ব্যালেন্স রিচার্জ</button>
-          <button class="menu-item customer-only" onclick="navTo('history');toggleProfileMenu(false)">🕒 কাজের ও রিচার্জ হিস্টোরি</button>
-          <button class="menu-item" onclick="toggleColorDrawer(true);toggleProfileMenu(false)">🎨 কাস্টম কালার সেটিংস</button>
-          <button class="menu-item admin-only hidden" onclick="openAdminTab('settings');toggleProfileMenu(false)">⚙️ সাইট ও হেডিং এডিট</button>
-          <button class="menu-item install-trigger" onclick="installApp();toggleProfileMenu(false)">📲 অ্যাপ ইনস্টল</button>
-          <button class="menu-item danger" onclick="logout();toggleProfileMenu(false)">🚪 লগআউট</button>
+          <div class="profile-head"><b id="menuUserName">গ্রাহক</b><span id="menuUserEmail"></span></div>
+          <button class="menu-item" onclick="navTo('dash');toggleProfileMenu(false)" data-i18n="menuDash">🏠 ড্যাশবোর্ড</button>
+          <button class="menu-item customer-only" onclick="navTo('recharge');toggleProfileMenu(false)" data-i18n="menuRech">💳 ব্যালেন্স রিচার্জ</button>
+          <button class="menu-item customer-only" onclick="navTo('history');toggleProfileMenu(false)" data-i18n="menuHist">🕒 কাজের ও রিচার্জ হিস্টোরি</button>
+          <button class="menu-item" onclick="toggleColorDrawer(true);toggleProfileMenu(false)" data-i18n="menuColor">🎨 কাস্টম কালার সেটিংস</button>
+          <button class="menu-item admin-only hidden" onclick="openAdminTab('settings');toggleProfileMenu(false)" data-i18n="menuSiteEdit">⚙️ সাইট ও হেডিং এডিট</button>
+          <button class="menu-item install-trigger" onclick="installApp();toggleProfileMenu(false)" data-i18n="menuInstall">📲 অ্যাপ ইনস্টল</button>
+          <button class="menu-item danger" onclick="logout();toggleProfileMenu(false)" data-i18n="menuLogout">🚪 লগআউট</button>
         </div>
       </div>
     </header>
@@ -744,70 +601,63 @@
       <div class="drawer-top">
         <div class="brand-link" onclick="navTo('dash');toggleDrawer(false)">
           <div class="brand-badge brand-logo-box">OS</div>
-          <div>
-            <div class="brand-name site-name-txt">Online Service</div>
-            <div class="brand-sub" id="drawerUserName">গ্রাহক</div>
-          </div>
+          <div><div class="brand-name site-name-txt">Online Service</div><div class="brand-sub" id="drawerUserName">গ্রাহক</div></div>
         </div>
         <button class="icon-btn" onclick="toggleDrawer(false)">✕</button>
       </div>
 
       <div>
-        <button class="drawer-link" onclick="navTo('dash');toggleDrawer(false)">🏠 ড্যাশবোর্ড</button>
-        <button class="drawer-link customer-only" onclick="navTo('recharge');toggleDrawer(false)">💳 রিচার্জ করুন</button>
-        <button class="drawer-link admin-only hidden" onclick="openAdminTab('orders');toggleDrawer(false)">📋 আবেদন ম্যানেজমেন্ট</button>
+        <button class="drawer-link" onclick="navTo('dash');toggleDrawer(false)" data-i18n="menuDash">🏠 ড্যাশবোর্ড</button>
+        <button class="drawer-link customer-only" onclick="navTo('recharge');toggleDrawer(false)" data-i18n="rechNow">💳 রিচার্জ করুন</button>
+        <button class="drawer-link admin-only hidden" onclick="openAdminTab('orders');toggleDrawer(false)">📋 আবেদন ও ফাইল ডেলিভারি</button>
         <button class="drawer-link admin-only hidden" onclick="openAdminTab('payments');toggleDrawer(false)">💰 রিচার্জ ও পেমেন্ট</button>
         <button class="drawer-link admin-only hidden" onclick="openAdminTab('services');toggleDrawer(false)">🛠️ সার্ভিস ও ফটো এডিট</button>
-        <button class="drawer-link admin-only hidden" onclick="openAdminTab('settings');toggleDrawer(false)">⚙️ সাইট ও হেডিং এডিট</button>
+        <button class="drawer-link admin-only hidden" onclick="openAdminTab('settings');toggleDrawer(false)">⚙️ সাইট, হেডিং ও কাজ বন্ধ/চালু</button>
       </div>
 
-      <div class="customer-only" id="drawerCategoryMenus">
-        <button class="drawer-pill-btn orange" onclick="toggleDrawerSub('dsub-auto')"><span>⚡ অটো সার্ভিস</span><span>⌄</span></button>
+      <div class="customer-only">
+        <button class="drawer-pill-btn orange" onclick="toggleDrawerSub('dsub-auto')"><span data-i18n="autoSvc">⚡ অটো সার্ভিস</span><span>⌄</span></button>
         <div id="dsub-auto" class="drawer-sublist hidden"></div>
-
-        <button class="drawer-pill-btn sky" onclick="toggleDrawerSub('dsub-order')"><span>📚 অর্ডার সার্ভিস</span><span>⌄</span></button>
+        <button class="drawer-pill-btn sky" onclick="toggleDrawerSub('dsub-order')"><span data-i18n="orderSvc">📚 অর্ডার সার্ভিস</span><span>⌄</span></button>
         <div id="dsub-order" class="drawer-sublist hidden"></div>
-
-        <button class="drawer-pill-btn green" onclick="toggleDrawerSub('dsub-other')"><span>🪪 সনদ ও অন্যান্য সার্ভিস</span><span>⌄</span></button>
+        <button class="drawer-pill-btn green" onclick="toggleDrawerSub('dsub-other')"><span data-i18n="otherSvc">🪪 সনদ ও অন্যান্য সার্ভিস</span><span>⌄</span></button>
         <div id="dsub-other" class="drawer-sublist hidden"></div>
       </div>
 
       <div>
-        <div class="drawer-sec-title">অ্যাকাউন্ট</div>
-        <button class="drawer-link customer-only" onclick="navTo('apply');toggleDrawer(false)">📝 নতুন আবেদন</button>
-        <button class="drawer-link customer-only" onclick="navTo('history');toggleDrawer(false)">🕒 কাজের হিস্টোরি</button>
-        <button class="drawer-link" onclick="toggleColorDrawer(true);toggleDrawer(false)">🎨 কাস্টম কালার সেটিংস</button>
-        <a id="drawerWaLink" class="drawer-link" style="color:#10b981" href="https://wa.me/8801577250647" target="_blank">💬 এডমিন কনটাক্ট (সাপোর্ট)</a>
-        <a id="drawerEmailLink" class="drawer-link" href="mailto:monstervillain420@gmail.com">✉️ সাপোর্ট ইমেইল</a>
-        <button class="drawer-link install-trigger" style="color:var(--primary)" onclick="installApp();toggleDrawer(false)">📲 অ্যাপ ইনস্টল</button>
-        <button class="drawer-link danger" onclick="logout();toggleDrawer(false)">🚪 লগআউট</button>
+        <div class="drawer-sec-title" data-i18n="accountSec">অ্যাকাউন্ট</div>
+        <button class="drawer-link customer-only" onclick="openOrderView();toggleDrawer(false)" data-i18n="newOrderBtn">📝 নতুন আবেদন / ফাইল অর্ডার</button>
+        <button class="drawer-link customer-only" onclick="navTo('history');toggleDrawer(false)" data-i18n="workHist">🕒 কাজের হিস্টোরি</button>
+        <button class="drawer-link" onclick="toggleColorDrawer(true);toggleDrawer(false)" data-i18n="menuColor">🎨 কাস্টম কালার সেটিংস</button>
+        <a id="drawerWaLink" class="drawer-link" style="color:#10b981" href="https://wa.me/8801577250647" target="_blank" data-i18n="adminSupport">💬 এডমিন কনটাক্ট (সাপোর্ট)</a>
+        <a id="drawerEmailLink" class="drawer-link" href="mailto:monstervillain420@gmail.com" data-i18n="supportMail">✉️ সাপোর্ট ইমেইল</a>
+        <button class="drawer-link install-trigger" style="color:var(--primary)" onclick="installApp();toggleDrawer(false)" data-i18n="menuInstall">📲 অ্যাপ ইনস্টল</button>
+        <button class="drawer-link danger" onclick="logout();toggleDrawer(false)" data-i18n="menuLogout">🚪 লগআউট</button>
       </div>
     </aside>
 
-    <!-- RIGHT CUSTOM COLOR SETTINGS DRAWER (SCREEN 2) -->
+    <!-- RIGHT CUSTOM COLOR SETTINGS DRAWER -->
     <div id="colorDrawerBackdrop" class="drawer-backdrop hidden" onclick="toggleColorDrawer(false)"></div>
     <aside id="colorDrawer" class="color-drawer hidden">
       <div class="color-drawer-head">
-        <span>🎨 কাস্টম কালার সেটিংস</span>
+        <span data-i18n="menuColor">🎨 কাস্টম কালার সেটিংস</span>
         <button class="icon-btn" style="background:rgba(255,255,255,0.2);color:#fff;border:0;border-radius:50%" onclick="toggleColorDrawer(false)">✕</button>
       </div>
       <div class="color-drawer-body">
         <div style="font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:9px">রেডিমেড কালার থিম (১-ক্লিক)</div>
         <div class="preset-grid" id="presetGrid"></div>
-
         <div style="font-size:12.5px;font-weight:800;color:var(--muted);margin:14px 0 9px">নিজের মতো কাস্টম কালার বেছে নিন</div>
         <div class="picker-grid">
           <label class="picker-card"><input type="color" id="cpPrimary" onchange="onColorPick()"><div><b>প্রাইমারি কালার</b><span id="hexPrimary">#0284C7</span></div></label>
           <label class="picker-card"><input type="color" id="cpSecondary" onchange="onColorPick()"><div><b>সেকেন্ডারি / হিরো</b><span id="hexSecondary">#2563EB</span></div></label>
-          <label class="picker-card"><input type="color" id="cpNav" onchange="onColorPick()"><div><b>নেভবার ব্যাকগ্রাউন্ড</b><span id="hexNav">#FFFFFF</span></div></label>
-          <label class="picker-card"><input type="color" id="cpSidebar" onchange="onColorPick()"><div><b>সাইডবার ব্যাকগ্রাউন্ড</b><span id="hexSidebar">#FFFFFF</span></div></label>
+          <label class="picker-card"><input type="color" id="cpNav" onchange="onColorPick()"><div><b>নেভবার</b><span id="hexNav">#FFFFFF</span></div></label>
+          <label class="picker-card"><input type="color" id="cpSidebar" onchange="onColorPick()"><div><b>সাইডবার</b><span id="hexSidebar">#FFFFFF</span></div></label>
           <label class="picker-card"><input type="color" id="cpPage" onchange="onColorPick()"><div><b>পেজ ব্যাকগ্রাউন্ড</b><span id="hexPage">#F0F7FF</span></div></label>
           <label class="picker-card"><input type="color" id="cpCard" onchange="onColorPick()"><div><b>কার্ড ব্যাকগ্রাউন্ড</b><span id="hexCard">#FFFFFF</span></div></label>
           <label class="picker-card"><input type="color" id="cpText" onchange="onColorPick()"><div><b>টেক্সট কালার</b><span id="hexText">#1E293B</span></div></label>
-          <label class="picker-card"><input type="color" id="cpAuto" onchange="onColorPick()"><div><b>অটো সার্ভিস বাটন</b><span id="hexAuto">#F97316</span></div></label>
-          <label class="picker-card"><input type="color" id="cpOrder" onchange="onColorPick()"><div><b>অর্ডার সার্ভিস বাটন</b><span id="hexOrder">#0EA5E9</span></div></label>
+          <label class="picker-card"><input type="color" id="cpAuto" onchange="onColorPick()"><div><b>অটো বাটন</b><span id="hexAuto">#F97316</span></div></label>
+          <label class="picker-card"><input type="color" id="cpOrder" onchange="onColorPick()"><div><b>অর্ডার বাটন</b><span id="hexOrder">#0EA5E9</span></div></label>
         </div>
-
         <div style="display:flex;gap:9px;margin-top:16px">
           <button type="button" class="light btn-full" onclick="resetThemeColors()">ডিফল্ট রিসেট</button>
           <button type="button" class="btn-full admin-only hidden" onclick="saveThemeAsSiteDefault()">সবার জন্য সেভ করুন</button>
@@ -816,12 +666,9 @@
     </aside>
 
     <main>
-      <!-- TOP MARQUEE NOTICE -->
       <div class="stylish-notice" onclick="noticeModal.classList.remove('hidden')">
         <span class="notice-badge"><span class="pulse-dot"></span> 📢 <span id="noticeBadgeLabel">ড্যাশবোর্ড নোটিশ</span></span>
-        <div class="marquee-wrap">
-          <div class="marquee-track" id="topNoticeText">স্বাগতম! আমাদের সকল অনলাইন সেবা ২৪ ঘণ্টা চালু রয়েছে।</div>
-        </div>
+        <div class="marquee-wrap"><div class="marquee-track" id="topNoticeText">স্বাগতম!</div></div>
       </div>
 
       <div id="msg" class="notice hidden"></div>
@@ -830,9 +677,7 @@
       <!-- CUSTOMER PANEL -->
       <div id="customerPanel">
         <section id="view-dash">
-          <div id="dashBannerBox" class="dash-banner-card hidden">
-            <img id="dashBannerImg" alt="Banner">
-          </div>
+          <div id="dashBannerBox" class="dash-banner-card hidden"><img id="dashBannerImg" alt="Banner"></div>
 
           <div class="user-info-card">
             <div class="user-info-top">
@@ -840,12 +685,12 @@
               <div style="min-width:0">
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                   <b style="font-size:17px" id="dashUserFullName">ব্যবহারকারী</b>
-                  <span class="user-role-tag">সাধারণ ইউজার</span>
+                  <span class="user-role-tag" data-i18n="stdUser">সাধারণ ইউজার</span>
                 </div>
                 <div class="muted" id="dashUserMeta" style="margin-top:3px;word-break:break-all"></div>
               </div>
             </div>
-            <button type="button" class="btn-sm" style="border-radius:999px;padding:9px 18px" onclick="navTo('recharge')">+ রিচার্জ করুন</button>
+            <button type="button" class="btn-sm" style="border-radius:999px;padding:9px 18px" onclick="navTo('recharge')" data-i18n="plusRech">+ রিচার্জ করুন</button>
           </div>
 
           <div class="balance-hero">
@@ -854,61 +699,71 @@
                 <div style="font-size:13px;font-weight:700;opacity:.92" id="heroBalLabel">বর্তমান ব্যালেন্স</div>
                 <div class="bh-amount">৳<span id="heroBalVal">0</span></div>
               </div>
-              <button type="button" class="bh-add-btn" onclick="navTo('recharge')">⚡ ব্যালেন্স অ্যাড করুন</button>
+              <button type="button" class="bh-add-btn" onclick="navTo('recharge')" data-i18n="addBalBtn">⚡ ব্যালেন্স অ্যাড করুন</button>
             </div>
             <div class="bh-mini-grid">
-              <div class="bh-mini-card">
-                <div class="bh-mini-ico">💼</div>
-                <small>আজকের কাজ</small>
-                <b id="cStatToday">0টি</b>
-                <span>খরচ: ৳<span id="cStatTodaySpend">0</span></span>
-              </div>
-              <div class="bh-mini-card">
-                <div class="bh-mini-ico">✓</div>
-                <small>মোট কাজ</small>
-                <b id="cStatTotal">0টি</b>
-                <span>সম্পন্ন: <span id="cStatDone">0</span></span>
-              </div>
-              <div class="bh-mini-card">
-                <div class="bh-mini-ico">📶</div>
-                <small>স্ট্যাটাস</small>
-                <b>সক্রিয়</b>
-                <span>রিচার্জ: ৳<span id="cStatTotalRech">0</span></span>
-              </div>
+              <div class="bh-mini-card"><div class="bh-mini-ico">💼</div><small data-i18n="todayWork">আজকের কাজ</small><b id="cStatToday">0</b><span><span data-i18n="spendLbl">খরচ</span>: ৳<span id="cStatTodaySpend">0</span></span></div>
+              <div class="bh-mini-card"><div class="bh-mini-ico">✓</div><small data-i18n="totalWork">মোট কাজ</small><b id="cStatTotal">0</b><span><span data-i18n="doneLbl">সম্পন্ন</span>: <span id="cStatDone">0</span></span></div>
+              <div class="bh-mini-card"><div class="bh-mini-ico">📶</div><small data-i18n="statusLbl">স্ট্যাটাস</small><b data-i18n="activeLbl">সক্রিয়</b><span><span data-i18n="rechLbl">রিচার্জ</span>: ৳<span id="cStatTotalRech">0</span></span></div>
             </div>
             <div id="lowBalWarn" class="low-bal-bar">
-              <span>⚠️ ব্যালেন্স কম! নিরবচ্ছিন্ন সেবার জন্য রিচার্জ করুন।</span>
-              <button type="button" class="low-bal-btn" onclick="navTo('recharge')">রিচার্জ</button>
+              <span data-i18n="lowBalTxt">⚠️ ব্যালেন্স কম! নিরবচ্ছিন্ন সেবার জন্য রিচার্জ করুন।</span>
+              <button type="button" class="low-bal-btn" onclick="navTo('recharge')" data-i18n="rechShort">রিচার্জ</button>
             </div>
           </div>
 
-          <!-- CATEGORIZED SERVICE GRIDS -->
           <div id="dashServicesSections"></div>
 
-          <!-- BOTTOM FINANCIAL SUMMARY CARD (SCREEN 5) -->
           <div class="summary-grid-card">
-            <div class="sum-item"><small>আজকের রিচার্জ (<span id="sumTodayRechCount">0</span> বার)</small><b style="color:#10b981">৳<span id="sumTodayRechAmt">0</span></b></div>
-            <div class="sum-item"><small>মোট অনুমোদিত রিচার্জ</small><b style="color:var(--secondary)">৳<span id="sumTotalRechAmt">0</span></b></div>
-            <div class="sum-item"><small>পেন্ডিং রিচার্জ</small><b style="color:#f59e0b"><span id="cStatPendRech">0</span>টি</b></div>
-            <div class="sum-item"><small>মোট খরচ</small><b style="color:#8b5cf6">৳<span id="sumTotalSpend">0</span></b></div>
+            <div class="sum-item"><small><span data-i18n="todayRech">আজকের রিচার্জ</span> (<span id="sumTodayRechCount">0</span>)</small><b style="color:#10b981">৳<span id="sumTodayRechAmt">0</span></b></div>
+            <div class="sum-item"><small data-i18n="totalApprRech">মোট অনুমোদিত রিচার্জ</small><b style="color:var(--secondary)">৳<span id="sumTotalRechAmt">0</span></b></div>
+            <div class="sum-item"><small data-i18n="pendRech">পেন্ডিং রিচার্জ</small><b style="color:#f59e0b"><span id="cStatPendRech">0</span></b></div>
+            <div class="sum-item"><small data-i18n="totalSpend">মোট খরচ</small><b style="color:#8b5cf6">৳<span id="sumTotalSpend">0</span></b></div>
           </div>
         </section>
 
-        <section id="view-services" class="hidden">
-          <div id="allServicesSections"></div>
-        </section>
+        <section id="view-services" class="hidden"><div id="allServicesSections"></div></section>
 
+        <!-- APPLY / FILE WORK SECTION (WITH WORK CLOSED UI & RECENT ORDERS TABLE LIKE SCREENSHOT) -->
         <section id="view-apply" class="hidden">
-          <div class="panel">
-            <h2 style="margin-top:0">নতুন সেবার আবেদন ও পেমেন্ট</h2>
+          <div class="panel panel-accent-top">
+            <div class="work-head-row">
+              <div class="work-head-ico">📄</div>
+              <div>
+                <h3 style="margin:0;font-size:17px" id="workCardTitle" data-i18n="fileSvcOrder">ফাইল সার্ভিস অর্ডার</h3>
+                <div class="muted" id="workCardSub" data-i18n="selectOptionOrder">অপশন সিলেক্ট করে অর্ডার করুন</div>
+              </div>
+            </div>
+
+            <!-- SHOWN WHEN GLOBAL WORK OR SELECTED SERVICE IS CLOSED (SCREENSHOT UI) -->
+            <div id="workClosedBox" class="work-closed-box hidden">
+              <div class="power-off-circle">
+                <svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>
+              </div>
+              <h2 class="work-closed-title" id="workClosedHeading">কাজ বন্ধ</h2>
+              <p class="work-closed-sub" id="workClosedDesc">কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।</p>
+            </div>
+
+            <!-- SHOWN WHEN WORK IS OPEN -->
             <form id="applyForm">
-              <label for="cn">আপনার নাম</label><input id="cn" required>
-              <label for="cp">মোবাইল</label><input id="cp" required>
-              <label for="cs">সেবা নির্বাচন করুন</label><select id="cs" required onchange="onServiceChange()"></select>
+              <div class="row2">
+                <div><label for="cn" data-i18n="yourName">আপনার নাম</label><input id="cn" required></div>
+                <div><label for="cp" data-i18n="mobileLbl">মোবাইল</label><input id="cp" required></div>
+              </div>
 
-              <div id="selectedPriceBox" class="notice" style="margin-top:0">সার্ভিস ফি: ৳ <b id="ordPrice">0.00</b></div>
+              <div class="row2">
+                <div><label for="cwa" data-i18n="custWaOpt">WhatsApp নাম্বার (ঐচ্ছিক)</label><input id="cwa" placeholder="01XXXXXXXXX"></div>
+                <div><label for="cemail" data-i18n="custEmailOpt">ইমেইল (ঐচ্ছিক)</label><input id="cemail" type="email" placeholder="example@gmail.com"></div>
+              </div>
 
-              <label for="payMode">পেমেন্ট মাধ্যম</label>
+              <label for="cs" data-i18n="selectSvc">সেবা নির্বাচন করুন</label>
+              <select id="cs" required onchange="onServiceChange()"></select>
+
+              <div id="selectedPriceBox" class="notice" style="margin-top:0">
+                <span data-i18n="svcFee">সার্ভিস ফি</span>: ৳ <b id="ordPrice">0.00</b>
+              </div>
+
+              <label for="payMode" data-i18n="payMethod">পেমেন্ট মাধ্যম</label>
               <select id="payMode" onchange="toggleDirectPay()">
                 <option value="wallet">ওয়ালেট ব্যালেন্স থেকে (বর্তমান ব্যালেন্স: ৳ 0.00)</option>
                 <option value="bkash">bKash (সরাসরি পেমেন্ট + TrxID)</option>
@@ -920,26 +775,55 @@
               <div id="directPayFields" class="hidden">
                 <div class="notice" id="directPayHint"></div>
                 <div class="row2">
-                  <div><label for="ordSender">আপনার পেমেন্ট নাম্বার</label><input id="ordSender" placeholder="01XXXXXXXXX"></div>
-                  <div><label for="ordTrx">Transaction ID (TrxID)</label><input id="ordTrx" placeholder="যেমন: 8N7A6B5C4D"></div>
+                  <div><label for="ordSender" data-i18n="senderNum">আপনার পেমেন্ট নাম্বার</label><input id="ordSender" placeholder="01XXXXXXXXX"></div>
+                  <div><label for="ordTrx">Transaction ID (TrxID)</label><input id="ordTrx" placeholder="8N7A6B5C4D"></div>
                 </div>
               </div>
 
-              <label for="cd">বিস্তারিত (NID নম্বর, পাসওয়ার্ড বা OTP লিখবেন না)</label>
+              <label for="cd" data-i18n="detailsLbl">কাজের বিবরণ (CV / ডকুমেন্ট বা বিস্তারিত তথ্য লিখুন)</label>
               <textarea id="cd" placeholder="সেবা সংক্রান্ত প্রয়োজনীয় তথ্য লিখুন..." required></textarea>
-              <button class="btn-full" type="submit">আবেদন জমা দিন</button>
+
+              <label data-i18n="custFileLbl">ফাইল সংযুক্ত করুন (ঐচ্ছিক — CV, ফটো, PDF, DOC, ZIP সব ফাইল)</label>
+              <div class="file-drop-box">
+                <input type="file" id="cFile" accept="*/*" style="margin:0;padding:6px;background:transparent;border:0">
+                <div class="muted" id="cFileStatus" style="margin-top:4px" data-i18n="allFilesOk">সর্বোচ্চ ৫ MB পর্যন্ত যেকোনো ফাইল আপলোড করতে পারবেন।</div>
+              </div>
+
+              <button id="submitOrderBtn" class="btn-full" type="submit" data-i18n="submitOrder">আবেদন জমা দিন</button>
             </form>
+          </div>
+
+          <!-- RECENT FILE ORDERS CARD (EXACT SCREENSHOT BOTTOM CARD) -->
+          <div class="panel panel-accent-top">
+            <div class="work-head-row">
+              <div class="work-head-ico">☰</div>
+              <div>
+                <h3 style="margin:0;font-size:17px" data-i18n="recentFileOrders">সাম্প্রতিক ফাইল অর্ডার</h3>
+                <div class="muted" data-i18n="allOrderListSub">আপনার সকল অর্ডারের তালিকা</div>
+              </div>
+            </div>
+            <div class="recent-orders-scroll">
+              <div class="recent-bar-head">
+                <span>#</span>
+                <span data-i18n="colType">অর্ডারের ধরন</span>
+                <span data-i18n="colInfo">তথ্য</span>
+                <span data-i18n="colStatus">রিসিভ</span>
+                <span data-i18n="colDownload">ডাউনলোড</span>
+                <span data-i18n="colRate">রেট</span>
+                <span data-i18n="colTime">সময়</span>
+              </div>
+              <div id="recentOrdersBody"></div>
+            </div>
           </div>
         </section>
 
         <section id="view-recharge" class="hidden">
           <div class="panel">
-            <h2 style="margin-top:0">ব্যালেন্স রিচার্জ</h2>
-            <p class="muted" id="payNoteDisplay">নিচের যেকোনো নাম্বারে Send Money করে Transaction ID দিয়ে রিচার্জ রিকোয়েস্ট পাঠান।</p>
+            <h2 style="margin-top:0" data-i18n="balRechTitle">ব্যালেন্স রিচার্জ</h2>
+            <p class="muted" id="payNoteDisplay"></p>
             <div class="pay-method-grid" id="payNumbersGrid"></div>
-
             <form id="rechargeForm">
-              <label>দ্রুত অ্যামাউন্ট বাছাই করুন</label>
+              <label data-i18n="quickAmt">দ্রুত অ্যামাউন্ট বাছাই করুন</label>
               <div class="chip-row">
                 <button type="button" class="amt-chip" onclick="rAmount.value=50">৳ ৫০</button>
                 <button type="button" class="amt-chip" onclick="rAmount.value=100">৳ ১০০</button>
@@ -947,17 +831,14 @@
                 <button type="button" class="amt-chip" onclick="rAmount.value=500">৳ ৫০০</button>
               </div>
               <div class="row2">
-                <div>
-                  <label for="rMethod">পেমেন্ট মাধ্যম</label>
-                  <select id="rMethod" required><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option></select>
-                </div>
-                <div><label for="rAmount">টাকার পরিমাণ (৳)</label><input id="rAmount" type="number" min="10" placeholder="100" required></div>
+                <div><label for="rMethod" data-i18n="payMethod">পেমেন্ট মাধ্যম</label><select id="rMethod" required><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option></select></div>
+                <div><label for="rAmount" data-i18n="amtLbl">টাকার পরিমাণ (৳)</label><input id="rAmount" type="number" min="10" placeholder="100" required></div>
               </div>
               <div class="row2">
-                <div><label for="rSender">যে নাম্বার থেকে পাঠিয়েছেন</label><input id="rSender" placeholder="01XXXXXXXXX" required></div>
+                <div><label for="rSender" data-i18n="senderNum">যে নাম্বার থেকে পাঠিয়েছেন</label><input id="rSender" placeholder="01XXXXXXXXX" required></div>
                 <div><label for="rTrx">Transaction ID (TrxID)</label><input id="rTrx" placeholder="8N7A6B5C4D" required></div>
               </div>
-              <button class="btn-wa btn-full" type="submit">রিচার্জ রিকোয়েস্ট পাঠান</button>
+              <button class="btn-wa btn-full" type="submit" data-i18n="sendRechReq">রিচার্জ রিকোয়েস্ট পাঠান</button>
             </form>
           </div>
         </section>
@@ -965,13 +846,13 @@
         <section id="view-history" class="hidden">
           <div class="panel">
             <div class="app-top">
-              <h3 style="margin:0">কাজের হিস্টোরি (আবেদনসমূহ)</h3>
+              <h3 style="margin:0" data-i18n="workHistTitle">কাজের হিস্টোরি ও ডেলিভারি ফাইল</h3>
               <button class="light btn-sm" onclick="loadCustomerData()">Refresh</button>
             </div>
             <div id="mineApps"></div>
           </div>
           <div class="panel">
-            <h3 style="margin-top:0">রিচার্জ হিস্টোরি</h3>
+            <h3 style="margin-top:0" data-i18n="rechHistTitle">রিচার্জ হিস্টোরি</h3>
             <div id="mineRecharges"></div>
           </div>
         </section>
@@ -984,7 +865,7 @@
           <div class="bh-amount" style="font-size:25px;margin:6px 0" id="adminHeroName">অ্যাডমিন ড্যাশবোর্ড</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <span class="cat-header-pill" id="adminEmailPill">Admin</span>
-            <span class="cat-header-pill">সব হেডিং, ফটো ও সার্ভিস এডিটেবল</span>
+            <span class="cat-header-pill">ফাইল ডেলিভারি + ফুল CMS</span>
           </div>
         </div>
 
@@ -996,19 +877,19 @@
         </div>
 
         <div class="admin-tabs">
-          <button id="atab-orders" class="admin-tab active" onclick="openAdminTab('orders')">📋 আবেদনসমূহ</button>
+          <button id="atab-orders" class="admin-tab active" onclick="openAdminTab('orders')">📋 আবেদন ও ফাইল ডেলিভারি</button>
           <button id="atab-payments" class="admin-tab" onclick="openAdminTab('payments')">💰 রিচার্জ ও পেমেন্ট</button>
           <button id="atab-services" class="admin-tab" onclick="openAdminTab('services')">🛠️ সার্ভিস ও ফটো এডিট</button>
-          <button id="atab-settings" class="admin-tab" onclick="openAdminTab('settings')">⚙️ সাইট, হেডিং ও লগো</button>
+          <button id="atab-settings" class="admin-tab" onclick="openAdminTab('settings')">⚙️ সাইট, হেডিং ও কাজ বন্ধ/চালু</button>
         </div>
 
         <div id="asec-orders" class="panel">
           <div class="app-top" style="margin-bottom:12px">
-            <h3 style="margin:0">সকল গ্রাহকের আবেদন</h3>
+            <h3 style="margin:0">সকল গ্রাহকের আবেদন ও ফাইল ডেলিভারি</h3>
             <button class="light btn-sm" onclick="loadAllAdmin()">Refresh</button>
           </div>
           <div class="row2">
-            <input id="appSearch" placeholder="নাম, মোবাইল বা সার্ভিস দিয়ে খুঁজুন..." oninput="renderAdminApps()" style="margin:0">
+            <input id="appSearch" placeholder="নাম, মোবাইল, WhatsApp বা সার্ভিস দিয়ে খুঁজুন..." oninput="renderAdminApps()" style="margin:0">
             <select id="appFilter" onchange="renderAdminApps()" style="margin:0">
               <option value="">সব স্ট্যাটাস</option><option>নতুন</option><option>প্রক্রিয়াধীন</option><option>সম্পন্ন</option><option>বাতিল</option>
             </select>
@@ -1031,10 +912,9 @@
           </form>
         </div>
 
-        <!-- ADMIN SERVICE + PHOTO/LOGO EDITOR -->
         <div id="asec-services" class="panel hidden">
           <div class="app-top" style="margin-bottom:12px">
-            <h3 style="margin:0">সার্ভিস, ফটো/লগো ও মূল্য এডিট</h3>
+            <h3 style="margin:0">সার্ভিস, ফটো/লগো ও কাজ চালু/বন্ধ</h3>
             <button type="button" class="light btn-sm" onclick="importDefaultServicesToDb()">📥 সব নতুন ডিফল্ট সার্ভিস যোগ করুন</button>
           </div>
 
@@ -1042,21 +922,27 @@
             <input type="hidden" id="esId">
             <div class="row2">
               <div><label>সার্ভিসের নাম</label><input id="esName" placeholder="যেমন: Nid Auto" required></div>
-              <div><label>ক্যাটাগরি (কোন সেকশনে থাকবে)</label>
+              <div><label>ক্যাটাগরি</label>
                 <select id="esCategory">
                   <option value="auto">অটো সার্ভিস</option>
                   <option value="order">অর্ডার সার্ভিস</option>
                   <option value="other">সনদ, কার্ড ও অন্যান্য সার্ভিস</option>
                 </select>
               </div>
+              <div><label>এই সার্ভিসের কাজ চালু না বন্ধ?</label>
+                <select id="esWorkStatus">
+                  <option value="open">কাজ চালু (Open)</option>
+                  <option value="closed">কাজ বন্ধ (Closed দেখাবে)</option>
+                </select>
+              </div>
             </div>
             <div class="row2">
               <div><label>বিবরণ</label><input id="esDesc" placeholder="সংক্ষিপ্ত বিবরণ" required></div>
-              <div><label>মূল্য (৳) [০ দিলে ট্যাগ ব্যাজ দেখাবে]</label><input id="esPrice" type="number" min="0" value="0" required></div>
+              <div><label>মূল্য (৳)</label><input id="esPrice" type="number" min="0" value="0" required></div>
             </div>
             <div class="row2">
-              <div><label>ট্যাগ ব্যাজ</label><input id="esTag" placeholder="যেমন: অটো / অর্ডার / কোর্স"></div>
-              <div><label>আইকন (ইমোজি — ছবি না দিলে দেখাবে)</label><input id="esIcon" value="🌐"></div>
+              <div><label>ট্যাগ ব্যাজ</label><input id="esTag" placeholder="অটো / অর্ডার / কোর্স"></div>
+              <div><label>আইকন (ইমোজি)</label><input id="esIcon" value="🌐"></div>
               <div><label>ক্লিক করলে কী হবে?</label>
                 <select id="esActionType">
                   <option value="apply">আবেদন/অর্ডার ফর্ম খুলবে</option>
@@ -1066,18 +952,15 @@
                   <option value="link">কাস্টম লিংক খুলবে</option>
                 </select>
               </div>
-              <div><label>অবস্থা</label><select id="esActive"><option value="true">Live (চালু)</option><option value="false">বন্ধ</option></select></div>
+              <div><label>অবস্থা (দেখাবে কি না)</label><select id="esActive"><option value="true">Live (চালু)</option><option value="false">লুকানো</option></select></div>
             </div>
-            <div id="esCustomLinkWrap" class="hidden">
-              <label>কাস্টম লিংক (যদি লিংক সিলেক্ট করেন)</label>
-              <input id="esActionUrl" placeholder="https://...">
-            </div>
+            <div id="esCustomLinkWrap" class="hidden"><label>কাস্টম লিংক</label><input id="esActionUrl" placeholder="https://..."></div>
 
             <label>সার্ভিসের ফটো বা লোগো (গ্যালারি থেকে আপলোড অথবা ইমেজ লিংক দিন)</label>
             <div class="img-preview-box">
               <div class="img-preview-thumb" id="esImgThumb">🌐</div>
               <div style="flex:1;min-width:0">
-                <input id="esImgUrl" placeholder="ছবির লিংক দিন (অথবা নিচে আপলোড করুন)" style="margin-bottom:8px" oninput="updateServiceImgPreview()">
+                <input id="esImgUrl" placeholder="ছবির লিংক (অথবা নিচে আপলোড করুন)" style="margin-bottom:8px" oninput="updateServiceImgPreview()">
                 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
                   <input type="file" id="esImgFile" accept="image/*" style="margin:0;padding:6px;font-size:12px;flex:1" onchange="handleImageUpload(this, 'esImgUrl', updateServiceImgPreview, 180)">
                   <button type="button" class="danger btn-sm" onclick="esImgUrl.value='';updateServiceImgPreview()">ছবি সরান</button>
@@ -1093,19 +976,29 @@
           <div id="adminServiceList"></div>
         </div>
 
-        <!-- FULL SITE & HEADING CMS SETTINGS -->
         <div id="asec-settings" class="panel hidden">
-          <h3 style="margin-top:0">পূর্ণ ওয়েবসাইট, হেডিং, লগো ও ব্যানার এডিট</h3>
+          <h3 style="margin-top:0">পূর্ণ ওয়েবসাইট, হেডিং, লগো ও কাজ চালু/বন্ধ সেটিংস</h3>
           <form id="settingsForm">
-            <h4 style="margin:8px 0 10px;color:var(--primary)">১. ব্র্যান্ডিং, লোগো ও ব্যানার</h4>
+            <h4 style="margin:8px 0 10px;color:#ef4444">০. অর্ডার / কাজের গ্লোবাল স্ট্যাটাস (কাজ চালু / বন্ধ)</h4>
             <div class="row2">
-              <div><label>ওয়েবসাইটের নাম</label><input id="stSiteName" placeholder="Online Service" required></div>
-              <div><label>ট্যাগলাইন / স্লোগান</label><input id="stTagline" placeholder="একসাথে সবকিছু সমাধান" required></div>
+              <div><label>সব অর্ডার কাজ</label>
+                <select id="stWorkOpen">
+                  <option value="true">কাজ চালু (সবাই অর্ডার করতে পারবে)</option>
+                  <option value="false">কাজ বন্ধ (স্ক্রিনশটের মতো "কাজ বন্ধ" দেখাবে)</option>
+                </select>
+              </div>
+              <div><label>কাজ বন্ধ থাকলে শিরোনাম</label><input id="stWorkClosedTitle" placeholder="কাজ বন্ধ"></div>
+              <div><label>কাজ বন্ধ থাকলে বিবরণ</label><input id="stWorkClosedSub" placeholder="কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।"></div>
             </div>
 
+            <h4 style="margin:12px 0 10px;color:var(--primary)">১. ব্র্যান্ডিং, লোগো ও ব্যানার</h4>
+            <div class="row2">
+              <div><label>ওয়েবসাইটের নাম</label><input id="stSiteName" required></div>
+              <div><label>ট্যাগলাইন / স্লোগান</label><input id="stTagline" required></div>
+            </div>
             <div class="row2">
               <div>
-                <label>ওয়েবসাইট লোগো (আপলোড বা লিংক)</label>
+                <label>ওয়েবসাইট লোগো</label>
                 <div class="img-preview-box">
                   <div class="img-preview-thumb" id="stLogoThumb">OS</div>
                   <div style="flex:1;min-width:0">
@@ -1118,7 +1011,7 @@
                 </div>
               </div>
               <div>
-                <label>ড্যাশবোর্ড ব্যানার ছবি (আপলোড বা লিংক)</label>
+                <label>ড্যাশবোর্ড ব্যানার ছবি</label>
                 <div class="img-preview-box">
                   <div class="img-preview-thumb" id="stBannerThumb">🖼️</div>
                   <div style="flex:1;min-width:0">
@@ -1154,15 +1047,10 @@
 
             <h4 style="margin:12px 0 10px;color:var(--primary)">৩. অ্যাডমিন স্ট্যাটাস পপআপ ও নোটিশ</h4>
             <div class="row2">
-              <div><label>লগইনের পর স্ট্যাটাস পপআপ</label>
-                <select id="stPopupShow"><option value="true">দেখাবে</option><option value="false">বন্ধ</option></select>
-              </div>
-              <div><label>অ্যাডমিন স্ট্যাটাস</label>
-                <select id="stAdminOnline"><option value="true">অনলাইন ✓</option><option value="false">অফলাইন ✕</option></select>
-              </div>
+              <div><label>লগইনের পর স্ট্যাটাস পপআপ</label><select id="stPopupShow"><option value="true">দেখাবে</option><option value="false">বন্ধ</option></select></div>
+              <div><label>অ্যাডমিন স্ট্যাটাস</label><select id="stAdminOnline"><option value="true">অনলাইন ✓</option><option value="false">অফলাইন ✕</option></select></div>
               <div><label>পপআপ শুভেচ্ছা মেসেজ</label><input id="stPopupGreet"></div>
             </div>
-
             <label>📢 উপরের স্ক্রলিং নোটিশ বার</label><input id="stNotice" required>
 
             <h4 style="margin:12px 0 10px;color:var(--primary)">৪. যোগাযোগ, পেমেন্ট ও ফুটার</h4>
@@ -1171,22 +1059,18 @@
               <div><label>সাপোর্ট ইমেইল</label><input id="stEmail" type="email" required></div>
             </div>
             <div class="row2">
-              <div><label>bKash নাম্বার</label><input id="stBkash" placeholder="01XXXXXXXXX"></div>
-              <div><label>Nagad নাম্বার</label><input id="stNagad" placeholder="01XXXXXXXXX"></div>
-              <div><label>Rocket নাম্বার</label><input id="stRocket" placeholder="01XXXXXXXXX"></div>
+              <div><label>bKash নাম্বার</label><input id="stBkash"></div>
+              <div><label>Nagad নাম্বার</label><input id="stNagad"></div>
+              <div><label>Rocket নাম্বার</label><input id="stRocket"></div>
             </div>
             <label>পেমেন্ট নির্দেশনা</label><textarea id="stPayNote"></textarea>
             <label>ডিসক্লেইমার / ফুটার সতর্কতা লেখা</label><textarea id="stDisclaimer"></textarea>
             <label>নতুন একাউন্ট রেজিস্ট্রেশন</label>
-            <select id="stSignup">
-              <option value="true">চালু (যেকেউ একাউন্ট খুলতে পারবে)</option>
-              <option value="false">বন্ধ (শুধুমাত্র অ্যাডমিন / যোগাযোগ করে খুলবে)</option>
-            </select>
+            <select id="stSignup"><option value="true">চালু</option><option value="false">বন্ধ</option></select>
             <button class="btn-full" type="submit">সব সেটিংস সেভ করুন</button>
           </form>
 
           <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
-
           <h3 style="margin-top:0">🔔 তাৎক্ষণিক Telegram ও WhatsApp অ্যালার্ট সেটআপ</h3>
           <p class="muted" id="notifyStatusText">নতুন আবেদন বা রিচার্জ আসলেই সাথে সাথে আপনার মোবাইলে মেসেজ যাবে।</p>
           <form id="notifyForm">
@@ -1208,22 +1092,21 @@
     </main>
 
     <footer>
-      <div><b class="site-name-txt" style="color:var(--text)">Online Service</b> · <span id="footContact">WhatsApp: 01577250647 · monstervillain420@gmail.com</span></div>
-      <div class="muted" id="footDisclaimer" style="margin-top:6px">আমরা সরকারি ওয়েবসাইট নই; আবেদনকারীর অনুমতি নিয়ে অনলাইন ফর্ম পূরণে সহায়তা করি। OTP, পাসওয়ার্ড বা পূর্ণ পরিচয়পত্র নম্বর শেয়ার করবেন না।</div>
+      <div><b class="site-name-txt" style="color:var(--text)">Online Service</b> · <span id="footContact">WhatsApp: 01577250647</span></div>
+      <div class="muted" id="footDisclaimer" style="margin-top:6px"></div>
       <div class="foot-bottom">© <span class="yr-span"></span> <span class="site-name-txt">Online Service</span>. All rights reserved.</div>
     </footer>
 
-    <!-- FLOATING WHATSAPP BUTTON -->
-    <a id="waFab" class="wa-fab" href="https://wa.me/8801577250647" target="_blank" title="WhatsApp সাপোর্ট">
+    <a id="waFab" class="wa-fab" href="https://wa.me/8801577250647" target="_blank" title="WhatsApp">
       <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.1-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.3-.4.5l-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.6 1.6.3.1.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.4-.3.7-.2.3.1 1.9.9 2.2 1 .3.2.5.3.6.4.1.2.1.9-.1 1.6z"/></svg>
     </a>
 
     <nav id="custBottomNav" class="bottom-nav">
-      <button id="bn-dash" class="bnav-btn active" onclick="navTo('dash')">🏠<span>হোম</span></button>
-      <button id="bn-services" class="bnav-btn" onclick="navTo('services')">💠<span>সার্ভিস</span></button>
-      <button id="bn-apply" class="bnav-btn" onclick="navTo('apply')">📝<span>আবেদন</span></button>
-      <button id="bn-history" class="bnav-btn" onclick="navTo('history')">🕒<span>হিস্টোরি</span></button>
-      <button id="bn-recharge" class="bnav-btn" onclick="navTo('recharge')">💳<span>রিচার্জ</span></button>
+      <button id="bn-dash" class="bnav-btn active" onclick="navTo('dash')">🏠<span data-i18n="navHome">হোম</span></button>
+      <button id="bn-services" class="bnav-btn" onclick="navTo('services')">💠<span data-i18n="navSvc">সার্ভিস</span></button>
+      <button id="bn-apply" class="bnav-btn" onclick="openOrderView()">📝<span data-i18n="navApply">আবেদন</span></button>
+      <button id="bn-history" class="bnav-btn" onclick="navTo('history')">🕒<span data-i18n="navHist">হিস্টোরি</span></button>
+      <button id="bn-recharge" class="bnav-btn" onclick="navTo('recharge')">💳<span data-i18n="navRech">রিচার্জ</span></button>
     </nav>
 
     <nav id="adminBottomNav" class="bottom-nav hidden" style="grid-template-columns:repeat(4,1fr)">
@@ -1234,13 +1117,13 @@
     </nav>
   </div>
 
-  <!-- ADMIN ONLINE STATUS MODAL (SCREEN 10) -->
+  <!-- ADMIN ONLINE STATUS MODAL -->
   <div id="adminStatusModal" class="modal-bg hidden" onclick="if(event.target===this)this.classList.add('hidden')">
     <div class="modal-box" style="text-align:center">
       <div class="status-check-circle" id="asCircle">✓</div>
       <h2 style="margin:0 0 8px;font-size:21px" id="asTitle">এডমিন স্ট্যাটাস: অনলাইন</h2>
       <p style="margin:0 0 20px;color:var(--muted);font-size:15px" id="asGreet">আসসালামু আলাইকুম 🥰</p>
-      <button type="button" style="background:#3bb3a9;min-width:130px" onclick="adminStatusModal.classList.add('hidden')">ঠিক আছে</button>
+      <button type="button" style="background:#3bb3a9;min-width:130px" onclick="adminStatusModal.classList.add('hidden')" data-i18n="okBtn">ঠিক আছে</button>
     </div>
   </div>
 
@@ -1248,7 +1131,7 @@
   <div id="noticeModal" class="modal-bg hidden" onclick="if(event.target===this)this.classList.add('hidden')">
     <div class="modal-box">
       <div class="app-top" style="margin-bottom:12px">
-        <span class="notice-badge"><span class="pulse-dot"></span> 📢 জরুরি নোটিশ</span>
+        <span class="notice-badge"><span class="pulse-dot"></span> 📢 Notice</span>
         <button class="icon-btn" style="width:34px;height:34px" onclick="noticeModal.classList.add('hidden')">✕</button>
       </div>
       <div id="fullNoticeBody" style="font-size:15px;line-height:1.7"></div>
@@ -1262,22 +1145,110 @@
         <h3 style="margin:0">📲 অ্যাপ ইনস্টল গাইড</h3>
         <button class="icon-btn" style="width:34px;height:34px" onclick="installModal.classList.add('hidden')">✕</button>
       </div>
-      <p class="muted" style="margin-top:0">আপনার ডিভাইস অনুযায়ী নিচের ধাপ অনুসরণ করুন:</p>
-      <div class="os-step"><b>🤖 Android (Chrome):</b> উপরের ডান পাশের <b>⋮</b> → <b>Install app</b> বা <b>Add to Home screen</b> চাপুন।</div>
-      <div class="os-step"><b>🍎 iPhone / iPad (Safari):</b> নিচের <b>Share (⬆️)</b> → <b>Add to Home Screen</b> সিলেক্ট করুন।</div>
-      <div class="os-step"><b>💻 PC (Chrome / Edge):</b> অ্যাড্রেস বারের ডান পাশে <b>Install (⊕)</b> আইকনে ক্লিক করুন।</div>
+      <div class="os-step"><b>🤖 Android (Chrome):</b> ⋮ → <b>Install app</b> / <b>Add to Home screen</b>।</div>
+      <div class="os-step"><b>🍎 iPhone (Safari):</b> Share (⬆️) → <b>Add to Home Screen</b>।</div>
+      <div class="os-step"><b>💻 PC (Chrome / Edge):</b> Address bar-এ <b>Install (⊕)</b> আইকন।</div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // Live Clock on Login Page
-    function updateClock() {
-      const d = new Date();
-      liveClock.textContent = d.toTimeString().slice(0, 8);
+    // ==================== LANGUAGE (BANGLA / ENGLISH) ====================
+    const LANG_DICT = {
+      bn: {
+        ls1t: 'নিরাপদ অ্যাক্সেস', ls1s: 'এনক্রিপ্টেড লগইন সেশন',
+        ls2t: '২৪/৭ সাপোর্ট', ls2s: 'যেকোনো সময় সহায়তা',
+        ls3t: 'দ্রুত প্রসেসিং', ls3s: 'নিরবচ্ছিন্ন পারফরম্যান্স',
+        signIn: 'সাইন ইন', signUp: 'সাইন আপ', emailLbl: 'ইউজারনেম বা ইমেইল',
+        pwLbl: 'পাসওয়ার্ড', showPw: 'দেখুন', rememberMe: 'মনে রাখুন',
+        forgotPw: 'পাসওয়ার্ড ভুলে গেছেন?', signInBtn: '↪ সাইন ইন করুন',
+        noAccount: 'সদস্য নন?', signUpNow: 'এখনই সাইন আপ করুন',
+        newAccountTitle: 'নতুন Account', newAccountSub: 'নতুন একাউন্ট তৈরি করে অনলাইন সেবা ব্যবহার করুন।',
+        yourName: 'আপনার নাম', mobileLbl: 'মোবাইল', emailOnlyLbl: 'ইমেইল',
+        pwMinLbl: 'পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)', registerBtn: 'Register করুন',
+        haveAccount: 'আগে থেকেই একাউন্ট আছে?', installBtn: '📲 অ্যাপ ইনস্টল করুন (Android · iOS · PC)',
+        menuDash: '🏠 ড্যাশবোর্ড', menuRech: '💳 ব্যালেন্স রিচার্জ', menuHist: '🕒 কাজের ও রিচার্জ হিস্টোরি',
+        menuColor: '🎨 কাস্টম কালার সেটিংস', menuSiteEdit: '⚙️ সাইট ও হেডিং এডিট',
+        menuInstall: '📲 অ্যাপ ইনস্টল', menuLogout: '🚪 লগআউট', rechNow: '💳 রিচার্জ করুন',
+        autoSvc: '⚡ অটো সার্ভিস', orderSvc: '📚 অর্ডার সার্ভিস', otherSvc: '🪪 সনদ ও অন্যান্য সার্ভিস',
+        accountSec: 'অ্যাকাউন্ট', newOrderBtn: '📝 নতুন আবেদন / ফাইল অর্ডার', workHist: '🕒 কাজের হিস্টোরি',
+        adminSupport: '💬 এডমিন কনটাক্ট (সাপোর্ট)', supportMail: '✉️ সাপোর্ট ইমেইল',
+        stdUser: 'সাধারণ ইউজার', plusRech: '+ রিচার্জ করুন', addBalBtn: '⚡ ব্যালেন্স অ্যাড করুন',
+        todayWork: 'আজকের কাজ', spendLbl: 'খরচ', totalWork: 'মোট কাজ', doneLbl: 'সম্পন্ন',
+        statusLbl: 'স্ট্যাটাস', activeLbl: 'সক্রিয়', rechLbl: 'রিচার্জ',
+        lowBalTxt: '⚠️ ব্যালেন্স কম! নিরবচ্ছিন্ন সেবার জন্য রিচার্জ করুন।', rechShort: 'রিচার্জ',
+        todayRech: 'আজকের রিচার্জ', totalApprRech: 'মোট অনুমোদিত রিচার্জ',
+        pendRech: 'পেন্ডিং রিচার্জ', totalSpend: 'মোট খরচ',
+        fileSvcOrder: 'ফাইল সার্ভিস অর্ডার', selectOptionOrder: 'অপশন সিলেক্ট করে অর্ডার করুন',
+        custWaOpt: 'WhatsApp নাম্বার (ঐচ্ছিক)', custEmailOpt: 'ইমেইল (ঐচ্ছিক)',
+        selectSvc: 'সেবা নির্বাচন করুন', svcFee: 'সার্ভিস ফি', payMethod: 'পেমেন্ট মাধ্যম',
+        senderNum: 'আপনার পেমেন্ট নাম্বার', detailsLbl: 'কাজের বিবরণ (CV / ডকুমেন্ট বা বিস্তারিত তথ্য লিখুন)',
+        custFileLbl: 'ফাইল সংযুক্ত করুন (ঐচ্ছিক — CV, ফটো, PDF, DOC, ZIP সব ফাইল)',
+        allFilesOk: 'সর্বোচ্চ ৫ MB পর্যন্ত যেকোনো ফাইল আপলোড করতে পারবেন।',
+        submitOrder: 'আবেদন জমা দিন', recentFileOrders: 'সাম্প্রতিক ফাইল অর্ডার',
+        allOrderListSub: 'আপনার সকল অর্ডারের তালিকা',
+        colType: 'অর্ডারের ধরন', colInfo: 'তথ্য', colStatus: 'রিসিভ', colDownload: 'ডাউনলোড', colRate: 'রেট', colTime: 'সময়',
+        balRechTitle: 'ব্যালেন্স রিচার্জ', quickAmt: 'দ্রুত অ্যামাউন্ট বাছাই করুন', amtLbl: 'টাকার পরিমাণ (৳)',
+        sendRechReq: 'রিচার্জ রিকোয়েস্ট পাঠান', workHistTitle: 'কাজের হিস্টোরি ও ডেলিভারি ফাইল',
+        rechHistTitle: 'রিচার্জ হিস্টোরি', navHome: 'হোম', navSvc: 'সার্ভিস', navApply: 'আবেদন',
+        navHist: 'হিস্টোরি', navRech: 'রিচার্জ', okBtn: 'ঠিক আছে'
+      },
+      en: {
+        ls1t: 'Secure Access', ls1s: 'Encrypted Login Session',
+        ls2t: '24/7 Support', ls2s: 'Support Anytime',
+        ls3t: 'Fast Processing', ls3s: 'Smooth Performance',
+        signIn: 'Sign In', signUp: 'Sign Up', emailLbl: 'Username or Email',
+        pwLbl: 'Password', showPw: 'Show', rememberMe: 'Remember me',
+        forgotPw: 'Forgot password?', signInBtn: '↪ Sign In',
+        noAccount: 'Not a member?', signUpNow: 'Sign Up Now',
+        newAccountTitle: 'New Account', newAccountSub: 'Create an account to use online services.',
+        yourName: 'Your Name', mobileLbl: 'Mobile', emailOnlyLbl: 'Email',
+        pwMinLbl: 'Password (min 8 chars)', registerBtn: 'Register',
+        haveAccount: 'Already have an account?', installBtn: '📲 Install App (Android · iOS · PC)',
+        menuDash: '🏠 Dashboard', menuRech: '💳 Balance Recharge', menuHist: '🕒 Work & Recharge History',
+        menuColor: '🎨 Custom Color Settings', menuSiteEdit: '⚙️ Site & Headings Editor',
+        menuInstall: '📲 Install App', menuLogout: '🚪 Logout', rechNow: '💳 Recharge Now',
+        autoSvc: '⚡ Auto Services', orderSvc: '📚 Order Services', otherSvc: '🪪 Certificates & Others',
+        accountSec: 'Account', newOrderBtn: '📝 New Order / File Work', workHist: '🕒 Work History',
+        adminSupport: '💬 Admin Support', supportMail: '✉️ Support Email',
+        stdUser: 'Standard User', plusRech: '+ Recharge', addBalBtn: '⚡ Add Balance',
+        todayWork: "Today's Work", spendLbl: 'Spend', totalWork: 'Total Work', doneLbl: 'Completed',
+        statusLbl: 'Status', activeLbl: 'Active', rechLbl: 'Recharge',
+        lowBalTxt: '⚠️ Low balance! Recharge for uninterrupted service.', rechShort: 'Recharge',
+        todayRech: "Today's Recharge", totalApprRech: 'Total Approved Recharge',
+        pendRech: 'Pending Recharge', totalSpend: 'Total Spend',
+        fileSvcOrder: 'File & Service Order', selectOptionOrder: 'Select an option to place your order',
+        custWaOpt: 'WhatsApp Number (Optional)', custEmailOpt: 'Email (Optional)',
+        selectSvc: 'Select Service', svcFee: 'Service Fee', payMethod: 'Payment Method',
+        senderNum: 'Your Sender Number', detailsLbl: 'Order Details (Write CV / document or work details)',
+        custFileLbl: 'Attach File (Optional — All Files: CV, Photo, PDF, DOC, ZIP)',
+        allFilesOk: 'Upload any file type up to 5 MB.',
+        submitOrder: 'Submit Order', recentFileOrders: 'Recent File Orders',
+        allOrderListSub: 'List of all your orders & downloads',
+        colType: 'Order Type', colInfo: 'Details', colStatus: 'Status', colDownload: 'Download', colRate: 'Rate', colTime: 'Time',
+        balRechTitle: 'Balance Recharge', quickAmt: 'Quick Select Amount', amtLbl: 'Amount (৳)',
+        sendRechReq: 'Send Recharge Request', workHistTitle: 'Work History & Delivered Files',
+        rechHistTitle: 'Recharge History', navHome: 'Home', navSvc: 'Services', navApply: 'Order',
+        navHist: 'History', navRech: 'Recharge', okBtn: 'OK'
+      }
+    };
+
+    let currentLang = localStorage.getItem('os_lang') || 'bn';
+    function setLang(lang) {
+      currentLang = lang === 'en' ? 'en' : 'bn';
+      try { localStorage.setItem('os_lang', currentLang); } catch (e) {}
+      document.querySelectorAll('.lang-bn').forEach(b => b.classList.toggle('active', currentLang === 'bn'));
+      document.querySelectorAll('.lang-en').forEach(b => b.classList.toggle('active', currentLang === 'en'));
+      const dict = LANG_DICT[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      if (typeof renderRecentOrdersTable === 'function') renderRecentOrdersTable();
     }
-    updateClock();
-    setInterval(updateClock, 1000);
+
+    function updateClock() { liveClock.textContent = new Date().toTimeString().slice(0, 8); }
+    updateClock(); setInterval(updateClock, 1000);
 
     try {
       const c = document.createElement('canvas'); c.width = 180; c.height = 180;
@@ -1303,13 +1274,9 @@
       document.querySelectorAll('.install-trigger').forEach(el => el.classList.add('hidden'));
       installModal.classList.add('hidden');
     });
-
     async function installApp() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
-        if (choice.outcome === 'accepted') deferredPrompt = null;
-      } else installModal.classList.remove('hidden');
+      if (deferredPrompt) { deferredPrompt.prompt(); const c = await deferredPrompt.userChoice; if (c.outcome === 'accepted') deferredPrompt = null; }
+      else installModal.classList.remove('hidden');
     }
 
     // ==================== THEME & COLOR ENGINE ====================
@@ -1323,62 +1290,35 @@
       { id: 'navy', name: 'মিডনাইট নেভি', p: '#1E40AF', s: '#3B82F6', auto: '#F97316', order: '#0EA5E9' },
       { id: 'gold', name: 'রয়্যাল গোল্ড', p: '#B45309', s: '#D97706', auto: '#EF4444', order: '#0284C7' }
     ];
-
-    const DEFAULT_COLORS = {
-      primary: '#0284C7', secondary: '#2563EB', nav: '#FFFFFF', sidebar: '#FFFFFF',
-      page: '#F0F7FF', card: '#FFFFFF', text: '#1E293B', auto: '#F97316', order: '#0EA5E9'
-    };
-
+    const DEFAULT_COLORS = { primary: '#0284C7', secondary: '#2563EB', nav: '#FFFFFF', sidebar: '#FFFFFF', page: '#F0F7FF', card: '#FFFFFF', text: '#1E293B', auto: '#F97316', order: '#0EA5E9' };
     let activeColors = { ...DEFAULT_COLORS };
     let isDark = localStorage.getItem('os_dark') === '1';
 
     function renderPresetButtons() {
       presetGrid.innerHTML = THEME_PRESETS.map(t => `
         <button type="button" class="preset-btn ${activeColors.primary.toUpperCase() === t.p ? 'active' : ''}" onclick="applyPreset('${t.id}')">
-          <span class="preset-swatch" style="background:linear-gradient(135deg,${t.p},${t.s})"></span>
-          <span>${t.name}</span>
-        </button>
-      `).join('');
+          <span class="preset-swatch" style="background:linear-gradient(135deg,${t.p},${t.s})"></span><span>${t.name}</span>
+        </button>`).join('');
     }
-
     function applyPreset(id) {
-      const t = THEME_PRESETS.find(x => x.id === id);
-      if (!t) return;
+      const t = THEME_PRESETS.find(x => x.id === id); if (!t) return;
       activeColors = { ...activeColors, primary: t.p, secondary: t.s, auto: t.auto, order: t.order };
       saveAndApplyColors();
     }
-
     function onColorPick() {
-      activeColors = {
-        primary: cpPrimary.value, secondary: cpSecondary.value, nav: cpNav.value,
-        sidebar: cpSidebar.value, page: cpPage.value, card: cpCard.value,
-        text: cpText.value, auto: cpAuto.value, order: cpOrder.value
-      };
+      activeColors = { primary: cpPrimary.value, secondary: cpSecondary.value, nav: cpNav.value, sidebar: cpSidebar.value, page: cpPage.value, card: cpCard.value, text: cpText.value, auto: cpAuto.value, order: cpOrder.value };
       saveAndApplyColors();
     }
-
-    function saveAndApplyColors() {
-      try { localStorage.setItem('os_colors', JSON.stringify(activeColors)); } catch (e) {}
-      applyColorsToCSS();
-    }
-
+    function saveAndApplyColors() { try { localStorage.setItem('os_colors', JSON.stringify(activeColors)); } catch (e) {} applyColorsToCSS(); }
     function applyColorsToCSS() {
       const r = document.documentElement.style;
-      r.setProperty('--primary', activeColors.primary);
-      r.setProperty('--secondary', activeColors.secondary);
-      r.setProperty('--auto-btn', activeColors.auto);
-      r.setProperty('--order-btn', activeColors.order);
-
+      r.setProperty('--primary', activeColors.primary); r.setProperty('--secondary', activeColors.secondary);
+      r.setProperty('--auto-btn', activeColors.auto); r.setProperty('--order-btn', activeColors.order);
       if (!isDark) {
-        r.setProperty('--nav-bg', activeColors.nav);
-        r.setProperty('--sidebar-bg', activeColors.sidebar);
-        r.setProperty('--page-bg', activeColors.page);
-        r.setProperty('--card-bg', activeColors.card);
+        r.setProperty('--nav-bg', activeColors.nav); r.setProperty('--sidebar-bg', activeColors.sidebar);
+        r.setProperty('--page-bg', activeColors.page); r.setProperty('--card-bg', activeColors.card);
         r.setProperty('--text', activeColors.text);
-      } else {
-        ['--nav-bg', '--sidebar-bg', '--page-bg', '--card-bg', '--text'].forEach(k => r.removeProperty(k));
-      }
-
+      } else { ['--nav-bg', '--sidebar-bg', '--page-bg', '--card-bg', '--text'].forEach(k => r.removeProperty(k)); }
       cpPrimary.value = activeColors.primary; hexPrimary.textContent = activeColors.primary.toUpperCase();
       cpSecondary.value = activeColors.secondary; hexSecondary.textContent = activeColors.secondary.toUpperCase();
       cpNav.value = activeColors.nav; hexNav.textContent = activeColors.nav.toUpperCase();
@@ -1390,60 +1330,30 @@
       cpOrder.value = activeColors.order; hexOrder.textContent = activeColors.order.toUpperCase();
       renderPresetButtons();
     }
-
     function setDarkMode(dark) {
-      isDark = !!dark;
-      document.body.classList.toggle('dark-mode', isDark);
-      btnLightMode.classList.toggle('active', !isDark);
-      btnDarkMode.classList.toggle('active', isDark);
+      isDark = !!dark; document.body.classList.toggle('dark-mode', isDark);
+      btnLightMode.classList.toggle('active', !isDark); btnDarkMode.classList.toggle('active', isDark);
       try { localStorage.setItem('os_dark', isDark ? '1' : '0'); } catch (e) {}
       applyColorsToCSS();
     }
-
-    function resetThemeColors() {
-      activeColors = { ...DEFAULT_COLORS };
-      setDarkMode(false);
-      saveAndApplyColors();
-    }
-
-    function toggleColorDrawer(open) {
-      colorDrawer.classList.toggle('hidden', !open);
-      colorDrawerBackdrop.classList.toggle('hidden', !open);
-    }
-
-    try {
-      const savedCols = JSON.parse(localStorage.getItem('os_colors') || 'null');
-      if (savedCols && savedCols.primary) activeColors = { ...DEFAULT_COLORS, ...savedCols };
-    } catch (e) {}
+    function resetThemeColors() { activeColors = { ...DEFAULT_COLORS }; setDarkMode(false); saveAndApplyColors(); }
+    function toggleColorDrawer(open) { colorDrawer.classList.toggle('hidden', !open); colorDrawerBackdrop.classList.toggle('hidden', !open); }
+    try { const sc = JSON.parse(localStorage.getItem('os_colors') || 'null'); if (sc?.primary) activeColors = { ...DEFAULT_COLORS, ...sc }; } catch (e) {}
     setDarkMode(isDark);
 
-    // ==================== SUPABASE & AUTH ====================
+    // ==================== SUPABASE & CORE ====================
     const SUPABASE_URL = "https://korqysyitczdfzhmycce.supabase.co",
           KEY = "sb_publishable_LwKTCWXywDomJEHDHU_PQg_M15qn-8U";
 
     const smartStorage = {
-      getItem: k => {
-        try { return localStorage.getItem('os_remember') === '1' ? localStorage.getItem(k) : sessionStorage.getItem(k); }
-        catch (e) { return null; }
-      },
-      setItem: (k, v) => {
-        try {
-          if (localStorage.getItem('os_remember') === '1') { localStorage.setItem(k, v); sessionStorage.removeItem(k); }
-          else { sessionStorage.setItem(k, v); localStorage.removeItem(k); }
-        } catch (e) {}
-      },
+      getItem: k => { try { return localStorage.getItem('os_remember') === '1' ? localStorage.getItem(k) : sessionStorage.getItem(k); } catch (e) { return null; } },
+      setItem: (k, v) => { try { if (localStorage.getItem('os_remember') === '1') { localStorage.setItem(k, v); sessionStorage.removeItem(k); } else { sessionStorage.setItem(k, v); localStorage.removeItem(k); } } catch (e) {} },
       removeItem: k => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} }
     };
 
     const IDLE_MS = 20 * 60 * 1000;
     let lastActiveAt = Date.now();
-    function checkIdle() {
-      if (user && Date.now() - lastActiveAt > IDLE_MS) {
-        logout('নিরাপত্তার জন্য ২০ মিনিট নিষ্ক্রিয় থাকায় অটো-লগআউট হয়েছে।');
-        return true;
-      }
-      return false;
-    }
+    function checkIdle() { if (user && Date.now() - lastActiveAt > IDLE_MS) { logout('অটো-লগআউট হয়েছে।'); return true; } return false; }
     function touchActivity() { if (user && !checkIdle()) lastActiveAt = Date.now(); }
     ['click', 'keydown', 'touchstart', 'input'].forEach(ev => document.addEventListener(ev, touchActivity, { passive: true }));
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkIdle(); });
@@ -1453,6 +1363,9 @@
     let adminAppsCache = [], myAppsCache = [], myRechargesCache = [], allRechargesCache = [];
 
     const DEFAULT_CMS = {
+      work_open: true,
+      work_closed_title: 'কাজ বন্ধ',
+      work_closed_sub: 'কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।',
       sys_title: 'সিস্টেম সচল',
       panel_badge: 'ACCESS PANEL',
       login_title: 'স্বাগতম! 👋',
@@ -1472,63 +1385,53 @@
     };
 
     const DEFAULT_SETTINGS = {
-      site_name: 'Online Service',
-      site_tagline: 'একসাথে সবকিছু সমাধান',
-      logo_url: '',
-      banner_url: '',
-      notice_text: 'আমাদের সকল অনলাইন সেবা ২৪ ঘণ্টা চালু রয়েছে। সরাসরি সাপোর্ট এবং নতুন সার্ভিস সম্পর্কে জানতে WhatsApp করুন।',
-      whatsapp: '01577250647',
-      support_email: 'monstervillain420@gmail.com',
-      bkash: '01577250647',
-      nagad: '01577250647',
-      rocket: '01577250647',
-      payment_note: 'উপরের নাম্বারে Send Money করে Transaction ID (TrxID) লিখে রিকোয়েস্ট পাঠান।',
-      allow_signup: true,
-      cms_config: { ...DEFAULT_CMS }
+      site_name: 'Online Service', site_tagline: 'একসাথে সবকিছু সমাধান', logo_url: '', banner_url: '',
+      notice_text: 'আমাদের সকল অনলাইন সেবা ২৪ ঘণ্টা চালু রয়েছে।',
+      whatsapp: '01577250647', support_email: 'monstervillain420@gmail.com',
+      bkash: '01577250647', nagad: '01577250647', rocket: '01577250647',
+      payment_note: 'উপরের নাম্বারে Send Money করে Transaction ID লিখে রিকোয়েস্ট পাঠান।',
+      allow_signup: true, cms_config: { ...DEFAULT_CMS }
     };
 
     const DEFAULT_SERVICES = [
-      // AUTO SERVICES
-      { id: 'd1', category: 'auto', name: 'Nid Auto', description: 'অটো এনআইডি সেবা', price: 50, tag: 'অটো', icon: '🪪', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd2', category: 'auto', name: 'সার্ভার কপি', description: 'তাৎক্ষণিক সার্ভার কপি', price: 20, tag: 'অটো', icon: '🗄️', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd3', category: 'auto', name: 'সাইন টু সার্ভার কপি', description: 'সাইন কপি থেকে সার্ভার কপি', price: 5, tag: 'অটো', icon: '📝', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd4', category: 'auto', name: 'Sn to SV লিস্ট', description: 'সার্ভার কপি লিস্ট', price: 0, tag: 'লিস্ট', icon: '📋', image_url: '', action_type: 'history', is_active: true },
-      { id: 'd5', category: 'auto', name: 'টিন সার্টিফিকেট', description: 'ই-টিন সার্টিফিকেট সেবা', price: 100, tag: 'অটো', icon: '📄', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd6', category: 'auto', name: 'সিগনেচার কপি', description: 'সিগনেচার কপি ডাউনলোড', price: 0, tag: 'অটো', icon: '✍️', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd7', category: 'auto', name: 'জন্ম নিবন্ধন অটো', description: 'অনলাইন জন্ম নিবন্ধন অটো', price: 10, tag: 'অটো', icon: '👶', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd8', category: 'auto', name: 'Face Bypass', description: 'ফেস ভেরিফিকেশন সহায়তা', price: 40, tag: 'অটো', icon: '👤', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd9', category: 'auto', name: 'Nagad Pin Reset', description: 'নগদ পিন রিসেট সহায়তা', price: 100, tag: 'অটো', icon: '🔑', image_url: '', action_type: 'apply', is_active: true },
+      { id: 'd1', category: 'auto', name: 'Nid Auto', description: 'অটো এনআইডি সেবা', price: 50, tag: 'অটো', icon: '🪪', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd2', category: 'auto', name: 'সার্ভার কপি', description: 'তাৎক্ষণিক সার্ভার কপি', price: 20, tag: 'অটো', icon: '🗄️', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd3', category: 'auto', name: 'সাইন টু সার্ভার কপি', description: 'সাইন কপি থেকে সার্ভার কপি', price: 5, tag: 'অটো', icon: '📝', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd4', category: 'auto', name: 'Sn to SV লিস্ট', description: 'সার্ভার কপি লিস্ট', price: 0, tag: 'লিস্ট', icon: '📋', image_url: '', action_type: 'history', work_status: 'open', is_active: true },
+      { id: 'd5', category: 'auto', name: 'টিন সার্টিফিকেট', description: 'ই-টিন সার্টিফিকেট সেবা', price: 100, tag: 'অটো', icon: '📄', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd6', category: 'auto', name: 'সিগনেচার কপি', description: 'সিগনেচার কপি ডাউনলোড', price: 0, tag: 'অটো', icon: '✍️', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd7', category: 'auto', name: 'জন্ম নিবন্ধন অটো', description: 'অনলাইন জন্ম নিবন্ধন অটো', price: 10, tag: 'অটো', icon: '👶', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd8', category: 'auto', name: 'Face Bypass', description: 'ফেস ভেরিফিকেশন সহায়তা', price: 40, tag: 'অটো', icon: '👤', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd9', category: 'auto', name: 'Nagad Pin Reset', description: 'নগদ পিন রিসেট সহায়তা', price: 100, tag: 'অটো', icon: '🔑', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
 
-      // ORDER SERVICES
-      { id: 'd10', category: 'order', name: 'সাইন কপি অর্ডার', description: 'এনআইডি সাইন কপি অর্ডার', price: 220, tag: 'অর্ডার', icon: '📑', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd11', category: 'order', name: 'আইডি কার্ড অর্ডার', description: 'আইডি কার্ড অর্ডার সেবা', price: 230, tag: 'অর্ডার', icon: '🪪', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd12', category: 'order', name: 'অর্ডার টেক্স', description: 'টেক্সট ফরম্যাট অর্ডার', price: 0, tag: 'অর্ডার', icon: '📃', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd13', category: 'order', name: 'অর্ডার ফাইল', description: 'ফাইল / পিডিএফ অর্ডার', price: 0, tag: 'অর্ডার', icon: '📁', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd14', category: 'order', name: 'বায়োমেট্রিক যে কোন সিম', description: 'বায়োমেট্রিক সিম তথ্য সেবা', price: 100, tag: 'অর্ডার', icon: '📱', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd15', category: 'order', name: 'NID to ALL sim', description: 'এনআইডি দিয়ে সকল সিম তথ্য', price: 500, tag: 'অর্ডার', icon: '📲', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd16', category: 'order', name: 'Ministry data', description: 'মন্ত্রণালয় / শিক্ষা ডাটা সেবা', price: 100, tag: 'অর্ডার', icon: '🏛️', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd17', category: 'order', name: 'bkash info', description: 'বিকাশ অ্যাকাউন্ট তথ্য', price: 900, tag: 'অর্ডার', icon: '💳', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd18', category: 'order', name: 'Nagad info', description: 'নগদ অ্যাকাউন্ট তথ্য', price: 500, tag: 'অর্ডার', icon: '💰', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd19', category: 'order', name: 'sim location', description: 'সিম লোকেশন সহায়তা', price: 500, tag: 'অর্ডার', icon: '📍', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd20', category: 'order', name: 'Smart Card PDF', description: 'স্মার্ট কার্ড পিডিএফ অর্ডার', price: 300, tag: 'অর্ডার', icon: '💳', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd21', category: 'order', name: 'ভাতা আবেদন কপি', description: 'ভাতা আবেদন কপি উত্তোলন', price: 50, tag: 'অর্ডার', icon: '🤝', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd22', category: 'order', name: 'Call list 3month', description: '৩ মাসের কল লিস্ট অর্ডার', price: 0, tag: 'অর্ডার', icon: '📞', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd23', category: 'order', name: 'Call list 6month', description: '৬ মাসের কল লিস্ট অর্ডার', price: 0, tag: 'অর্ডার', icon: '☎️', image_url: '', action_type: 'apply', is_active: true },
+      { id: 'd10', category: 'order', name: 'সাইন কপি অর্ডার', description: 'এনআইডি সাইন কপি অর্ডার', price: 220, tag: 'অর্ডার', icon: '📑', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd11', category: 'order', name: 'আইডি কার্ড অর্ডার', description: 'আইডি কার্ড অর্ডার সেবা', price: 230, tag: 'অর্ডার', icon: '🪪', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd12', category: 'order', name: 'অর্ডার টেক্স', description: 'টেক্সট ফরম্যাট অর্ডার', price: 0, tag: 'অর্ডার', icon: '📃', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd13', category: 'order', name: 'অর্ডার ফাইল', description: 'ফাইল / পিডিএফ অর্ডার', price: 0, tag: 'অর্ডার', icon: '📁', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd14', category: 'order', name: 'বায়োমেট্রিক যে কোন সিম', description: 'বায়োমেট্রিক সিম তথ্য সেবা', price: 100, tag: 'অর্ডার', icon: '📱', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd15', category: 'order', name: 'NID to ALL sim', description: 'এনআইডি দিয়ে সকল সিম তথ্য', price: 500, tag: 'অর্ডার', icon: '📲', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd16', category: 'order', name: 'Ministry data', description: 'মন্ত্রণালয় / শিক্ষা ডাটা সেবা', price: 100, tag: 'অর্ডার', icon: '🏛️', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd17', category: 'order', name: 'bkash info', description: 'বিকাশ অ্যাকাউন্ট তথ্য', price: 900, tag: 'অর্ডার', icon: '💳', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd18', category: 'order', name: 'Nagad info', description: 'নগদ অ্যাকাউন্ট তথ্য', price: 500, tag: 'অর্ডার', icon: '💰', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd19', category: 'order', name: 'sim location', description: 'সিম লোকেশন সহায়তা', price: 500, tag: 'অর্ডার', icon: '📍', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd20', category: 'order', name: 'Smart Card PDF', description: 'স্মার্ট কার্ড পিডিএফ অর্ডার', price: 300, tag: 'অর্ডার', icon: '💳', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd21', category: 'order', name: 'ভাতা আবেদন কপি', description: 'ভাতা আবেদন কপি উত্তোলন', price: 50, tag: 'অর্ডার', icon: '🤝', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd22', category: 'order', name: 'Call list 3month', description: '৩ মাসের কল লিস্ট অর্ডার', price: 0, tag: 'অর্ডার', icon: '📞', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd23', category: 'order', name: 'Call list 6month', description: '৬ মাসের কল লিস্ট অর্ডার', price: 0, tag: 'অর্ডার', icon: '☎️', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
 
-      // OTHER / CARD / CERTIFICATE SERVICES
-      { id: 'd24', category: 'other', name: 'সুরক্ষা কার্ড তৈরি', description: 'সুরক্ষা কার্ড তৈরি সেবা', price: 50, tag: 'অর্ডার', icon: '🛡️', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd25', category: 'other', name: 'সুরক্ষা কার্ড লিস্ট', description: 'সুরক্ষা কার্ড তালিকা', price: 0, tag: 'লিস্ট', icon: '📑', image_url: '', action_type: 'history', is_active: true },
-      { id: 'd26', category: 'other', name: 'ট্রেড লাইসেন্স', description: 'ট্রেড লাইসেন্স আবেদন', price: 100, tag: 'সনদ', icon: '🏪', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd27', category: 'other', name: 'নাগরিক সনদ', description: 'নাগরিক সনদ আবেদন', price: 70, tag: 'সনদ', icon: '📜', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd28', category: 'other', name: 'ওয়ারিশ সনদ', description: 'ওয়ারিশ সনদ আবেদন', price: 100, tag: 'সনদ', icon: '👨‍👩‍👧', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd29', category: 'other', name: 'প্রত্যয়ন সনদ', description: 'প্রত্যয়ন সনদ আবেদন', price: 100, tag: 'সনদ', icon: '🖋️', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd30', category: 'other', name: 'Certificate সার্ভিস', description: 'সকল সার্টিফিকেট সেবা', price: 0, tag: 'সার্ভিস', icon: '🏅', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd31', category: 'other', name: 'CV মেইকার', description: 'প্রফেশনাল সিভি তৈরি', price: 20, tag: 'সার্ভিস', icon: '📄', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd32', category: 'other', name: 'ডিজিটাল শপ', description: 'ডিজিটাল প্রোডাক্ট শপ', price: 0, tag: 'শপ', icon: '🛍️', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd33', category: 'other', name: 'ভিডিও ও সার্ভিস', description: 'ভিডিও টিউটোরিয়াল ও কোর্স', price: 0, tag: 'কোর্স', icon: '▶️', image_url: '', action_type: 'apply', is_active: true },
-      { id: 'd34', category: 'other', name: 'সাপোর্ট সেন্টার', description: 'সরাসরি এডমিন সাপোর্ট', price: 0, tag: 'হেল্প', icon: '🎧', image_url: '', action_type: 'whatsapp', is_active: true },
-      { id: 'd35', category: 'other', name: 'কাজের হিস্টোরি', description: 'আপনার সকল কাজের তালিকা', price: 0, tag: 'হিস্টোরি', icon: '🕒', image_url: '', action_type: 'history', is_active: true },
-      { id: 'd36', category: 'other', name: 'রিচার্জ হিস্টোরি', description: 'ব্যালেন্স রিচার্জ তালিকা', price: 0, tag: 'হিস্টোরি', icon: '🧾', image_url: '', action_type: 'recharge_history', is_active: true }
+      { id: 'd24', category: 'other', name: 'সুরক্ষা কার্ড তৈরি', description: 'সুরক্ষা কার্ড তৈরি সেবা', price: 50, tag: 'অর্ডার', icon: '🛡️', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd25', category: 'other', name: 'সুরক্ষা কার্ড লিস্ট', description: 'সুরক্ষা কার্ড তালিকা', price: 0, tag: 'লিস্ট', icon: '📑', image_url: '', action_type: 'history', work_status: 'open', is_active: true },
+      { id: 'd26', category: 'other', name: 'ট্রেড লাইসেন্স', description: 'ট্রেড লাইসেন্স আবেদন', price: 100, tag: 'সনদ', icon: '🏪', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd27', category: 'other', name: 'নাগরিক সনদ', description: 'নাগরিক সনদ আবেদন', price: 70, tag: 'সনদ', icon: '📜', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd28', category: 'other', name: 'ওয়ারিশ সনদ', description: 'ওয়ারিশ সনদ আবেদন', price: 100, tag: 'সনদ', icon: '👨‍👩‍👧', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd29', category: 'other', name: 'প্রত্যয়ন সনদ', description: 'প্রত্যয়ন সনদ আবেদন', price: 100, tag: 'সনদ', icon: '🖋️', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd30', category: 'other', name: 'Certificate সার্ভিস', description: 'সকল সার্টিফিকেট সেবা', price: 0, tag: 'সার্ভিস', icon: '🏅', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd31', category: 'other', name: 'CV মেইকার', description: 'প্রফেশনাল সিভি তৈরি', price: 20, tag: 'সার্ভিস', icon: '📄', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd32', category: 'other', name: 'ডিজিটাল শপ', description: 'ডিজিটাল প্রোডাক্ট শপ', price: 0, tag: 'শপ', icon: '🛍️', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd33', category: 'other', name: 'ভিডিও ও সার্ভিস', description: 'ভিডিও টিউটোরিয়াল ও কোর্স', price: 0, tag: 'কোর্স', icon: '▶️', image_url: '', action_type: 'apply', work_status: 'open', is_active: true },
+      { id: 'd34', category: 'other', name: 'সাপোর্ট সেন্টার', description: 'সরাসরি এডমিন সাপোর্ট', price: 0, tag: 'হেল্প', icon: '🎧', image_url: '', action_type: 'whatsapp', work_status: 'open', is_active: true },
+      { id: 'd35', category: 'other', name: 'কাজের হিস্টোরি', description: 'আপনার সকল কাজের তালিকা', price: 0, tag: 'হিস্টোরি', icon: '🕒', image_url: '', action_type: 'history', work_status: 'open', is_active: true },
+      { id: 'd36', category: 'other', name: 'রিচার্জ হিস্টোরি', description: 'ব্যালেন্স রিচার্জ তালিকা', price: 0, tag: 'হিস্টোরি', icon: '🧾', image_url: '', action_type: 'recharge_history', work_status: 'open', is_active: true }
     ];
 
     let siteSettings = { ...DEFAULT_SETTINGS, cms_config: { ...DEFAULT_CMS } };
@@ -1536,27 +1439,17 @@
 
     document.querySelectorAll('.yr-span').forEach(el => el.textContent = new Date().getFullYear());
 
-    function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
-    function safeUrl(u) {
-      const s = String(u || '').trim();
-      if (/^(https?:\/\/|data:image\/)/i.test(s)) return s;
-      return '';
-    }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function safeUrl(u) { const s = String(u || '').trim(); return /^(https?:\/\/|data:image\/)/i.test(s) ? s : ''; }
+    function safeFileUrl(u) { const s = String(u || '').trim(); return /^(https?:\/\/|data:)/i.test(s) ? s : ''; }
     function showAuthMsg(t, c = '') { authMsg.textContent = t; authMsg.className = 'notice ' + c; }
     function showMsg(t, c = '') { msg.textContent = t; msg.className = 'notice ' + c; scrollTo(0, 0); }
-    function clearAlerts() {
-      msg.className = 'notice hidden'; msg.textContent = '';
-      authMsg.className = 'notice hidden'; authMsg.textContent = '';
-      dbWarn.className = 'notice hidden'; dbWarn.textContent = '';
-    }
+    function clearAlerts() { msg.className = 'notice hidden'; authMsg.className = 'notice hidden'; dbWarn.className = 'notice hidden'; }
 
     function togglePw(id, btn) {
-      const el = document.getElementById(id);
-      const isPw = el.type === 'password';
+      const el = document.getElementById(id), isPw = el.type === 'password';
       el.type = isPw ? 'text' : 'password';
-      btn.textContent = isPw ? 'লুকান' : 'দেখুন';
+      btn.textContent = isPw ? (currentLang === 'en' ? 'Hide' : 'লুকান') : (currentLang === 'en' ? 'Show' : 'দেখুন');
     }
 
     function switchAuth(tab) {
@@ -1568,18 +1461,9 @@
       tabSignup.classList.toggle('active', !isLogin);
     }
 
-    function toggleDrawer(open) {
-      drawer.classList.toggle('hidden', !open);
-      drawerBackdrop.classList.toggle('hidden', !open);
-    }
-    function toggleDrawerSub(id) {
-      document.getElementById(id).classList.toggle('hidden');
-    }
-
-    function toggleProfileMenu(force) {
-      const show = typeof force === 'boolean' ? force : profileMenu.classList.contains('hidden');
-      profileMenu.classList.toggle('hidden', !show);
-    }
+    function toggleDrawer(open) { drawer.classList.toggle('hidden', !open); drawerBackdrop.classList.toggle('hidden', !open); }
+    function toggleDrawerSub(id) { document.getElementById(id).classList.toggle('hidden'); }
+    function toggleProfileMenu(force) { const show = typeof force === 'boolean' ? force : profileMenu.classList.contains('hidden'); profileMenu.classList.toggle('hidden', !show); }
     document.addEventListener('click', e => { if (!e.target.closest('.topbar-right')) toggleProfileMenu(false); });
 
     function navTo(view) {
@@ -1592,6 +1476,12 @@
       scrollTo(0, 0);
     }
 
+    function openOrderView(svcName = '') {
+      navTo('apply');
+      if (svcName) cs.value = svcName;
+      onServiceChange();
+    }
+
     function openAdminTab(tab) {
       ['orders', 'payments', 'services', 'settings'].forEach(t => {
         document.getElementById('asec-' + t).classList.toggle('hidden', t !== tab);
@@ -1601,7 +1491,58 @@
       scrollTo(0, 0);
     }
 
-    // IMAGE COMPRESSION & UPLOAD HELPER
+    // ==================== ALL-FILE UPLOAD & DOWNLOAD HELPERS ====================
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadOrderFile(file, prefix) {
+      if (!file) return { url: '', name: '' };
+      if (file.size > 5 * 1024 * 1024) throw new Error('ফাইলের সাইজ সর্বোচ্চ 5 MB হতে পারবে।');
+      const cleanName = file.name.replace(/[^\w.\-()\u0980-\u09FF ]+/g, '_');
+      const path = `${prefix}/${user.id}_${Date.now()}_${cleanName}`;
+      try {
+        const up = await db.storage.from('order-files').upload(path, file, { upsert: true });
+        if (!up.error) {
+          const pub = db.storage.from('order-files').getPublicUrl(path);
+          if (pub?.data?.publicUrl) return { url: pub.data.publicUrl, name: file.name };
+        }
+      } catch (e) {}
+      // Automatic fallback to Base64 Data URL if storage bucket isn't set up yet
+      if (file.size > 2.5 * 1024 * 1024) {
+        throw new Error('২.৫ MB-এর বড় ফাইলের জন্য Supabase-এ Storage bucket SQL রান করুন, অথবা ছোট ফাইল দিন।');
+      }
+      const dataUrl = await readFileAsDataURL(file);
+      return { url: dataUrl, name: file.name };
+    }
+
+    async function downloadAnyFile(url, name) {
+      const safe = safeFileUrl(url);
+      if (!safe) return;
+      if (safe.startsWith('data:')) {
+        const a = document.createElement('a');
+        a.href = safe; a.download = name || 'file';
+        document.body.appendChild(a); a.click(); a.remove();
+        return;
+      }
+      try {
+        const res = await fetch(safe);
+        const blob = await res.blob();
+        const bUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = bUrl; a.download = name || 'download';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(bUrl), 4000);
+      } catch (e) {
+        window.open(safe, '_blank');
+      }
+    }
+
     function handleImageUpload(fileInput, targetInputId, cb, maxDim = 200) {
       const file = fileInput.files && fileInput.files[0];
       if (!file) return;
@@ -1610,11 +1551,10 @@
         const img = new Image();
         img.onload = () => {
           const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-          const w = Math.max(1, Math.round(img.width * scale));
-          const h = Math.max(1, Math.round(img.height * scale));
           const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
           document.getElementById(targetInputId).value = canvas.toDataURL('image/webp', 0.82);
           if (cb) cb();
         };
@@ -1627,17 +1567,12 @@
       const u = safeUrl(esImgUrl.value);
       esImgThumb.innerHTML = u ? `<img src="${u}" alt="logo">` : esc(esIcon.value || '🌐');
     }
-
     function updateBrandThumbs() {
-      const l = safeUrl(stLogoUrl.value);
-      const b = safeUrl(stBannerUrl.value);
+      const l = safeUrl(stLogoUrl.value), b = safeUrl(stBannerUrl.value);
       stLogoThumb.innerHTML = l ? `<img src="${l}" alt="logo">` : 'OS';
       stBannerThumb.innerHTML = b ? `<img src="${b}" alt="banner">` : '🖼️';
     }
-
-    esActionType.addEventListener('change', () => {
-      esCustomLinkWrap.classList.toggle('hidden', esActionType.value !== 'link');
-    });
+    esActionType.addEventListener('change', () => esCustomLinkWrap.classList.toggle('hidden', esActionType.value !== 'link'));
 
     function applySettingsUI() {
       const cms = { ...DEFAULT_CMS, ...(siteSettings.cms_config || {}) };
@@ -1668,20 +1603,15 @@
       footDisclaimer.textContent = cms.disclaimer;
 
       const waDigits = String(siteSettings.whatsapp || '01577250647').replace(/\D/g, '');
-      const waFull = waDigits.startsWith('88') ? waDigits : '88' + waDigits;
-      const waUrl = 'https://wa.me/' + waFull;
-
-      authWaBtn.href = waUrl;
-      authWaBtn.textContent = '💬 WhatsApp: ' + siteSettings.whatsapp;
-      drawerWaLink.href = waUrl;
-      waFab.href = waUrl;
+      const waUrl = 'https://wa.me/' + (waDigits.startsWith('88') ? waDigits : '88' + waDigits);
+      authWaBtn.href = waUrl; authWaBtn.textContent = '💬 WhatsApp: ' + siteSettings.whatsapp;
+      drawerWaLink.href = waUrl; waFab.href = waUrl;
       authEmailText.textContent = siteSettings.support_email;
       drawerEmailLink.href = 'mailto:' + siteSettings.support_email;
       footContact.textContent = `WhatsApp: ${siteSettings.whatsapp} · ${siteSettings.support_email}`;
 
       const noticeTxt = siteSettings.notice_text || DEFAULT_SETTINGS.notice_text;
-      topNoticeText.textContent = noticeTxt;
-      fullNoticeBody.textContent = noticeTxt;
+      topNoticeText.textContent = noticeTxt; fullNoticeBody.textContent = noticeTxt;
       payNoteDisplay.textContent = siteSettings.payment_note;
 
       const allowSignup = siteSettings.allow_signup !== false;
@@ -1699,58 +1629,42 @@
 
       payNumbersGrid.innerHTML = methods.map(m => `
         <div class="pay-num-card">
-          <div>
-            <div style="font-size:12px;font-weight:800;color:${m.color}">${m.name}</div>
-            <div style="font-size:15px;font-weight:800;margin-top:2px">${esc(m.num)}</div>
-          </div>
+          <div><div style="font-size:12px;font-weight:800;color:${m.color}">${m.name}</div><div style="font-size:15px;font-weight:800;margin-top:2px">${esc(m.num)}</div></div>
           <button type="button" class="light btn-sm" onclick="copyText('${esc(m.num)}')">কপি</button>
-        </div>
-      `).join('') || '<div class="muted">অ্যাডমিন এখনো পেমেন্ট নাম্বার সেট করেননি।</div>';
+        </div>`).join('') || '<div class="muted">পেমেন্ট নাম্বার সেট করা নেই।</div>';
 
       // Populate Admin Settings Inputs
-      stSiteName.value = siteName;
-      stTagline.value = tagline;
-      stLogoUrl.value = siteSettings.logo_url || '';
-      stBannerUrl.value = siteSettings.banner_url || '';
+      stWorkOpen.value = String(cms.work_open !== false);
+      stWorkClosedTitle.value = cms.work_closed_title || 'কাজ বন্ধ';
+      stWorkClosedSub.value = cms.work_closed_sub || 'কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।';
+
+      stSiteName.value = siteName; stTagline.value = tagline;
+      stLogoUrl.value = siteSettings.logo_url || ''; stBannerUrl.value = siteSettings.banner_url || '';
       updateBrandThumbs();
+      stSysTitle.value = cms.sys_title; stPanelBadge.value = cms.panel_badge;
+      stLoginTitle.value = cms.login_title; stLoginSub.value = cms.login_sub;
+      stCatAutoTitle.value = cms.cat_auto_title; stCatAutoBadge.value = cms.cat_auto_badge;
+      stCatOrderTitle.value = cms.cat_order_title; stCatOrderBadge.value = cms.cat_order_badge;
+      stCatOtherTitle.value = cms.cat_other_title; stCatOtherBadge.value = cms.cat_other_badge;
+      stHeroBalLabel.value = cms.hero_bal_label; stNoticeLabel.value = cms.notice_label;
+      stPopupShow.value = String(cms.popup_show !== false); stAdminOnline.value = String(cms.admin_online !== false);
+      stPopupGreet.value = cms.popup_greet; stDisclaimer.value = cms.disclaimer;
+      stNotice.value = siteSettings.notice_text || ''; stWa.value = siteSettings.whatsapp || '';
+      stEmail.value = siteSettings.support_email || ''; stBkash.value = siteSettings.bkash || '';
+      stNagad.value = siteSettings.nagad || ''; stRocket.value = siteSettings.rocket || '';
+      stPayNote.value = siteSettings.payment_note || ''; stSignup.value = String(allowSignup);
 
-      stSysTitle.value = cms.sys_title;
-      stPanelBadge.value = cms.panel_badge;
-      stLoginTitle.value = cms.login_title;
-      stLoginSub.value = cms.login_sub;
-      stCatAutoTitle.value = cms.cat_auto_title;
-      stCatAutoBadge.value = cms.cat_auto_badge;
-      stCatOrderTitle.value = cms.cat_order_title;
-      stCatOrderBadge.value = cms.cat_order_badge;
-      stCatOtherTitle.value = cms.cat_other_title;
-      stCatOtherBadge.value = cms.cat_other_badge;
-      stHeroBalLabel.value = cms.hero_bal_label;
-      stNoticeLabel.value = cms.notice_label;
-      stPopupShow.value = String(cms.popup_show !== false);
-      stAdminOnline.value = String(cms.admin_online !== false);
-      stPopupGreet.value = cms.popup_greet;
-      stDisclaimer.value = cms.disclaimer;
-
-      stNotice.value = siteSettings.notice_text || '';
-      stWa.value = siteSettings.whatsapp || '';
-      stEmail.value = siteSettings.support_email || '';
-      stBkash.value = siteSettings.bkash || '';
-      stNagad.value = siteSettings.nagad || '';
-      stRocket.value = siteSettings.rocket || '';
-      stPayNote.value = siteSettings.payment_note || '';
-      stSignup.value = String(allowSignup);
+      updateWorkStateUI();
     }
 
-    function copyText(txt) {
-      navigator.clipboard?.writeText(txt);
-      showMsg('নাম্বার কপি হয়েছে: ' + txt, 'success');
-    }
+    function copyText(txt) { navigator.clipboard?.writeText(txt); showMsg('নাম্বার কপি হয়েছে: ' + txt, 'success'); }
 
     const SOFT_BG = ['#FEF3C7', '#EDE9FE', '#FCE7F3', '#E0F2FE', '#DCFCE7', '#FFEDD5', '#CCFBF1', '#E0E7FF'];
 
     function renderServicesUI() {
       const cms = { ...DEFAULT_CMS, ...(siteSettings.cms_config || {}) };
       const activeServices = servicesList.filter(s => s.is_active !== false);
+      const globalOpen = cms.work_open !== false;
 
       const groups = [
         { key: 'auto', title: cms.cat_auto_title, badge: cms.cat_auto_badge, ico: '⚡', cls: '' },
@@ -1766,48 +1680,42 @@
           const img = safeUrl(s.image_url);
           const bg = SOFT_BG[idx % SOFT_BG.length];
           const pillText = Number(s.price) > 0 ? `৳ ${Number(s.price)}` : (s.tag || 'সার্ভিস');
+          const isClosed = !globalOpen || s.work_status === 'closed';
           return `
             <div class="svc-card" onclick="handleServiceClick(${globalIdx})">
+              ${isClosed && (!s.action_type || s.action_type === 'apply') ? `<span class="svc-closed-tag">${currentLang === 'en' ? 'Closed' : 'কাজ বন্ধ'}</span>` : ''}
               <div class="svc-card-icon" style="background:${bg}">
                 ${img ? `<img src="${img}" alt="${esc(s.name)}">` : esc(s.icon || '🌐')}
               </div>
               <div class="svc-card-title">${esc(s.name)}</div>
               <div class="svc-card-price">${esc(pillText)}</div>
-            </div>
-          `;
+            </div>`;
         }).join('');
 
         return `
           <div class="cat-header-bar">
-            <div class="cat-header-left">
-              <div class="cat-header-ico ${g.cls}">${g.ico}</div>
-              <span>${esc(g.title)}</span>
-            </div>
+            <div class="cat-header-left"><div class="cat-header-ico ${g.cls}">${g.ico}</div><span>${esc(g.title)}</span></div>
             <span class="cat-header-pill">${esc(g.badge)}</span>
           </div>
-          <div class="svc-grid">${cards}</div>
-        `;
+          <div class="svc-grid">${cards}</div>`;
       }).join('');
 
       dashServicesSections.innerHTML = sectionsHtml || '<div class="panel muted">কোনো সক্রিয় সার্ভিস নেই।</div>';
       allServicesSections.innerHTML = sectionsHtml || '<div class="panel muted">কোনো সক্রিয় সার্ভিস নেই।</div>';
 
-      // Populate Sidebar Dropdowns
       ['auto', 'order', 'other'].forEach(k => {
         const list = activeServices.filter(s => (s.category || 'auto') === k);
         document.getElementById('dsub-' + k).innerHTML = list.map(s => {
           const gIdx = activeServices.indexOf(s);
           return `<button type="button" class="drawer-subitem" onclick="handleServiceClick(${gIdx});toggleDrawer(false)">
             <span>${esc(s.icon || '🌐')} ${esc(s.name)}</span>
-            <span>${Number(s.price) > 0 ? '৳' + s.price : esc(s.tag || '')}</span>
-          </button>`;
+            <span>${Number(s.price) > 0 ? '৳' + s.price : esc(s.tag || '')}</span></button>`;
         }).join('') || '<div class="muted" style="padding:4px">খালি</div>';
       });
 
       const applyable = activeServices.filter(s => !s.action_type || s.action_type === 'apply');
-      cs.innerHTML = '<option value="">নির্বাচন করুন</option>' + applyable.map(s => `
-        <option value="${esc(s.name)}">${esc(s.name)} (${Number(s.price) > 0 ? '৳ ' + s.price : 'ফ্রি'})</option>
-      `).join('');
+      cs.innerHTML = '<option value="">' + (currentLang === 'en' ? 'Select' : 'নির্বাচন করুন') + '</option>' + applyable.map(s => `
+        <option value="${esc(s.name)}">${esc(s.name)} (${Number(s.price) > 0 ? '৳ ' + s.price : 'ফ্রি'})</option>`).join('');
 
       adminServiceList.innerHTML = servicesList.map((s, i) => {
         const img = safeUrl(s.image_url);
@@ -1819,7 +1727,7 @@
                 <div>
                   <b>${esc(s.name)}</b>
                   <span class="status-chip">${esc(s.category || 'auto')}</span>
-                  <span class="status-chip ${s.is_active !== false ? 'done' : 'cancel'}">${s.is_active !== false ? 'Live' : 'বন্ধ'}</span>
+                  <span class="status-chip ${s.work_status === 'closed' ? 'cancel' : 'done'}">${s.work_status === 'closed' ? 'কাজ বন্ধ' : 'কাজ চালু'}</span>
                   <div class="muted">${esc(s.description)} · <b>৳ ${Number(s.price || 0)}</b></div>
                 </div>
               </div>
@@ -1828,38 +1736,45 @@
                 <button class="danger btn-sm" onclick="deleteService(${i})">Delete</button>
               </div>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
     function handleServiceClick(idx) {
       const active = servicesList.filter(s => s.is_active !== false);
-      const s = active[idx];
-      if (!s) return;
+      const s = active[idx]; if (!s) return;
       const act = s.action_type || 'apply';
       if (act === 'history' || act === 'recharge_history') { navTo('history'); return; }
       if (act === 'whatsapp') { window.open(waFab.href, '_blank'); return; }
       if (act === 'link' && safeUrl(s.action_url)) { window.open(safeUrl(s.action_url), '_blank'); return; }
-      navTo('apply');
-      cs.value = s.name;
-      onServiceChange();
+      openOrderView(s.name);
+    }
+
+    function updateWorkStateUI() {
+      const cms = { ...DEFAULT_CMS, ...(siteSettings.cms_config || {}) };
+      const svc = servicesList.find(s => s.name === cs.value);
+      const isClosed = cms.work_open === false || (svc && svc.work_status === 'closed');
+      workClosedBox.classList.toggle('hidden', !isClosed);
+      applyForm.classList.toggle('hidden', isClosed);
+      workClosedHeading.textContent = currentLang === 'en' ? 'Work Closed' : (cms.work_closed_title || 'কাজ বন্ধ');
+      workClosedDesc.textContent = currentLang === 'en' ? 'Options will appear here when work reopens.' : (cms.work_closed_sub || 'কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।');
+      if (svc) workCardTitle.textContent = svc.name;
+      else workCardTitle.textContent = LANG_DICT[currentLang].fileSvcOrder;
     }
 
     function onServiceChange() {
       const svc = servicesList.find(s => s.name === cs.value);
-      const price = svc ? Number(svc.price || 0) : 0;
-      ordPrice.textContent = price.toFixed(2);
+      ordPrice.textContent = (svc ? Number(svc.price || 0) : 0).toFixed(2);
       toggleDirectPay();
+      updateWorkStateUI();
     }
 
     function toggleDirectPay() {
-      const mode = payMode.value;
-      const isDirect = ['bkash', 'nagad', 'rocket'].includes(mode);
+      const mode = payMode.value, isDirect = ['bkash', 'nagad', 'rocket'].includes(mode);
       directPayFields.classList.toggle('hidden', !isDirect);
       if (isDirect) {
         const num = siteSettings[mode] || siteSettings.whatsapp;
-        directPayHint.innerHTML = `<b>${mode.toUpperCase()}</b> নাম্বার: <b>${esc(num)}</b> — টাকা পাঠিয়ে নিচে নাম্বার ও TrxID দিন।`;
+        directPayHint.innerHTML = `<b>${mode.toUpperCase()}</b>: <b>${esc(num)}</b> — টাকা পাঠিয়ে নাম্বার ও TrxID দিন।`;
       }
     }
 
@@ -1868,42 +1783,30 @@
       try {
         const sr = await db.from('site_settings').select('*').eq('id', 1).maybeSingle();
         if (!sr.error && sr.data) {
-          siteSettings = {
-            ...DEFAULT_SETTINGS,
-            ...sr.data,
-            cms_config: { ...DEFAULT_CMS, ...(sr.data.cms_config || {}) }
-          };
+          siteSettings = { ...DEFAULT_SETTINGS, ...sr.data, cms_config: { ...DEFAULT_CMS, ...(sr.data.cms_config || {}) } };
           if (sr.data.cms_config?.default_theme && !localStorage.getItem('os_colors')) {
             activeColors = { ...DEFAULT_COLORS, ...sr.data.cms_config.default_theme };
             applyColorsToCSS();
           }
         }
       } catch (e) {}
-
       try {
         const sv = await db.from('services').select('*').order('sort_order', { ascending: true });
         if (!sv.error && sv.data && sv.data.length) servicesList = sv.data;
       } catch (e) {}
-
-      applySettingsUI();
-      renderServicesUI();
+      applySettingsUI(); renderServicesUI();
     }
 
     if (!window.supabase || !window.supabase.createClient) {
-      authConfig.classList.remove('hidden');
-      authConfig.textContent = 'Supabase JavaScript SDK লোড হয়নি।';
+      authConfig.classList.remove('hidden'); authConfig.textContent = 'Supabase SDK লোড হয়নি।';
     } else if (SUPABASE_URL.startsWith('https://') && KEY.length > 30) {
-      db = window.supabase.createClient(SUPABASE_URL, KEY, {
-        auth: { storage: smartStorage, persistSession: true, autoRefreshToken: true }
-      });
+      db = window.supabase.createClient(SUPABASE_URL, KEY, { auth: { storage: smartStorage, persistSession: true, autoRefreshToken: true } });
       loadSharedConfig();
-      db.auth.getSession().then(r => {
-        if (r.data.session) start(r.data.session.user);
-      }).catch(e => showAuthMsg('Supabase সংযোগ ব্যর্থ: ' + e.message, 'error'));
+      db.auth.getSession().then(r => { if (r.data.session) start(r.data.session.user); })
+        .catch(e => showAuthMsg('Supabase সংযোগ ব্যর্থ: ' + e.message, 'error'));
     }
 
-    applySettingsUI();
-    renderServicesUI();
+    applySettingsUI(); renderServicesUI(); setLang(currentLang);
 
     login.onsubmit = async e => {
       e.preventDefault();
@@ -1917,15 +1820,11 @@
     signup.onsubmit = async e => {
       e.preventDefault();
       if (!db) return showAuthMsg('Supabase সংযোগ সেটআপ হয়নি।', 'error');
-      if (siteSettings.allow_signup === false) return showAuthMsg('নতুন একাউন্ট খোলা বর্তমানে বন্ধ আছে।', 'error');
-      let r = await db.auth.signUp({
-        email: se.value, password: sw.value,
-        options: { data: { full_name: sn.value, phone: sp.value } }
-      });
+      if (siteSettings.allow_signup === false) return showAuthMsg('রেজিস্ট্রেশন বন্ধ আছে।', 'error');
+      let r = await db.auth.signUp({ email: se.value, password: sw.value, options: { data: { full_name: sn.value, phone: sp.value } } });
       if (r.error) return showAuthMsg(r.error.message, 'error');
-      showAuthMsg('Registration সফল। ইমেইল confirmation চাইলে Inbox দেখে নিশ্চিত করুন।', 'success');
-      signup.reset();
-      switchAuth('login');
+      showAuthMsg('Registration সফল। Inbox চেক করে ইমেইল confirm করুন।', 'success');
+      signup.reset(); switchAuth('login');
     };
 
     async function forgotPassword() {
@@ -1934,64 +1833,46 @@
       if (!email) return showAuthMsg('আগে ইমেইল বক্সে আপনার ইমেইল লিখুন।');
       const r = await db.auth.resetPasswordForEmail(email);
       if (r.error) return showAuthMsg(r.error.message, 'error');
-      showAuthMsg('পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হয়েছে।', 'success');
+      showAuthMsg('পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।', 'success');
     }
 
     async function start(u) {
-      user = u;
-      lastActiveAt = Date.now();
-      clearAlerts();
+      user = u; lastActiveAt = Date.now(); clearAlerts();
       await loadSharedConfig();
-
       let r = await db.from('profiles').select('*').eq('id', u.id).maybeSingle();
-      admin = r.data?.role === 'admin';
-      userBalance = Number(r.data?.balance || 0);
-
+      admin = r.data?.role === 'admin'; userBalance = Number(r.data?.balance || 0);
       const displayName = r.data?.full_name || u.user_metadata?.full_name || u.email;
       const phone = r.data?.phone || u.user_metadata?.phone || '';
 
-      authGate.classList.add('hidden');
-      appShell.classList.remove('hidden');
-      document.body.classList.add('logged-in');
-
+      authGate.classList.add('hidden'); appShell.classList.remove('hidden'); document.body.classList.add('logged-in');
       const initial = (displayName || 'U').trim().charAt(0).toUpperCase();
-      avatarBtn.textContent = initial;
-      dashAvatarLg.textContent = initial;
-      menuUserName.textContent = displayName;
-      menuUserEmail.textContent = u.email || '';
-      drawerUserName.textContent = displayName;
-      dashUserFullName.textContent = displayName;
-      dashUserMeta.textContent = `আইডি #${u.id.slice(0, 6)} • ${u.email || ''}`;
-
+      avatarBtn.textContent = initial; dashAvatarLg.textContent = initial;
+      menuUserName.textContent = displayName; menuUserEmail.textContent = u.email || '';
+      drawerUserName.textContent = displayName; dashUserFullName.textContent = displayName;
+      dashUserMeta.textContent = `ID #${u.id.slice(0, 6)} • ${u.email || ''}`;
       updateBalanceUI();
 
       document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !admin));
       document.querySelectorAll('.customer-only').forEach(el => el.classList.toggle('hidden', admin));
-      customerPanel.classList.toggle('hidden', admin);
-      adminPanel.classList.toggle('hidden', !admin);
-      custBottomNav.classList.toggle('hidden', admin);
-      adminBottomNav.classList.toggle('hidden', !admin);
+      customerPanel.classList.toggle('hidden', admin); adminPanel.classList.toggle('hidden', !admin);
+      custBottomNav.classList.toggle('hidden', admin); adminBottomNav.classList.toggle('hidden', !admin);
       topBalPill.classList.toggle('hidden', admin);
 
       if (admin) {
-        adminHeroName.textContent = displayName;
-        adminEmailPill.textContent = '👤 ' + (u.email || '');
-        openAdminTab('orders');
-        loadAllAdmin();
-        loadRechargesAdmin();
-        loadNotifyStatus();
+        adminHeroName.textContent = displayName; adminEmailPill.textContent = '👤 ' + (u.email || '');
+        openAdminTab('orders'); loadAllAdmin(); loadRechargesAdmin(); loadNotifyStatus();
       } else {
         if (!cn.value) cn.value = displayName;
         if (!cp.value) cp.value = phone;
-        navTo('dash');
-        loadCustomerData();
+        if (!cwa.value) cwa.value = phone;
+        if (!cemail.value) cemail.value = u.email || '';
+        navTo('dash'); loadCustomerData();
 
         const cms = siteSettings.cms_config || DEFAULT_CMS;
         if (cms.popup_show !== false && !sessionStorage.getItem('os_popup_seen')) {
           sessionStorage.setItem('os_popup_seen', '1');
           const online = cms.admin_online !== false;
-          asCircle.textContent = online ? '✓' : '✕';
-          asCircle.classList.toggle('offline', !online);
+          asCircle.textContent = online ? '✓' : '✕'; asCircle.classList.toggle('offline', !online);
           asTitle.textContent = 'এডমিন স্ট্যাটাস: ' + (online ? 'অনলাইন' : 'অফলাইন');
           asGreet.textContent = cms.popup_greet || 'আসসালামু আলাইকুম 🥰';
           adminStatusModal.classList.remove('hidden');
@@ -2001,21 +1882,39 @@
 
     function updateBalanceUI() {
       const bStr = userBalance.toFixed(2);
-      topBalVal.textContent = bStr;
-      heroBalVal.textContent = userBalance.toFixed(0);
+      topBalVal.textContent = bStr; heroBalVal.textContent = userBalance.toFixed(0);
       lowBalWarn.classList.toggle('hidden', userBalance >= 20);
-      payMode.options[0].textContent = `ওয়ালেট ব্যালেন্স থেকে (বর্তমান ব্যালেন্স: ৳ ${bStr})`;
+      payMode.options[0].textContent = `${currentLang === 'en' ? 'Wallet Balance' : 'ওয়ালেট ব্যালেন্স থেকে'} (৳ ${bStr})`;
     }
 
     async function logout(reasonMsg) {
       if (db) await db.auth.signOut().catch(() => {});
       try { localStorage.removeItem('os_remember'); sessionStorage.removeItem('os_popup_seen'); } catch (e) {}
-      user = null; admin = false; userBalance = 0;
-      clearAlerts();
-      appShell.classList.add('hidden');
-      authGate.classList.remove('hidden');
-      document.body.classList.remove('logged-in');
+      user = null; admin = false; userBalance = 0; clearAlerts();
+      appShell.classList.add('hidden'); authGate.classList.remove('hidden'); document.body.classList.remove('logged-in');
       showAuthMsg(reasonMsg || 'Logout সফল।', reasonMsg ? '' : 'success');
+    }
+
+    function renderRecentOrdersTable() {
+      if (!recentOrdersBody) return;
+      recentOrdersBody.innerHTML = myAppsCache.map((a, idx) => {
+        const cls = a.status === 'সম্পন্ন' ? 'done' : (a.status === 'বাতিল' ? 'cancel' : 'pending');
+        const hasAdminFile = !!safeFileUrl(a.admin_file_url);
+        return `
+          <div class="recent-bar-row">
+            <span>${idx + 1}</span>
+            <span style="font-weight:700">${esc(a.service)}</span>
+            <span class="muted" style="font-size:11px;word-break:break-word">${esc(a.details || '').slice(0, 45)}</span>
+            <span><span class="status-chip ${cls}">${esc(a.status)}</span></span>
+            <span>
+              ${hasAdminFile
+                ? `<button type="button" class="green btn-sm" onclick="downloadAnyFile('${esc(a.admin_file_url)}','${esc(a.admin_file_name || 'delivered_file')}')">⬇️ ${currentLang === 'en' ? 'Download' : 'ডাউনলোড'}</button>`
+                : `<span class="muted">—</span>`}
+            </span>
+            <span><b>৳${Number(a.amount || 0)}</b></span>
+            <span class="muted" style="font-size:11px">${new Date(a.created_at).toLocaleDateString('bn-BD')}</span>
+          </div>`;
+      }).join('') || `<div class="muted" style="text-align:center;padding:18px">${currentLang === 'en' ? 'No orders yet.' : 'এখনো কোনো অর্ডার নেই।'}</div>`;
     }
 
     async function loadCustomerData() {
@@ -2036,44 +1935,44 @@
       const todaySpend = todayApps.reduce((s, a) => s + Number(a.amount || 0), 0);
       const totalRechAmt = apprRech.reduce((s, r) => s + Number(r.amount || 0), 0);
 
-      cStatToday.textContent = todayApps.length + 'টি';
-      cStatTodaySpend.textContent = todaySpend;
-      cStatTotal.textContent = myAppsCache.length + 'টি';
-      cStatDone.textContent = myAppsCache.filter(a => a.status === 'সম্পন্ন').length;
-      cStatTotalRech.textContent = totalRechAmt;
-      cStatPendRech.textContent = myRechargesCache.filter(r => r.status === 'pending').length;
+      cStatToday.textContent = todayApps.length; cStatTodaySpend.textContent = todaySpend;
+      cStatTotal.textContent = myAppsCache.length; cStatDone.textContent = myAppsCache.filter(a => a.status === 'সম্পন্ন').length;
+      cStatTotalRech.textContent = totalRechAmt; cStatPendRech.textContent = myRechargesCache.filter(r => r.status === 'pending').length;
+      sumTodayRechCount.textContent = todayRech.length; sumTodayRechAmt.textContent = todayRech.reduce((s, r) => s + Number(r.amount || 0), 0);
+      sumTotalRechAmt.textContent = totalRechAmt; sumTotalSpend.textContent = totalSpend;
 
-      sumTodayRechCount.textContent = todayRech.length;
-      sumTodayRechAmt.textContent = todayRech.reduce((s, r) => s + Number(r.amount || 0), 0);
-      sumTotalRechAmt.textContent = totalRechAmt;
-      sumTotalSpend.textContent = totalSpend;
+      renderRecentOrdersTable();
 
       mineApps.innerHTML = myAppsCache.map(a => {
         const cls = a.status === 'সম্পন্ন' ? 'done' : (a.status === 'বাতিল' ? 'cancel' : '');
+        const hasAdminFile = !!safeFileUrl(a.admin_file_url);
+        const hasCustFile = !!safeFileUrl(a.customer_file_url);
         return `
           <div class="app-card">
             <div class="app-top"><b>${esc(a.service)}</b><span class="status-chip ${cls}">${esc(a.status)}</span></div>
             <div class="muted" style="margin-top:6px">
-              ${Number(a.amount) > 0 ? `ফি: ৳${a.amount} (${esc(a.payment_method || '')} · ${esc(a.payment_status || '')}) · ` : ''}
+              ${Number(a.amount) > 0 ? `ফি: ৳${a.amount} (${esc(a.payment_method || '')}) · ` : ''}
               ${new Date(a.created_at).toLocaleString('bn-BD')}
             </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              ${hasCustFile ? `<button type="button" class="light btn-sm" onclick="downloadAnyFile('${esc(a.customer_file_url)}','${esc(a.customer_file_name || 'my_file')}')">📎 আপনার ফাইল: ${esc(a.customer_file_name || 'File')}</button>` : ''}
+              ${hasAdminFile ? `<button type="button" class="green btn-sm" onclick="downloadAnyFile('${esc(a.admin_file_url)}','${esc(a.admin_file_name || 'completed_file')}')">⬇️ ডেলিভারি ফাইল ডাউনলোড (${esc(a.admin_file_name || 'File')})</button>` : ''}
+            </div>
             ${a.admin_note ? `<div class="notice success" style="margin:8px 0 0;padding:8px 10px">অ্যাডমিন নোট: ${esc(a.admin_note)}</div>` : ''}
-          </div>
-        `;
+          </div>`;
       }).join('') || '<div class="muted">এখনো কোনো আবেদন নেই।</div>';
 
       mineRecharges.innerHTML = myRechargesCache.map(r => {
         const cls = r.status === 'approved' ? 'done' : (r.status === 'rejected' ? 'cancel' : 'pending');
-        const stLabel = r.status === 'approved' ? 'অনুমোদিত' : (r.status === 'rejected' ? 'বাতিল' : 'পেন্ডিং');
         return `
           <div class="app-card">
-            <div class="app-top"><b>৳ ${Number(r.amount).toFixed(2)} — ${esc(r.method)}</b><span class="status-chip ${cls}">${stLabel}</span></div>
-            <div class="muted" style="margin-top:5px">নাম্বার: ${esc(r.sender_number)} · TrxID: ${esc(r.trx_id)} · ${new Date(r.created_at).toLocaleString('bn-BD')}</div>
-          </div>
-        `;
+            <div class="app-top"><b>৳ ${Number(r.amount).toFixed(2)} — ${esc(r.method)}</b><span class="status-chip ${cls}">${esc(r.status)}</span></div>
+            <div class="muted" style="margin-top:5px">নাম্বার: ${esc(r.sender_number)} · TrxID: ${esc(r.trx_id)}</div>
+          </div>`;
       }).join('') || '<div class="muted">এখনো কোনো রিচার্জ নেই।</div>';
     }
 
+    // ==================== CUSTOMER SUBMIT ORDER + FILE + WA/EMAIL ====================
     applyForm.onsubmit = async e => {
       e.preventDefault();
       const svc = servicesList.find(s => s.name === cs.value);
@@ -2081,41 +1980,68 @@
       const mode = payMode.value;
 
       if (mode === 'wallet' && price > 0 && userBalance < price) {
-        return showMsg(`আপনার ওয়ালেট ব্যালেন্স অপর্যাপ্ত (প্রয়োজন ৳${price})। প্রথমে রিচার্জ করুন অথবা সরাসরি পেমেন্ট সিলেক্ট করুন।`, 'error');
+        return showMsg(`আপনার ওয়ালেট ব্যালেন্স অপর্যাপ্ত (প্রয়োজন ৳${price})।`, 'error');
       }
       if (['bkash', 'nagad', 'rocket'].includes(mode) && (!ordSender.value.trim() || !ordTrx.value.trim())) {
-        return showMsg('অনুগ্রহ করে আপনার পেমেন্ট নাম্বার ও TrxID লিখুন।', 'error');
+        return showMsg('পেমেন্ট নাম্বার ও TrxID লিখুন।', 'error');
       }
 
-      if (mode === 'wallet' && price > 0) {
-        const rpcRes = await db.rpc('submit_paid_application', {
-          p_name: cn.value, p_phone: cp.value, p_service: cs.value,
-          p_details: cd.value, p_amount: price, p_method: 'wallet', p_trx_id: ''
-        });
-        if (!rpcRes.error) {
-          showMsg('ব্যালেন্স থেকে পেমেন্টসহ আবেদন সফলভাবে জমা হয়েছে!', 'success');
-          applyForm.reset(); loadCustomerData(); return navTo('history');
+      submitOrderBtn.disabled = true;
+      submitOrderBtn.textContent = currentLang === 'en' ? 'Submitting...' : 'জমা হচ্ছে...';
+
+      try {
+        let custFile = { url: '', name: '' };
+        if (cFile.files && cFile.files[0]) {
+          custFile = await uploadOrderFile(cFile.files[0], 'customer');
         }
+
+        const extraFields = {
+          customer_whatsapp: cwa.value.trim(),
+          customer_email: cemail.value.trim(),
+          customer_file_url: custFile.url,
+          customer_file_name: custFile.name
+        };
+
+        if (mode === 'wallet' && price > 0) {
+          const rpcRes = await db.rpc('submit_paid_application', {
+            p_name: cn.value, p_phone: cp.value, p_service: cs.value,
+            p_details: cd.value, p_amount: price, p_method: 'wallet', p_trx_id: ''
+          });
+          if (!rpcRes.error) {
+            if (rpcRes.data && (extraFields.customer_whatsapp || extraFields.customer_email || extraFields.customer_file_url)) {
+              await db.from('applications').update(extraFields).eq('id', rpcRes.data).catch(() => {});
+            } else {
+              // Update latest order by this user if RPC doesn't return id
+              const latest = await db.from('applications').select('id').eq('user_id', user.id).order('created_at', { ascending: false }).limit(1).maybeSingle();
+              if (latest.data?.id) await db.from('applications').update(extraFields).eq('id', latest.data.id).catch(() => {});
+            }
+            showMsg('ব্যালেন্স থেকে পেমেন্টসহ আবেদন সফলভাবে জমা হয়েছে!', 'success');
+            cFile.value = ''; cd.value = ''; loadCustomerData(); return;
+          }
+        }
+
+        const payload = {
+          user_id: user.id, customer_name: cn.value, phone: cp.value, service: cs.value, details: cd.value,
+          amount: price, payment_method: mode,
+          payment_status: price === 0 ? 'free' : (mode === 'later' ? 'unpaid' : 'pending_verify'),
+          trx_id: ordTrx.value.trim(),
+          ...extraFields
+        };
+
+        let r = await db.from('applications').insert(payload);
+        if (r.error && String(r.error.message).toLowerCase().includes('column')) {
+          return showMsg('নতুন ফাইল ও WhatsApp/Email কলাম সেভ করতে Supabase SQL Editor-এ দেওয়া SQL-টি রান করুন।', 'error');
+        }
+        if (r.error) return showMsg(r.error.message, 'error');
+        showMsg('আবেদন ও ফাইল সফলভাবে জমা হয়েছে!', 'success');
+        cFile.value = ''; cd.value = ''; ordSender.value = ''; ordTrx.value = '';
+        await loadCustomerData();
+      } catch (err) {
+        showMsg(err.message || 'ফাইল আপলোডে সমস্যা হয়েছে।', 'error');
+      } finally {
+        submitOrderBtn.disabled = false;
+        submitOrderBtn.textContent = LANG_DICT[currentLang].submitOrder;
       }
-
-      const payload = {
-        user_id: user.id, customer_name: cn.value, phone: cp.value, service: cs.value, details: cd.value,
-        amount: price, payment_method: mode,
-        payment_status: price === 0 ? 'free' : (mode === 'later' ? 'unpaid' : 'pending_verify'),
-        trx_id: ordTrx.value.trim()
-      };
-
-      let r = await db.from('applications').insert(payload);
-      if (r.error && String(r.error.message).toLowerCase().includes('column')) {
-        const payNote = price > 0 ? ` [ফি: ৳${price}, মাধ্যম: ${mode}${ordTrx.value ? ', TrxID: ' + ordTrx.value : ''}]` : '';
-        r = await db.from('applications').insert({
-          user_id: user.id, customer_name: cn.value, phone: cp.value, service: cs.value, details: cd.value + payNote
-        });
-      }
-
-      if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('আবেদন জমা হয়েছে।', 'success');
-      applyForm.reset(); loadCustomerData(); navTo('history');
     };
 
     rechargeForm.onsubmit = async e => {
@@ -2125,10 +2051,11 @@
         method: rMethod.value, sender_number: rSender.value, trx_id: rTrx.value, amount: Number(rAmount.value)
       });
       if (r.error) return showMsg('ত্রুটি: ' + r.error.message, 'error');
-      showMsg('রিচার্জ রিকোয়েস্ট পাঠানো হয়েছে! অ্যাডমিন যাচাই করে ব্যালেন্স যোগ করে দেবেন।', 'success');
+      showMsg('রিচার্জ রিকোয়েস্ট পাঠানো হয়েছে!', 'success');
       rechargeForm.reset(); loadCustomerData(); navTo('history');
     };
 
+    // ==================== ADMIN ORDERS & ALL-FILE DELIVERY ====================
     async function loadAllAdmin() {
       const r = await db.from('applications').select('*').order('created_at', { ascending: false });
       if (r.error) { allApps.textContent = r.error.message; return; }
@@ -2141,37 +2068,69 @@
     function renderAdminApps() {
       const q = (appSearch.value || '').toLowerCase();
       const st = appFilter.value;
-      const list = adminAppsCache.filter(a => (!st || a.status === st) && (!q || `${a.customer_name} ${a.phone} ${a.service} ${a.details}`.toLowerCase().includes(q)));
+      const list = adminAppsCache.filter(a => (!st || a.status === st) && (!q || `${a.customer_name} ${a.phone} ${a.customer_whatsapp} ${a.customer_email} ${a.service} ${a.details}`.toLowerCase().includes(q)));
 
-      allApps.innerHTML = '<table><tr><th>গ্রাহক</th><th>সেবা ও বিবরণ</th><th>পেমেন্ট</th><th>অবস্থা / আপডেট</th></tr>' + list.map(a => `
+      allApps.innerHTML = '<table><tr><th>গ্রাহক ও যোগাযোগ</th><th>সেবা, বিবরণ ও ফাইল</th><th>পেমেন্ট</th><th>কাজ সম্পন্ন ও ফাইল আপলোড</th></tr>' + list.map(a => {
+        const waNum = String(a.customer_whatsapp || '').replace(/\D/g, '');
+        const hasCustFile = !!safeFileUrl(a.customer_file_url);
+        const hasAdminFile = !!safeFileUrl(a.admin_file_url);
+        return `
         <tr>
-          <td><b>${esc(a.customer_name)}</b><br><span class="muted">${esc(a.phone)}</span></td>
-          <td><b>${esc(a.service)}</b><br><span class="muted">${esc(a.details)}</span><br><small class="muted">${new Date(a.created_at).toLocaleString('bn-BD')}</small></td>
+          <td>
+            <b>${esc(a.customer_name)}</b><br>
+            <span class="muted">📞 ${esc(a.phone)}</span>
+            ${a.customer_whatsapp ? `<br><a href="https://wa.me/${waNum.startsWith('88') ? waNum : '88' + waNum}" target="_blank" style="color:#10b981;font-size:12px;font-weight:700">💬 WA: ${esc(a.customer_whatsapp)}</a>` : ''}
+            ${a.customer_email ? `<br><span class="muted" style="font-size:11.5px">✉️ ${esc(a.customer_email)}</span>` : ''}
+          </td>
+          <td>
+            <b>${esc(a.service)}</b><br>
+            <span class="muted">${esc(a.details)}</span><br>
+            ${hasCustFile ? `<button type="button" class="light btn-sm" style="margin-top:6px" onclick="downloadAnyFile('${esc(a.customer_file_url)}','${esc(a.customer_file_name || 'customer_file')}')">📥 কাস্টমারের ফাইল: ${esc(a.customer_file_name || 'Download')}</button><br>` : ''}
+            <small class="muted">${new Date(a.created_at).toLocaleString('bn-BD')}</small>
+          </td>
           <td>${Number(a.amount) > 0 ? `<b>৳${a.amount}</b><br>` : ''}<span class="muted">${esc(a.payment_method || '-')}</span>${a.trx_id ? `<br><code>${esc(a.trx_id)}</code>` : ''}</td>
-          <td style="min-width:190px">
+          <td style="min-width:225px">
             <select id="s${a.id}" style="margin-bottom:7px;padding:8px">
               <option ${a.status === 'নতুন' ? 'selected' : ''}>নতুন</option>
               <option ${a.status === 'প্রক্রিয়াধীন' ? 'selected' : ''}>প্রক্রিয়াধীন</option>
               <option ${a.status === 'সম্পন্ন' ? 'selected' : ''}>সম্পন্ন</option>
               <option ${a.status === 'বাতিল' ? 'selected' : ''}>বাতিল</option>
             </select>
-            <input id="n${a.id}" value="${esc(a.admin_note || '')}" placeholder="Admin note / ডেলিভারি লিংক" style="margin-bottom:7px;padding:8px">
+            <input id="n${a.id}" value="${esc(a.admin_note || '')}" placeholder="Admin note" style="margin-bottom:7px;padding:8px">
+            <div style="background:var(--card-bg);border:1px dashed var(--border-strong);border-radius:10px;padding:7px;margin-bottom:8px">
+              <div style="font-size:11px;font-weight:700;margin-bottom:4px">📤 ডেলিভারি ফাইল (সব ফাইল):</div>
+              <input type="file" id="af${a.id}" accept="*/*" style="margin:0;padding:3px;font-size:11px">
+              ${hasAdminFile ? `<div style="margin-top:4px;font-size:11px;color:#10b981">✓ আপলোডকৃত: ${esc(a.admin_file_name || 'File')}</div>` : ''}
+            </div>
             <div style="display:flex;gap:6px">
-              <button class="btn-sm" style="flex:1" onclick="upd('${a.id}')">Save</button>
+              <button class="btn-sm" style="flex:1" onclick="upd('${a.id}')">Save & Send</button>
               <button class="danger btn-sm" onclick="delApp('${a.id}')">✕</button>
             </div>
           </td>
-        </tr>
-      `).join('') + '</table>';
+        </tr>`;
+      }).join('') + '</table>';
     }
 
     async function upd(id) {
-      const r = await db.from('applications').update({
-        status: document.getElementById('s' + id).value,
-        admin_note: document.getElementById('n' + id).value
-      }).eq('id', id);
-      if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('আবেদন আপডেট হয়েছে।', 'success'); loadAllAdmin();
+      try {
+        const updateObj = {
+          status: document.getElementById('s' + id).value,
+          admin_note: document.getElementById('n' + id).value
+        };
+        const fileEl = document.getElementById('af' + id);
+        if (fileEl && fileEl.files && fileEl.files[0]) {
+          showMsg('ফাইল আপলোড হচ্ছে, একটু অপেক্ষা করুন...');
+          const up = await uploadOrderFile(fileEl.files[0], 'admin_delivery');
+          updateObj.admin_file_url = up.url;
+          updateObj.admin_file_name = up.name;
+        }
+        const r = await db.from('applications').update(updateObj).eq('id', id);
+        if (r.error) return showMsg(r.error.message, 'error');
+        showMsg('আবেদন আপডেট ও ফাইল ডেলিভারি সেভ হয়েছে!', 'success');
+        loadAllAdmin();
+      } catch (err) {
+        showMsg(err.message, 'error');
+      }
     }
 
     async function delApp(id) {
@@ -2185,70 +2144,49 @@
       const r = await db.from('recharges').select('*').order('created_at', { ascending: false });
       if (r.error) { allRecharges.innerHTML = '<div class="muted">' + esc(r.error.message) + '</div>'; return; }
       allRechargesCache = r.data || [];
-      const pend = allRechargesCache.filter(x => x.status === 'pending');
-      const appr = allRechargesCache.filter(x => x.status === 'approved');
-      aStatPendPay.textContent = pend.length;
-      aStatTotalPay.textContent = '৳ ' + appr.reduce((sum, x) => sum + Number(x.amount || 0), 0).toFixed(0);
-
-      allRecharges.innerHTML = allRechargesCache.map(x => {
-        const cls = x.status === 'approved' ? 'done' : (x.status === 'rejected' ? 'cancel' : 'pending');
-        return `
-          <div class="app-card">
-            <div class="app-top">
-              <div>
-                <b>${esc(x.user_name || x.user_email)}</b> — <b style="color:#10b981">৳ ${Number(x.amount).toFixed(2)}</b> (${esc(x.method)})
-                <div class="muted">নাম্বার: ${esc(x.sender_number)} · TrxID: <b>${esc(x.trx_id)}</b> · ${new Date(x.created_at).toLocaleString('bn-BD')}</div>
-              </div>
-              <div style="display:flex;gap:8px;align-items:center">
-                <span class="status-chip ${cls}">${esc(x.status)}</span>
-                ${x.status === 'pending' ? `
-                  <button class="green btn-sm" onclick="handleRecharge('${x.id}','approved')">Approve</button>
-                  <button class="danger btn-sm" onclick="handleRecharge('${x.id}','rejected')">Reject</button>
-                ` : ''}
-              </div>
+      aStatPendPay.textContent = allRechargesCache.filter(x => x.status === 'pending').length;
+      aStatTotalPay.textContent = '৳ ' + allRechargesCache.filter(x => x.status === 'approved').reduce((s, x) => s + Number(x.amount || 0), 0).toFixed(0);
+      allRecharges.innerHTML = allRechargesCache.map(x => `
+        <div class="app-card">
+          <div class="app-top">
+            <div><b>${esc(x.user_name || x.user_email)}</b> — <b style="color:#10b981">৳ ${Number(x.amount).toFixed(2)}</b> (${esc(x.method)})
+              <div class="muted">নাম্বার: ${esc(x.sender_number)} · TrxID: <b>${esc(x.trx_id)}</b></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="status-chip ${x.status === 'approved' ? 'done' : (x.status === 'rejected' ? 'cancel' : 'pending')}">${esc(x.status)}</span>
+              ${x.status === 'pending' ? `<button class="green btn-sm" onclick="handleRecharge('${x.id}','approved')">Approve</button><button class="danger btn-sm" onclick="handleRecharge('${x.id}','rejected')">Reject</button>` : ''}
             </div>
           </div>
-        `;
-      }).join('') || '<div class="muted">কোনো রিচার্জ রিকোয়েস্ট নেই।</div>';
+        </div>`).join('') || '<div class="muted">কোনো রিচার্জ রিকোয়েস্ট নেই।</div>';
     }
 
     async function handleRecharge(id, status) {
       const rpc = await db.rpc('approve_recharge', { p_recharge_id: id, p_status: status, p_note: '' });
       if (rpc.error) return showMsg('ত্রুটি: ' + rpc.error.message, 'error');
-      showMsg(status === 'approved' ? 'রিচার্জ অনুমোদন ও ব্যালেন্স যোগ হয়েছে!' : 'রিচার্জ বাতিল করা হয়েছে।', 'success');
-      loadRechargesAdmin();
+      showMsg(status === 'approved' ? 'অনুমোদন সফল!' : 'বাতিল হয়েছে।', 'success'); loadRechargesAdmin();
     }
 
     manualBalForm.onsubmit = async e => {
       e.preventDefault();
       const rpc = await db.rpc('admin_adjust_balance', { p_email: mbEmail.value.trim(), p_delta: Number(mbAmount.value) });
       if (rpc.error) return showMsg(rpc.error.message, 'error');
-      showMsg('কাস্টমারের ব্যালেন্স আপডেট হয়েছে!', 'success'); manualBalForm.reset();
+      showMsg('ব্যালেন্স আপডেট হয়েছে!', 'success'); manualBalForm.reset();
     };
 
-    // ADMIN SERVICE + PHOTO/LOGO MANAGEMENT
     function editService(idx) {
       const s = servicesList[idx];
-      esId.value = s.id || '';
-      esName.value = s.name || '';
-      esCategory.value = s.category || 'auto';
-      esDesc.value = s.description || '';
-      esPrice.value = s.price || 0;
-      esTag.value = s.tag || '';
-      esIcon.value = s.icon || '🌐';
-      esActionType.value = s.action_type || 'apply';
-      esActionUrl.value = s.action_url || '';
-      esCustomLinkWrap.classList.toggle('hidden', esActionType.value !== 'link');
-      esActive.value = String(s.is_active !== false);
-      esImgUrl.value = s.image_url || '';
-      updateServiceImgPreview();
-      scrollTo(0, 0);
+      esId.value = s.id || ''; esName.value = s.name || ''; esCategory.value = s.category || 'auto';
+      esWorkStatus.value = s.work_status || 'open';
+      esDesc.value = s.description || ''; esPrice.value = s.price || 0; esTag.value = s.tag || '';
+      esIcon.value = s.icon || '🌐'; esActionType.value = s.action_type || 'apply';
+      esActionUrl.value = s.action_url || ''; esCustomLinkWrap.classList.toggle('hidden', esActionType.value !== 'link');
+      esActive.value = String(s.is_active !== false); esImgUrl.value = s.image_url || '';
+      updateServiceImgPreview(); scrollTo(0, 0);
     }
 
     function resetServiceForm() {
-      serviceEditorForm.reset(); esId.value = ''; esIcon.value = '🌐';
-      esImgUrl.value = ''; esCustomLinkWrap.classList.add('hidden');
-      updateServiceImgPreview();
+      serviceEditorForm.reset(); esId.value = ''; esIcon.value = '🌐'; esWorkStatus.value = 'open';
+      esImgUrl.value = ''; esCustomLinkWrap.classList.add('hidden'); updateServiceImgPreview();
     }
 
     serviceEditorForm.onsubmit = async e => {
@@ -2256,57 +2194,45 @@
       const row = {
         name: esName.value.trim(), description: esDesc.value.trim(), price: Number(esPrice.value || 0),
         tag: esTag.value.trim(), icon: esIcon.value.trim() || '🌐', is_active: esActive.value === 'true',
-        category: esCategory.value, image_url: esImgUrl.value.trim(),
+        category: esCategory.value, work_status: esWorkStatus.value, image_url: esImgUrl.value.trim(),
         action_type: esActionType.value, action_url: esActionUrl.value.trim()
       };
       const isUuid = /^[0-9a-f-]{20,}$/i.test(esId.value);
-      let r = isUuid
-        ? await db.from('services').update(row).eq('id', esId.value)
-        : await db.from('services').insert({ ...row, sort_order: servicesList.length + 1 });
-
-      if (r.error && String(r.error.message).toLowerCase().includes('column')) {
-        return showMsg('নতুন ফটো/ক্যাটাগরি কলামগুলো সেভ করতে Supabase SQL Editor-এ দেওয়া ALTER TABLE SQL-টি রান করুন।', 'error');
-      }
+      let r = isUuid ? await db.from('services').update(row).eq('id', esId.value) : await db.from('services').insert({ ...row, sort_order: servicesList.length + 1 });
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('সার্ভিস ও ফটো সেভ হয়েছে!', 'success');
-      resetServiceForm();
-      await loadSharedConfig();
+      showMsg('সার্ভিস সেভ হয়েছে!', 'success'); resetServiceForm(); await loadSharedConfig();
     };
 
     async function deleteService(idx) {
       const s = servicesList[idx];
-      if (!confirm(`"${s.name}" সার্ভিসটি ডিলিট করতে চান?`)) return;
-      if (!/^[0-9a-f-]{20,}$/i.test(String(s.id))) {
-        servicesList.splice(idx, 1); renderServicesUI(); return;
-      }
+      if (!confirm(`"${s.name}" ডিলিট করতে চান?`)) return;
+      if (!/^[0-9a-f-]{20,}$/i.test(String(s.id))) { servicesList.splice(idx, 1); renderServicesUI(); return; }
       const r = await db.from('services').delete().eq('id', s.id);
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('সার্ভিস ডিলিট হয়েছে।', 'success');
-      await loadSharedConfig();
+      showMsg('ডিলিট হয়েছে।', 'success'); await loadSharedConfig();
     }
 
     async function importDefaultServicesToDb() {
-      if (!confirm('নতুন ৩৬টি সার্ভিস ডাটাবেসে যোগ করতে চান? (যেগুলো আগে থেকেই আছে সেগুলো ডুপ্লিকেট হবে না)')) return;
+      if (!confirm('নতুন ৩৬টি সার্ভিস ডাটাবেসে যোগ করতে চান?')) return;
       const existingNames = new Set(servicesList.map(s => s.name.toLowerCase()));
-      const toInsert = DEFAULT_SERVICES
-        .filter(s => !existingNames.has(s.name.toLowerCase()))
-        .map((s, idx) => ({
-          name: s.name, description: s.description, price: s.price, tag: s.tag,
-          icon: s.icon, category: s.category, image_url: s.image_url,
-          action_type: s.action_type, is_active: true, sort_order: servicesList.length + idx + 1
-        }));
-      if (!toInsert.length) return showMsg('সব ডিফল্ট সার্ভিস ইতিমধ্যেই ডাটাবেসে আছে।', 'success');
+      const toInsert = DEFAULT_SERVICES.filter(s => !existingNames.has(s.name.toLowerCase())).map((s, idx) => ({
+        name: s.name, description: s.description, price: s.price, tag: s.tag, icon: s.icon,
+        category: s.category, image_url: s.image_url, action_type: s.action_type, work_status: 'open',
+        is_active: true, sort_order: servicesList.length + idx + 1
+      }));
+      if (!toInsert.length) return showMsg('সব ডিফল্ট সার্ভিস ইতিমধ্যেই আছে।', 'success');
       const r = await db.from('services').insert(toInsert);
-      if (r.error) return showMsg('ত্রুটি (SQL রান করা হয়েছে তো?): ' + r.error.message, 'error');
-      showMsg(`${toInsert.length}টি নতুন সার্ভিস সফলভাবে ডাটাবেসে যোগ হয়েছে!`, 'success');
-      await loadSharedConfig();
+      if (r.error) return showMsg(r.error.message, 'error');
+      showMsg(`${toInsert.length}টি সার্ভিস যোগ হয়েছে!`, 'success'); await loadSharedConfig();
     }
 
-    // ADMIN FULL CMS SETTINGS SAVE
     settingsForm.onsubmit = async e => {
       e.preventDefault();
       const cmsPayload = {
         ...(siteSettings.cms_config || {}),
+        work_open: stWorkOpen.value === 'true',
+        work_closed_title: stWorkClosedTitle.value.trim() || 'কাজ বন্ধ',
+        work_closed_sub: stWorkClosedSub.value.trim() || 'কাজ চালু হলে এখানে অপশন গুলো দেখতে পারবেন।',
         sys_title: stSysTitle.value.trim() || DEFAULT_CMS.sys_title,
         panel_badge: stPanelBadge.value.trim() || DEFAULT_CMS.panel_badge,
         login_title: stLoginTitle.value.trim() || DEFAULT_CMS.login_title,
@@ -2319,37 +2245,22 @@
         cat_other_badge: stCatOtherBadge.value.trim() || DEFAULT_CMS.cat_other_badge,
         hero_bal_label: stHeroBalLabel.value.trim() || DEFAULT_CMS.hero_bal_label,
         notice_label: stNoticeLabel.value.trim() || DEFAULT_CMS.notice_label,
-        popup_show: stPopupShow.value === 'true',
-        admin_online: stAdminOnline.value === 'true',
+        popup_show: stPopupShow.value === 'true', admin_online: stAdminOnline.value === 'true',
         popup_greet: stPopupGreet.value.trim() || DEFAULT_CMS.popup_greet,
         disclaimer: stDisclaimer.value.trim() || DEFAULT_CMS.disclaimer
       };
 
       const fullRow = {
-        id: 1,
-        site_name: stSiteName.value.trim(),
-        site_tagline: stTagline.value.trim(),
-        logo_url: stLogoUrl.value.trim(),
-        banner_url: stBannerUrl.value.trim(),
-        notice_text: stNotice.value.trim(),
-        whatsapp: stWa.value.trim(),
-        support_email: stEmail.value.trim(),
-        bkash: stBkash.value.trim(),
-        nagad: stNagad.value.trim(),
-        rocket: stRocket.value.trim(),
-        payment_note: stPayNote.value.trim(),
-        allow_signup: stSignup.value === 'true',
-        cms_config: cmsPayload
+        id: 1, site_name: stSiteName.value.trim(), site_tagline: stTagline.value.trim(),
+        logo_url: stLogoUrl.value.trim(), banner_url: stBannerUrl.value.trim(),
+        notice_text: stNotice.value.trim(), whatsapp: stWa.value.trim(), support_email: stEmail.value.trim(),
+        bkash: stBkash.value.trim(), nagad: stNagad.value.trim(), rocket: stRocket.value.trim(),
+        payment_note: stPayNote.value.trim(), allow_signup: stSignup.value === 'true', cms_config: cmsPayload
       };
 
       let r = await db.from('site_settings').upsert(fullRow);
-      if (r.error && String(r.error.message).toLowerCase().includes('column')) {
-        return showMsg('নতুন হেডিং ও লগো সেভ করতে Supabase SQL Editor-এ দেওয়া ALTER TABLE SQL-টি রান করুন।', 'error');
-      }
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('ওয়েবসাইটের সব হেডিং, লগো, ব্যানার ও সেটিংস সেভ হয়েছে!', 'success');
-      await loadSharedConfig();
-      renderServicesUI();
+      showMsg('সব সেটিংস সেভ হয়েছে!', 'success'); await loadSharedConfig(); renderServicesUI();
     };
 
     async function saveThemeAsSiteDefault() {
@@ -2357,36 +2268,25 @@
       const cmsPayload = { ...(siteSettings.cms_config || DEFAULT_CMS), default_theme: activeColors };
       const r = await db.from('site_settings').upsert({ id: 1, cms_config: cmsPayload });
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('বর্তমান কালার থিম সবার জন্য ডিফল্ট হিসেবে সেভ হয়েছে!', 'success');
-      toggleColorDrawer(false);
+      showMsg('থিম সবার জন্য সেভ হয়েছে!', 'success'); toggleColorDrawer(false);
     }
 
     async function loadNotifyStatus() {
       const r = await db.rpc('get_notify_status');
       if (r.error || !r.data) return;
-      nfTgChat.value = r.data.tg_chat_id || '';
-      nfWaPhone.value = r.data.wa_phone || '';
-      notifyStatusText.innerHTML =
-        `অবস্থা: Telegram ${r.data.has_tg_token ? '<b style="color:#10b981">সেট করা আছে ✓</b>' : 'সেট করা নেই'} · ` +
-        `WhatsApp ${r.data.has_wa_apikey ? '<b style="color:#10b981">সেট করা আছে ✓</b>' : 'সেট করা নেই'}`;
+      nfTgChat.value = r.data.tg_chat_id || ''; nfWaPhone.value = r.data.wa_phone || '';
+      notifyStatusText.innerHTML = `Telegram ${r.data.has_tg_token ? '<b style="color:#10b981">সেট ✓</b>' : 'নেই'} · WhatsApp ${r.data.has_wa_apikey ? '<b style="color:#10b981">সেট ✓</b>' : 'নেই'}`;
     }
-
     notifyForm.onsubmit = async e => {
       e.preventDefault();
-      const r = await db.rpc('save_notify_secrets', {
-        p_tg_token: nfTgToken.value.trim(), p_tg_chat_id: nfTgChat.value.trim(),
-        p_wa_phone: nfWaPhone.value.trim(), p_wa_apikey: nfWaKey.value.trim()
-      });
-      if (r.error) return showMsg('নোটিফিকেশন সেভ হয়নি: ' + r.error.message, 'error');
-      nfTgToken.value = ''; nfWaKey.value = '';
-      showMsg('নোটিফিকেশন সেটিংস নিরাপদভাবে সেভ হয়েছে!', 'success');
-      loadNotifyStatus();
+      const r = await db.rpc('save_notify_secrets', { p_tg_token: nfTgToken.value.trim(), p_tg_chat_id: nfTgChat.value.trim(), p_wa_phone: nfWaPhone.value.trim(), p_wa_apikey: nfWaKey.value.trim() });
+      if (r.error) return showMsg(r.error.message, 'error');
+      nfTgToken.value = ''; nfWaKey.value = ''; showMsg('নোটিফিকেশন সেভ হয়েছে!', 'success'); loadNotifyStatus();
     };
-
     async function testAlertNow() {
       const r = await db.rpc('test_admin_alert');
       if (r.error) return showMsg(r.error.message, 'error');
-      showMsg('টেস্ট মেসেজ পাঠানো হয়েছে! আপনার Telegram / WhatsApp চেক করুন।', 'success');
+      showMsg('টেস্ট মেসেজ পাঠানো হয়েছে!', 'success');
     }
   </script>
 </body>
