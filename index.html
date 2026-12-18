@@ -287,7 +287,7 @@
   <style id="customDesignCssTag"></style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
-<body>
+<>
   <div id="authGate">
     <div class="login-top-status"><div class="login-status-inner">
       <div class="sys-head-bar"><div class="sys-dot-row"><span class="sys-dot"></span><span id="loginSysTitle">সিস্টেম সচল</span></div><div class="sys-clock" id="liveClock">00:00:00</div></div>
@@ -1633,5 +1633,7 @@
     notifyForm.onsubmit=async e=>{e.preventDefault();const r=await db.rpc('save_notify_secrets',{p_tg_token:nfTgToken.value.trim(),p_tg_chat_id:nfTgChat.value.trim(),p_wa_phone:nfWaPhone.value.trim(),p_wa_apikey:nfWaKey.value.trim()});if(r.error)return showMsg(r.error.message,'error');nfTgToken.value='';nfWaKey.value='';showMsg('নোটিফিকেশন সেভ হয়েছে!','success');loadNotifyStatus();}
     async function testAlertNow(){const r=await db.rpc('test_admin_alert');if(r.error)return showMsg(r.error.message,'error');showMsg('টেস্ট মেসেজ পাঠানো হয়েছে!','success');}
   </script>
+  <script src="ai-chat-addon.js"></script>
+  <script src="pdf-studio-addon.js"></script>
 </body>
 </html>
