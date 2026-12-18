@@ -287,7 +287,6 @@
   <style id="customDesignCssTag"></style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
-<>
   <div id="authGate">
     <div class="login-top-status"><div class="login-status-inner">
       <div class="sys-head-bar"><div class="sys-dot-row"><span class="sys-dot"></span><span id="loginSysTitle">সিস্টেম সচল</span></div><div class="sys-clock" id="liveClock">00:00:00</div></div>
@@ -1014,7 +1013,7 @@
     let siteSettings=JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), servicesList=[...DEFAULT_SERVICES];
 
     document.querySelectorAll('.yr-span').forEach(el=>el.textContent=new Date().getFullYear());
-    function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function esc(s){return String(s??'').replace(/[&"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
     function safeUrl(u){const s=String(u||'').trim();return /^(https?:\/\/|data:image\/)/i.test(s)?s:'';}
     function safeFileUrl(u){const s=String(u||'').trim();return /^(https?:\/\/|data:)/i.test(s)?s:'';}
     function showAuthMsg(t,c=''){authMsg.textContent=t;authMsg.className='notice '+c;}
