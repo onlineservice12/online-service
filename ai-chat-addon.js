@@ -1,11 +1,10 @@
 /* ============================================================================
-   ai-chat-addon.js — Exact ai-chat.html Design + Live Gemini AI Engine
+   ai-chat-addon.js — Exact ai-chat.html Design + Gemini / Groq / OpenRouter AI
    ============================================================================ */
 (function () {
   if (window.__aiAddonLoaded) return;
   window.__aiAddonLoaded = true;
 
-  // 1. Inject exact scoped CSS for AI Assistant (.ops-ai-scope)
   const css = `
   .ops-ai-scope{--ai-bg:#fff;--ai-side:#f0f4f9;--ai-card:#f0f4f9;--ai-hover:#e3e9f2;--ai-ink:#1f1f1f;--ai-mut:#5f6368;--ai-line:#dfe3ea;--ai-blue:#1a73e8;--ai-user:#dde7fb;--ai-code:#f4f6fa;font-family:"Hind Siliguri",sans-serif;background:var(--ai-bg);color:var(--ai-ink);display:flex;height:calc(100vh - 64px);min-height:540px;overflow:hidden;position:relative;border-top:1px solid var(--border)}
   body.dark-mode .ops-ai-scope{--ai-bg:#131314;--ai-side:#1e1f20;--ai-card:#1e1f20;--ai-hover:#2d2f31;--ai-ink:#e3e3e3;--ai-mut:#9aa0a6;--ai-line:#333638;--ai-blue:#8ab4f8;--ai-user:#28344d;--ai-code:#0f1011}
@@ -34,10 +33,12 @@
   .ops-ai-scope .ai-sug button{background:var(--ai-card);border-radius:16px;padding:16px;text-align:left;min-height:125px;font-size:14.5px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;transition:.2s;color:var(--ai-ink);border:1px solid var(--ai-line)}
   .ops-ai-scope .ai-sug button:hover{background:var(--ai-hover)}
   .ops-ai-scope .ai-sug span{font-size:22px}
-  .ops-ai-scope .ai-m{display:flex;gap:14px;margin:20px 0}
+  .ops-ai-scope .ai-m{display:flex;gap:14px;margin:18px 0;align-items:flex-start}
   .ops-ai-scope .ai-m .av{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:15px}
   .ops-ai-scope .ai-m.u{justify-content:flex-end}
-  .ops-ai-scope .ai-m.u .b{background:var(--ai-user);padding:10px 18px;border-radius:22px 22px 6px 22px;max-width:85%;color:var(--ai-ink)}
+  .ops-ai-scope .ai-msg-col{max-width:85%;min-width:0}
+  .ops-ai-scope .ai-m.a .ai-msg-col{flex:1;max-width:calc(100% - 46px)}
+  .ops-ai-scope .ai-m.u .b{background:var(--ai-user);padding:10px 18px;border-radius:22px 22px 6px 22px;color:var(--ai-ink);display:inline-block;word-break:break-word}
   .ops-ai-scope .ai-m.a .av{background:linear-gradient(135deg,#4285f4,#a35cf0,#e8556d);color:#fff}
   .ops-ai-scope .ai-m .b{line-height:1.75;overflow-wrap:anywhere;font-size:15.5px;color:var(--ai-ink)}
   .ops-ai-scope .ai-m .b pre{background:var(--ai-code);border-radius:12px;padding:14px;overflow:auto;margin:10px 0;font:13.5px/1.6 ui-monospace,Menlo,monospace;border:1px solid var(--ai-line)}
@@ -46,7 +47,7 @@
   .ops-ai-scope .ai-dots span{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:var(--ai-mut);animation:aiD 1s infinite}
   .ops-ai-scope .ai-dots span:nth-child(2){animation-delay:.15s}.ops-ai-scope .ai-dots span:nth-child(3){animation-delay:.3s}
   @keyframes aiD{50%{opacity:.25;transform:translateY(-3px)}}
-  .ops-ai-scope .ai-err{color:#d93025}
+  .ops-ai-scope .ai-err{color:#ef4444}
   .ops-ai-scope .ai-bar{padding:8px 18px 14px;background:var(--ai-bg)}
   .ops-ai-scope .ai-box{max-width:760px;margin:0 auto;background:var(--ai-card);border:1px solid var(--ai-line);border-radius:28px;padding:8px 10px 8px 18px;display:flex;align-items:flex-end;gap:8px}
   .ops-ai-scope .ai-box textarea{flex:1;border:0;background:none;color:var(--ai-ink);font:16px/1.5 "Hind Siliguri",sans-serif;resize:none;outline:0;max-height:160px;padding:8px 0;margin:0;min-height:auto;box-shadow:none}
@@ -63,7 +64,6 @@
   st.textContent = css;
   document.head.appendChild(st);
 
-  // 2. Inject #view-aichat into #customerPanel + Settings Modal
   const custPanel = document.getElementById('customerPanel');
   if (custPanel && !document.getElementById('view-aichat')) {
     const sec = document.createElement('section');
@@ -110,10 +110,10 @@
     m.className = 'modal-bg hidden';
     m.onclick = function (e) { if (e.target === m) m.classList.add('hidden'); };
     m.innerHTML = `<div class="modal-box">
-      <div class="app-top" style="margin-bottom:10px"><h3 style="margin:0">🤖 এআই সংযোগ (Gemini API)</h3><button type="button" class="icon-btn" style="width:34px;height:34px" onclick="document.getElementById('aiCfgModal').classList.add('hidden')">✕</button></div>
-      <p class="muted" id="aiCfgHint">Google AI Studio থেকে ফ্রি API কী নিয়ে এখানে বসান। কীটি শুধু আপনার ব্রাউজারে থাকে।</p>
-      <label for="aiCfgKey">API কী</label><input id="aiCfgKey" type="password" placeholder="AIza…" autocomplete="off">
-      <label for="aiCfgModel">মডেলের নাম</label><input id="aiCfgModel" placeholder="gemini-2.0-flash">
+      <div class="app-top" style="margin-bottom:10px"><h3 style="margin:0">🤖 এআই সংযোগ (Groq / OpenRouter / Gemini)</h3><button type="button" class="icon-btn" style="width:34px;height:34px" onclick="document.getElementById('aiCfgModal').classList.add('hidden')">✕</button></div>
+      <p class="muted" id="aiCfgHint">Groq (gsk_...), OpenRouter (sk-or-...) অথবা Gemini (AIza...) ফ্রি API কী দিন।</p>
+      <label for="aiCfgKey">API কী</label><input id="aiCfgKey" type="password" placeholder="gsk_... / sk-or-... / AIza..." autocomplete="off">
+      <label for="aiCfgModel">মডেল (খালি রাখলে অটো ফ্রি মডেল নেবে)</label><input id="aiCfgModel" placeholder="openai/gpt-oss-120b বা openrouter/free">
       <div style="display:flex;gap:10px;justify-content:flex-end">
         <button type="button" class="light" onclick="document.getElementById('aiCfgModal').classList.add('hidden')">বাতিল</button>
         <button type="button" id="aiCfgSave">সেভ করুন</button>
@@ -122,7 +122,6 @@
     document.body.appendChild(m);
   }
 
-  // 3. Inject Quick Navigation Buttons across existing UI
   const authPortalBtn = document.getElementById('authPortalBtnTxt')?.closest('div');
   if (authPortalBtn && !document.getElementById('authAiPdfBar')) {
     const bar = document.createElement('div');
@@ -137,12 +136,10 @@
   const drawerFirstGroup = document.querySelector('#drawer > div:nth-child(2)');
   if (drawerFirstGroup && !document.getElementById('drwPdfBtn')) {
     const d1 = document.createElement('button');
-    d1.id = 'drwPdfBtn'; d1.className = 'drawer-link';
-    d1.innerHTML = '📄 iLovePDF টুলস';
+    d1.id = 'drwPdfBtn'; d1.className = 'drawer-link'; d1.innerHTML = '📄 iLovePDF টুলস';
     d1.onclick = function () { navTo('pdfstudio'); toggleDrawer(false); };
     const d2 = document.createElement('button');
-    d2.id = 'drwAiBtn'; d2.className = 'drawer-link';
-    d2.innerHTML = '🤖 আমার এআই চ্যাট';
+    d2.id = 'drwAiBtn'; d2.className = 'drawer-link'; d2.innerHTML = '🤖 আমার এআই চ্যাট';
     d2.onclick = function () { navTo('aichat'); toggleDrawer(false); };
     drawerFirstGroup.insertBefore(d2, drawerFirstGroup.children[3] || null);
     drawerFirstGroup.insertBefore(d1, d2);
@@ -150,11 +147,9 @@
 
   const profMenu = document.getElementById('profileMenu');
   if (profMenu && !document.getElementById('pmPdfBtn')) {
-    const p1 = document.createElement('button'); p1.id = 'pmPdfBtn'; p1.className = 'menu-item';
-    p1.innerHTML = '📄 iLovePDF টুলস';
+    const p1 = document.createElement('button'); p1.id = 'pmPdfBtn'; p1.className = 'menu-item'; p1.innerHTML = '📄 iLovePDF টুলস';
     p1.onclick = function () { navTo('pdfstudio'); toggleProfileMenu(false); };
-    const p2 = document.createElement('button'); p2.id = 'pmAiBtn'; p2.className = 'menu-item';
-    p2.innerHTML = '🤖 আমার এআই চ্যাট';
+    const p2 = document.createElement('button'); p2.id = 'pmAiBtn'; p2.className = 'menu-item'; p2.innerHTML = '🤖 আমার এআই চ্যাট';
     p2.onclick = function () { navTo('aichat'); toggleProfileMenu(false); };
     profMenu.insertBefore(p2, profMenu.children[4] || null);
     profMenu.insertBefore(p1, p2);
@@ -171,8 +166,8 @@
     dashBtns.appendChild(b1); dashBtns.appendChild(b2);
   }
 
-  // 4. Shared Gemini AI Helper (used by both AI Chat and AI PDF Tools)
-  let aiChats = [], aiCur = null, aiBusy = false, aiCfg = { key: '', model: 'gemini-2.0-flash' };
+  // Shared Multi-Provider AI Engine (Auto-detects Groq gsk_, OpenRouter sk-or-, or Gemini AIza)
+  let aiChats = [], aiCur = null, aiBusy = false, aiCfg = { key: '', model: '' };
   function loadAiLocal() {
     try {
       aiChats = JSON.parse(localStorage.getItem('chats') || '[]');
@@ -187,9 +182,20 @@
   }
   function getEffectiveAiConfig() {
     const admAi = (typeof siteSettings !== 'undefined' && siteSettings.cms_config?.ai_cfg) ? siteSettings.cms_config.ai_cfg : {};
+    const key = (aiCfg.key || '').trim() || (admAi.api_key || '').trim();
+    let model = (aiCfg.model || '').trim() || (admAi.model || '').trim();
+    let provider = 'gemini';
+    if (key.startsWith('gsk_')) {
+      provider = 'groq';
+      if (!model || model.includes('gemini') || model.includes('openrouter') || model.includes(':free')) model = 'openai/gpt-oss-120b';
+    } else if (key.startsWith('sk-or-')) {
+      provider = 'openrouter';
+      if (!model || model.includes('gemini') || model === 'openai/gpt-oss-120b') model = 'openrouter/free';
+    } else {
+      if (!model) model = 'gemini-3.8-flash';
+    }
     return {
-      key: (aiCfg.key || '').trim() || (admAi.api_key || '').trim(),
-      model: (aiCfg.model || '').trim() || (admAi.model || '').trim() || 'gemini-2.0-flash',
+      key, model, provider,
       hasAdminKey: !!(admAi.api_key || '').trim(),
       sysPrompt: (admAi.system_prompt || '').trim() || 'তুমি একজন সহায়ক এআই সহকারী। ব্যবহারকারী যে ভাষায় লেখে সেই ভাষায় স্পষ্ট ও সংক্ষেপে উত্তর দাও।'
     };
@@ -199,7 +205,8 @@
     if (!el) return;
     const ef = getEffectiveAiConfig();
     if (ef.key) {
-      el.textContent = ef.hasAdminKey && !aiCfg.key ? '✓ সাইট API সক্রিয়' : '✓ API সক্রিয়';
+      const pName = ef.provider === 'groq' ? 'Groq' : (ef.provider === 'openrouter' ? 'OpenRouter' : 'Gemini');
+      el.textContent = (ef.hasAdminKey && !aiCfg.key ? `✓ ${pName} API সক্রিয়` : `✓ ${pName} সক্রিয়`);
       el.style.color = '#10b981';
     } else {
       el.textContent = '⚠ API কী দিন';
@@ -211,37 +218,74 @@
     const ef = getEffectiveAiConfig();
     if (!ef.key) {
       openAiSettingsDialog();
-      throw new Error('Gemini API কী সেট করা নেই। সেটিংস থেকে আপনার ফ্রি API কী দিন।');
+      throw new Error('API কী সেট করা নেই। সেটিংস থেকে ফ্রি Groq (gsk_...) বা OpenRouter (sk-or-...) API কী দিন।');
     }
-    const model = opts.model || ef.model || 'gemini-2.0-flash';
+    const sys = opts.systemInstruction || ef.sysPrompt;
     const contents = Array.isArray(promptOrContents)
       ? promptOrContents
       : [{ role: 'user', parts: opts.parts || [{ text: String(promptOrContents) }] }];
-    const body = {
-      systemInstruction: { parts: [{ text: opts.systemInstruction || ef.sysPrompt }] },
-      contents: contents
-    };
+
+    // 1) GROQ or OPENROUTER (OpenAI-compatible endpoint)
+    if (ef.provider === 'groq' || ef.provider === 'openrouter') {
+      const endpoint = ef.provider === 'groq'
+        ? 'https://api.groq.com/openai/v1/chat/completions'
+        : 'https://openrouter.ai/api/v1/chat/completions';
+      const messages = [{ role: 'system', content: sys }];
+      for (const item of contents) {
+        const role = item.role === 'model' ? 'assistant' : 'user';
+        const parts = item.parts || [];
+        const hasImg = parts.some(p => p.inlineData);
+        if (hasImg) {
+          if (ef.provider === 'groq') {
+            throw new Error('স্ক্যান করা ছবি/OCR পড়ার জন্য OpenRouter ফ্রি API Key (sk-or-...) ব্যবহার করুন, অথবা টেক্সট PDF আপলোড করুন।');
+          }
+          messages.push({
+            role,
+            content: parts.map(p => p.inlineData
+              ? { type: 'image_url', image_url: { url: `data:${p.inlineData.mimeType};base64,${p.inlineData.data}` } }
+              : { type: 'text', text: p.text || '' })
+          });
+        } else {
+          messages.push({ role, content: parts.map(p => p.text || '').join('\n') });
+        }
+      }
+      const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + ef.key };
+      if (ef.provider === 'openrouter') {
+        headers['HTTP-Referer'] = location.origin || 'https://onlineservice12.github.io';
+        headers['X-Title'] = 'Online Photo Studio Shop';
+      }
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ model: opts.model || ef.model, messages })
+      });
+      const j = await res.json();
+      if (!res.ok) throw new Error((j.error && j.error.message) || 'AI অনুরোধ ব্যর্থ হয়েছে');
+      return j.choices?.[0]?.message?.content || 'কোনো উত্তর পাওয়া যায়নি।';
+    }
+
+    // 2) GOOGLE GEMINI
+    const model = opts.model || ef.model || 'gemini-3.8-flash';
     const res = await fetch(
       'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(ef.key),
-      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents }) }
     );
     const j = await res.json();
     if (!res.ok) throw new Error((j.error && j.error.message) || 'AI অনুরোধ ব্যর্থ হয়েছে');
-    const p = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
+    const p = j.candidates?.[0]?.content?.parts;
     return p ? p.map(x => x.text || '').join('') : 'কোনো উত্তর পাওয়া যায়নি।';
   };
 
   function openAiSettingsDialog() {
     const ef = getEffectiveAiConfig();
     document.getElementById('aiCfgKey').value = aiCfg.key || '';
-    document.getElementById('aiCfgModel').value = aiCfg.model || ef.model || 'gemini-2.0-flash';
+    document.getElementById('aiCfgModel').value = aiCfg.model || '';
     document.getElementById('aiCfgHint').textContent = ef.hasAdminKey
-      ? 'সাইটের ডিফল্ট API কী সক্রিয় আছে। চাইলে আপনার নিজস্ব Gemini API কী বসাতে পারেন।'
-      : 'Google AI Studio থেকে ফ্রি API কী নিয়ে এখানে বসান। কীটি শুধু আপনার ব্রাউজারে থাকে।';
+      ? 'সাইটের ডিফল্ট API কী সক্রিয় আছে। চাইলে নিজস্ব Groq (gsk_...), OpenRouter (sk-or-...) বা Gemini (AIza...) কী বসাতে পারেন।'
+      : 'console.groq.com (gsk_...) বা openrouter.ai (sk-or-...) থেকে ১০০% ফ্রি API কী নিয়ে বসান (কোনো কার্ড লাগবে না)।';
     document.getElementById('aiCfgModal').classList.remove('hidden');
   }
 
-  // 5. AI Chat UI Logic (Exact clone of ai-chat.html)
   const $id = id => document.getElementById(id);
   function aiEsc(s) { return String(s || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
   function aiFmt(t) {
@@ -273,9 +317,9 @@
     const d = document.createElement('div');
     d.className = 'ai-m ' + (r === 'user' ? 'u' : 'a');
     d.innerHTML = (r === 'user' ? '' : '<div class="av">✦</div>') +
-      '<div style="max-width:100%"><div class="b' + (extra ? ' ' + extra : '') + '">' +
+      '<div class="ai-msg-col"><div class="b' + (extra ? ' ' + extra : '') + '">' +
       (extra === 'ai-dots' ? '<span class="ai-dots"><span></span><span></span><span></span></span>' : aiFmt(t)) +
-      '</div>' + (r !== 'user' && !extra && t ? `<button type="button" class="ai-copy-btn">📋 কপি করুন</button>` : '') + '</div>';
+      '</div>' + (r !== 'user' && !extra && t ? `<br><button type="button" class="ai-copy-btn">📋 কপি করুন</button>` : '') + '</div>';
     if (r !== 'user' && !extra && t) {
       d.querySelector('.ai-copy-btn').onclick = function () {
         navigator.clipboard?.writeText(t);
@@ -334,14 +378,13 @@
   $id('aiOpenSet').onclick = openAiSettingsDialog;
   $id('aiCfgSave').onclick = () => {
     aiCfg.key = $id('aiCfgKey').value.trim();
-    aiCfg.model = $id('aiCfgModel').value.trim() || 'gemini-2.0-flash';
+    aiCfg.model = $id('aiCfgModel').value.trim();
     saveAiLocal(); updateAiKeyBadge();
     $id('aiCfgModal').classList.add('hidden');
   };
 
   loadAiLocal(); renderAiHist(); renderAiMsgs(); updateAiKeyBadge();
 
-  // 6. Hook Navigation & Portal Cards cleanly
   const _origNavTo = window.navTo;
   const _origHandlePortalTarget = window.handlePortalTarget;
   const _origHandleServiceClick = window.handleServiceClick;
@@ -350,13 +393,11 @@
   window.getPortalCfg = function () {
     const p = _origGetPortalCfg();
     const cards = [...(p.cards || [])];
-    const hasPdf = cards.some(c => c.target === 'pdfstudio');
-    const hasAi = cards.some(c => c.target === 'aichat');
-    if (!hasPdf && !p._hide_def_pdf) {
+    if (!cards.some(c => c.target === 'pdfstudio') && !p._hide_def_pdf) {
       cards.push({ icon: '❤️', tag: 'iLovePDF', tag_style: 'k', title: 'iLovePDF — সব পিডিএফ টুলস', desc: 'Merge, Split, Compress, JPG to PDF, Watermark, AI Summarizer ও Translate PDF।', target: 'pdfstudio' });
     }
-    if (!hasAi && !p._hide_def_ai) {
-      cards.push({ icon: '✨', tag: 'AI লাইভ', tag_style: 'g', title: 'আমার এআই সহকারী (AI Chat)', desc: 'Gemini AI API দিয়ে লেখা, অনুবাদ, কোডিং ও যেকোনো প্রশ্নের উত্তর পান।', target: 'aichat' });
+    if (!cards.some(c => c.target === 'aichat') && !p._hide_def_ai) {
+      cards.push({ icon: '✨', tag: 'AI লাইভ', tag_style: 'g', title: 'আমার এআই সহকারী (AI Chat)', desc: 'Groq / OpenRouter / Gemini AI দিয়ে লেখা, অনুবাদ, কোডিং ও প্রশ্নের উত্তর পান।', target: 'aichat' });
     }
     return { ...p, cards };
   };
@@ -364,8 +405,7 @@
   window.navTo = function (view) {
     const vPdf = document.getElementById('view-pdfstudio');
     const vAi = document.getElementById('view-aichat');
-    const isExt = view === 'pdfstudio' || view === 'aichat';
-    if (!isExt) {
+    if (view !== 'pdfstudio' && view !== 'aichat') {
       if (vPdf) vPdf.classList.add('hidden');
       if (vAi) vAi.classList.add('hidden');
       _origNavTo(view);
@@ -395,12 +435,8 @@
 
   if (typeof _origHandleServiceClick === 'function') {
     window.handleServiceClick = function (idx) {
-      const actList = servicesList.filter(x => x.is_active !== false);
-      const s = actList[idx];
-      if (s && (s.action_type === 'pdfstudio' || s.action_type === 'aichat')) {
-        window.navTo(s.action_type);
-        return;
-      }
+      const s = servicesList.filter(x => x.is_active !== false)[idx];
+      if (s && (s.action_type === 'pdfstudio' || s.action_type === 'aichat')) { window.navTo(s.action_type); return; }
       _origHandleServiceClick(idx);
     };
   }
