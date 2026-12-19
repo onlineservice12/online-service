@@ -699,6 +699,12 @@
             <form id="toolItemForm" class="app-card">
               <input type="hidden" id="tlIdx" value="-1">
               <div class="row2"><div><label>ক্যাটাগরি</label><select id="tlCat"><option value="photo">ছবি (photo)</option><option value="pdf">পিডিএফ (pdf)</option><option value="doc">ডকুমেন্ট (doc)</option><option value="text">লেখা (text)</option></select></div><div><label>আইকন</label><input id="tlIcon" value="🪪"></div><div><label>ফি (৳)</label><input id="tlPrice" type="number" min="0" value="0"></div><div><label>অ্যাকশন</label><select id="tlAct"><option value="apply">অর্ডার ফর্ম</option><option value="cvmaker">CV মেইকার</option><option value="chat">লাইভ চ্যাট</option></select></div></div>
+              <select id="tlAct">
+  <option value="live">⚡ লাইভ টুল (Live Tool)</option>
+  <option value="apply">অর্ডার ফর্ম</option>
+  <option value="cvmaker">CV মেইকার</option>
+  <option value="chat">লাইভ চ্যাট</option>
+              </select></div></div>
               <div class="row2"><div><label>টুল শিরোনাম</label><input id="tlTitle" required></div><div><label>বিবরণ</label><input id="tlDesc" required></div></div>
               <button type="submit" class="btn-sm">টুল সেভ</button> <button type="button" class="light btn-sm" onclick="tlIdx.value='-1';toolItemForm.reset()">রিসেট</button>
             </form>
@@ -962,18 +968,18 @@
       stat1_n:'৫০+',stat1_l:'ফ্রি টুলস',stat2_n:'এআই',stat2_l:'ডকুমেন্ট জেনারেটর',stat3_n:'১০০%',stat3_l:'বিনামূল্যে শুরু',
       sec_title:'জনপ্রিয় টুলস',sec_sub:'দোকানের কাজের জন্য সবচেয়ে বেশি ব্যবহৃত টুল।',
       tools:[
-        {cat:'photo',icon:'🪪',title:'পাসপোর্ট ছবি সাইজ',desc:'এক শিটে একাধিক ছবি সাজান।',action:'apply',price:20},
-        {cat:'photo',icon:'🗜️',title:'ছবির সাইজ কমান',desc:'KB/MB অনুযায়ী ছবি ছোট করুন।',action:'apply',price:10},
-        {cat:'photo',icon:'✂️',title:'ব্যাকগ্রাউন্ড রিমুভ',desc:'এক ক্লিকে ব্যাকগ্রাউন্ড মুছুন।',action:'apply',price:20},
-        {cat:'pdf',icon:'🔗',title:'পিডিএফ মার্জ',desc:'একাধিক পিডিএফ এক করুন।',action:'apply',price:15},
-        {cat:'pdf',icon:'🖼️',title:'ছবি থেকে পিডিএফ',desc:'ছবিগুলো পিডিএফ ফাইলে রূপান্তর।',action:'apply',price:15},
-        {cat:'pdf',icon:'📄',title:'পিডিএফ কমপ্রেস',desc:'ফাইলের সাইজ কমিয়ে নিন।',action:'apply',price:10},
-        {cat:'doc',icon:'🧾',title:'ইনভয়েস তৈরি',desc:'দোকানের ক্যাশ মেমো বানান।',action:'apply',price:30},
-        {cat:'doc',icon:'🆔',title:'এনআইডি কপি সাজান',desc:'এনআইডি কার্ড এক পাতায় প্রিন্টের জন্য।',action:'apply',price:20},
-        {cat:'text',icon:'🔤',title:'ইউনিকোড ↔ বিজয়',desc:'বাংলা লেখা কনভার্ট করুন।',action:'apply',price:0},
-        {cat:'text',icon:'🔍',title:'ছবি থেকে লেখা',desc:'ছবির লেখা কপি করুন (OCR)।',action:'apply',price:20},
-        {cat:'doc',icon:'▦',title:'কিউআর কোড',desc:'লিংক বা তথ্য থেকে QR বানান।',action:'apply',price:10},
-        {cat:'doc',icon:'📝',title:'অটো CV ও দরখাস্ত',desc:'দরকারি CV ও দরখাস্ত রেডি ফরম্যাটে।',action:'cvmaker',price:0}
+        {cat:'photo',icon:'🪪',title:'পাসপোর্ট ও স্ট্যাম্প ছবি (A4 শিট)',desc:'এক ক্লিকে পাসপোর্ট/স্ট্যাম্প ছবি A4 পেজে সাজিয়ে প্রিন্ট ও ডাউনলোড করুন।',action:'live',tool_key:'passport_sheet',price:0},
+        {cat:'photo',icon:'🆔',title:'এনআইডি ফ্রন্ট-ব্যাক জয়েনার',desc:'NID-এর সামনে ও পিছনে একসাথে সাজিয়ে প্রিন্ট-রেডি JPG/PDF বানান।',action:'live',tool_key:'nid_joiner',price:0},
+        {cat:'photo',icon:'🗜️',title:'ছবি কমপ্রেসর ও টেলিটক রিসাইজার',desc:'নির্দিষ্ট KB অনুযায়ী কমপ্রেস এবং টেলিটক 300x300 / 300x80 সাইজ করুন।',action:'live',tool_key:'photo_compressor',price:0},
+        {cat:'photo',icon:'✍️',title:'ডিজিটাল স্বাক্ষর ও BG রিমুভার',desc:'হাতে স্বাক্ষর আঁকুন অথবা কাগজের স্বাক্ষরের ব্যাকগ্রাউন্ড রিমুভ করুন।',action:'live',tool_key:'signature_tool',price:0},
+        {cat:'pdf',icon:'🖼️',title:'ছবি থেকে পিডিএফ ও PDF মার্জ',desc:'একাধিক ছবি দিয়ে A4 PDF তৈরি অথবা একাধিক PDF একসাথে জোড়া লাগান।',action:'live',tool_key:'pdf_tools',price:0},
+        {cat:'doc',icon:'🧾',title:'ক্যাশ মেমো / ইনভয়েস মেকার',desc:'আপনার দোকানের নামে প্রিন্ট-রেডি A4 ইনভয়েস ও ক্যাশ মেমো তৈরি করুন।',action:'live',tool_key:'invoice_maker',price:0},
+        {cat:'doc',icon:'▦',title:'QR কোড ও বারকোড জেনারেটর',desc:'যেকোনো লিংক, টেক্সট বা পণ্যের QR ও বারকোড তৈরি করে PNG ডাউনলোড করুন।',action:'live',tool_key:'qr_barcode',price:0},
+        {cat:'text',icon:'🔤',title:'বাংলা ফন্ট কনভার্টার (Unicode ↔ বিজয়)',desc:'ইউনিকোড ও বিজয় (SutonnyMJ) বাংলা লেখা তাৎক্ষণিক কনভার্ট করুন।',action:'live',tool_key:'font_converter',price:0},
+        {cat:'doc',icon:'👶',title:'জন্ম/মৃত্যু যাচাই ও ক্যালকুলেটর প্যাক',desc:'১৭ সংখ্যার জন্ম/মৃত্যু নিবন্ধন যাচাই, বয়স ও জমি পরিমাপ ক্যালকুলেটর।',action:'live',tool_key:'calc_verify',price:0},
+        {cat:'doc',icon:'🌐',title:'বাংলাদেশ অনলাইন সেবা ও রেজাল্ট পোর্টাল',desc:'ভাতা, পাসপোর্ট, পুলিশ ক্লিয়ারেন্স, বোর্ড রেজাল্ট ও সরকারি লিংক একসাথে।',action:'live',tool_key:'bd_seba',price:0},
+        {cat:'doc',icon:'📝',title:'অটো CV মেইকার (PDF)',desc:'ফ্রিতে প্রফেশনাল বাংলা/ইংরেজি CV তৈরি ও PDF ডাউনলোড করুন।',action:'cvmaker',price:0},
+        {cat:'photo',icon:'✂️',title:'প্রো ফটো এডিট / অর্ডার সেবা',desc:'জটিল কাজের জন্য আমাদের অপারেটরকে অর্ডার করুন।',action:'apply',price:30}
       ],
       ai_title:'এআই ডকুমেন্ট জেনারেটর',ai_desc:'কয়েক সেকেন্ডে দরখাস্ত, চুক্তিপত্র ও আবেদন বাংলায় তৈরি করুন।',ai_list:'বাংলা ও ইংরেজি, প্রিন্ট-রেডি ফরম্যাট, এডিট করে সেভ',ai_btn:'ব্যবহার করুন',
       cloud_title:'ক্লাউড স্টোরেজ ও অর্ডার',cloud_desc:'গ্রাহকের ফাইল নিরাপদে জমা রাখুন, যেকোনো ডিভাইস থেকে খুলুন।',cloud_list:'লিংকে শেয়ার, ফোল্ডার আলাদা, দ্রুত সার্চ',cloud_btn:'আরও জানুন',
@@ -1634,5 +1640,6 @@
   </script>
   <script src="ai-chat-addon.js"></script>
   <script src="pdf-studio-addon.js"></script>
+  <script src="studio-tools-addon.js"></script>
 </body>
 </html>
