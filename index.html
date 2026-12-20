@@ -629,6 +629,17 @@
             <div class="row2"><div><label>মূল্য (৳)</label><input id="esPrice" type="number" min="0" value="0" required></div><div><label>ট্যাগ</label><input id="esTag"></div><div><label>আইকন</label><input id="esIcon" value="🌐"></div><div><label>অ্যাকশন</label><select id="esActionType"><option value="apply">অর্ডার ফর্ম</option><option value="cvmaker">অটো CV মেইকার</option><option value="history">কাজের হিস্টোরি</option><option value="recharge_history">রিচার্জ হিস্টোরি</option><option value="whatsapp">WhatsApp</option><option value="chat">লাইভ চ্যাট</option><option value="link">কাস্টম লিংক</option></select></div><div><label>অবস্থা</label><select id="esActive"><option value="true">Live</option><option value="false">লুকানো</option></select></div></div>
             <div id="esCustomLinkWrap" class="hidden"><label>কাস্টম লিংক</label><input id="esActionUrl" placeholder="https://..."></div>
             <label>ফটো বা লোগো</label>
+            <div class="img-preview-box">
+              <div class="img-preview-thumb" id="esImgThumb">🌐</div>
+              <div style="flex:1;min-width:0">
+                <input id="esImgUrl" placeholder="অথবা ছবির লিংক দিন..." style="margin-bottom:8px" oninput="updateServiceImgPreview()">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                  <label for="esImgFile" class="btn light btn-sm" style="margin:0;cursor:pointer">📷 গ্যালারি থেকে ছবি/লোগো আপলোড</label>
+                  <input type="file" id="esImgFile" accept="image/*" class="hidden" onchange="handleImageUpload(this,'esImgUrl',updateServiceImgPreview,220)">
+                  <button type="button" class="danger btn-sm" onclick="esImgUrl.value='';updateServiceImgPreview()">ছবি সরান</button>
+                </div>
+              </div>
+            </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit">সেভ করুন</button><button type="button" class="light" onclick="resetServiceForm()">রিসেট</button></div>
           </form>
           <div id="adminServiceList"></div>
