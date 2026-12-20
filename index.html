@@ -1085,8 +1085,6 @@ function printCvFallback(){const w=window.open('','_blank');w.document.write('<h
     }
 
     applyForm.onsubmit=async e=>{
-      e.preventDefault();const svc=servicesList.find(s=>s.name===cs.value),price=svc?Number(svc.price||0):0,mode=payMode.value;
-      applyForm.onsubmit=async e=>{
       e.preventDefault();
       if(!hasMetMinRecharge()){showMsg(`যেকোনো সার্ভিস নেওয়ার আগে কমপক্ষে ৳${getMinRecharge()} রিচার্জ করুন।`,'error');goMinRecharge();return;}
       const svc=servicesList.find(s=>s.name===cs.value),price=svc?Number(svc.price||0):0,mode=payMode.value;
