@@ -78,7 +78,7 @@
     .drawer-backdrop{position:fixed;inset:0;background:rgba(3,7,18,.55);backdrop-filter:blur(4px);z-index:70}
     .drawer{position:fixed;top:0;left:0;bottom:0;width:295px;max-width:86vw;background:var(--sidebar-bg);border-right:1px solid var(--border);z-index:80;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
     .drawer-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--border)}.drawer-sec-title{font-size:11px;color:var(--muted);font-weight:800;padding:8px 8px 4px}
-    .drawer-link{width:100%;justify-content:flex-start;padding:10px 12px;border-radius:11px;color:var(--text);font-size:13.5px;font-weight:650;background:transparent;gap:10px}.drawer-link:hover,.drawer-link.active{background:rgba(2,132,199,.1);color:var(--primary);transform:none}.drawer-link.danger{color:#ef4444}
+    ..drawer-link{display:flex;align-items:center;text-decoration:none;width:100%;justify-content:flex-start;padding:10px 12px;border-radius:11px;color:var(--text);font-size:13.5px;font-weight:650;background:transparent;gap:10px}.drawer-link:hover,.drawer-link.active{background:rgba(2,132,199,.1);color:var(--primary);transform:none}.drawer-link.danger{color:#ef4444}
     .drawer-pill-btn{width:100%;justify-content:space-between;padding:11px 14px;border-radius:12px;color:#fff;font-size:13.5px;font-weight:750;margin-bottom:7px}.drawer-pill-btn.orange{background:var(--auto-btn)}.drawer-pill-btn.sky{background:var(--order-btn)}.drawer-pill-btn.green{background:#059669}
     .drawer-sublist{padding:4px 6px 8px 12px;display:flex;flex-direction:column;gap:4px}.drawer-subitem{width:100%;justify-content:space-between;background:var(--surface2);color:var(--text);padding:8px 11px;border-radius:9px;font-size:12.5px;font-weight:650;border:1px solid var(--border)}
     .color-drawer{position:fixed;top:0;right:0;bottom:0;width:340px;max-width:92vw;background:var(--card-bg);border-left:1px solid var(--border);z-index:90;display:flex;flex-direction:column;box-shadow:-15px 0 45px rgba(0,0,0,.25)}
@@ -294,9 +294,9 @@
       </div>
       <div>
         <div class="drawer-sec-title">নতুন পোর্টাল</div>
-        <a class="drawer-link" href="shop.html">🏪 দোকান প্রোফাইল পোর্টাল</a>
-        <a class="drawer-link" href="tools.html">🧰 ডিজিটাল টুলস পোর্টাল</a>
-        <a class="drawer-link" href="photocopy-studio.html">🖨️ ফটোকপি ও স্টুডিও পোর্টাল</a>
+        <button type="button" class="drawer-link" onclick="openPortalView('shop');toggleDrawer(false)">🏪 দোকান প্রোফাইল পোর্টাল</button>
+        <button type="button" class="drawer-link" onclick="openPortalView('tools');toggleDrawer(false)">🧰 ডিজিটাল টুলস পোর্টাল</button>
+        <button type="button" class="drawer-link" onclick="openPortalView('studio');toggleDrawer(false)">🖨️ ফটোকপি ও স্টুডিও পোর্টাল</button>
       </div>
       <div>
         <div class="drawer-sec-title" data-i18n="accountSec">অ্যাকাউন্ট</div>
@@ -616,6 +616,35 @@
           <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
           <h4 style="margin:0 0 10px">ম্যানুয়াল ব্যালেন্স পরিবর্তন</h4>
           <form id="manualBalForm" class="row2"><input id="mbEmail" type="email" placeholder="ইমেইল" required><input id="mbAmount" type="number" placeholder="টাকা (+ বা -)" required><button type="submit">আপডেট</button></form>
+        <hr style="border:0;border-top:1px solid var(--border);margin:22px 0">
+          <h3 style="margin:0 0 10px">⚙️ সম্পূর্ণ পেমেন্ট সিস্টেম এডিটর</h3>
+          <form id="fullPayConfigForm" class="app-card">
+            <div class="row2">
+              <div><label>পেমেন্ট ব্যাজ টেক্সট</label><input id="pcBadge" placeholder="🛡️ নিরাপদ ম্যানুয়াল রিচার্জ সিস্টেম"></div>
+              <div><label>পেমেন্ট শিরোনাম</label><input id="pcTitle" placeholder="অ্যাকাউন্ট রিচার্জ করুন"></div>
+            </div>
+            <div class="row2">
+              <div><label>অ্যাপ্রুভাল সময় টেক্সট</label><input id="pcApproveTime" placeholder="৫–১০ মিনিট"></div>
+              <div><label>স্ক্রিনশট বাধ্যতামূলক?</label><select id="pcRequireSs"><option value="true">হ্যাঁ (বাধ্যতামূলক)</option><option value="false">না (ঐচ্ছিক)</option></select></div>
+            </div>
+            <div class="row2">
+              <div><label>সর্বনিম্ন রিচার্জ (৳)</label><input id="pcMinRech" type="number" min="1" value="200"></div>
+              <div><label>কাজের আগে রিচার্জ বাধ্যতামূলক?</label><select id="pcReqMin"><option value="true">হ্যাঁ</option><option value="false">না</option></select></div>
+            </div>
+            <label>কুইক অ্যামাউন্ট বাটন (কমা দিয়ে লিখুন)</label>
+            <input id="pcQuickAmts" placeholder="200,300,500,1000,1500,2000">
+            <label>📢 রিচার্জ পেজের উপরের নোটিশ বার</label>
+            <input id="pcTopNotice" placeholder="সর্বনিম্ন ২০০ টাকা রিচার্জ করতে পারবেন...">
+            <label>পেমেন্ট সাধারণ নির্দেশনা</label>
+            <textarea id="pcNote" rows="2"></textarea>
+
+            <div class="app-top" style="margin:12px 0 8px">
+              <b>💳 পেমেন্ট মেথড সমূহ (যোগ / এডিট / ডিলিট করুন)</b>
+              <button type="button" class="light btn-sm" onclick="addPayMethodRow()">+ নতুন মেথড যোগ</button>
+            </div>
+            <div id="pcMethodsEditorList"></div>
+            <button type="submit" class="btn-full" style="margin-top:10px">💾 সম্পূর্ণ পেমেন্ট সিস্টেম সেভ করুন</button>
+          </form>
         </div>
 
         <div id="asec-services" class="panel hidden">
@@ -718,6 +747,169 @@
         </div>
       </div>
     </main>
+
+    <!-- INTEGRATED 3 NEW PORTALS -->
+      <div id="portalViewsWrap" class="hidden">
+        <!-- 1. SHOP PROFILE PORTAL -->
+        <section id="portal-shop" class="hidden">
+          <div class="app-top no-print" style="margin-bottom:10px">
+            <h3 style="margin:0">🏪 দোকান প্রোফাইল পোর্টাল</h3>
+            <button type="button" class="light btn-sm" onclick="closePortalViews()">⬅️ ড্যাশবোর্ডে ফিরুন</button>
+          </div>
+          <div class="balance-hero" style="background:linear-gradient(135deg,#F54900,#FF9900)">
+            <div style="font-size:12px;font-weight:700;opacity:.9">ডিজিটাল কম্পিউটার ও অনলাইন সার্ভিস শপ</div>
+            <h2 id="psShopName" style="margin:6px 0;font-size:24px">Online Service</h2>
+            <p id="psTag" style="margin:0 0 14px;font-size:13.5px;opacity:.95">বিশ্বস্ত ও দ্রুত অনলাইন সেবা কেন্দ্র</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a id="psWaBtn" class="btn green btn-sm" href="#" target="_blank">💬 WhatsApp যোগাযোগ</a>
+              <a id="psMapBtn" class="btn light btn-sm hidden" href="#" target="_blank">📍 লোকেশন (Map)</a>
+            </div>
+          </div>
+          <div class="panel">
+            <h3 style="margin:0 0 12px">📌 দোকানের তথ্য</h3>
+            <div class="row2">
+              <div class="app-card" style="margin:0"><small class="muted">মালিক / পরিচালক</small><br><b id="psOwner">-</b></div>
+              <div class="app-card" style="margin:0"><small class="muted">মোবাইল</small><br><b id="psPhone">-</b></div>
+              <div class="app-card" style="margin:0"><small class="muted">ঠিকানা</small><br><b id="psAddr">-</b></div>
+              <div class="app-card" style="margin:0"><small class="muted">খোলার সময়</small><br><b id="psHours">সকাল ৯টা – রাত ১০টা</b></div>
+            </div>
+            <div id="psOfferBox" class="notice info hidden" style="margin-top:12px"></div>
+          </div>
+          <div class="panel">
+            <h3 style="margin:0 0 8px">👥 দোকানের কর্মী ও অপারেটর</h3>
+            <div id="psStaffBody"></div>
+          </div>
+          <div class="panel">
+            <h3 style="margin:0 0 8px">💵 সার্ভিস ও প্রিন্টিং রেট তালিকা</h3>
+            <table><thead><tr><th>সেবার নাম</th><th>মূল্য</th></tr></thead><tbody id="psRatesBody"></tbody></table>
+          </div>
+          <div id="psAdminEditWrap" class="panel admin-only hidden">
+            <h3 style="margin:0 0 10px">✏️ দোকান প্রোফাইল এডিট (শুধু অ্যাডমিন)</h3>
+            <form id="psEditForm">
+              <div class="row2">
+                <div><label>দোকানের নাম</label><input id="psEdName" required></div>
+                <div><label>ট্যাগলাইন</label><input id="psEdTag"></div>
+                <div><label>মালিকের নাম</label><input id="psEdOwner"></div>
+                <div><label>মোবাইল নম্বর</label><input id="psEdPhone"></div>
+                <div><label>ঠিকানা</label><input id="psEdAddr"></div>
+                <div><label>খোলার সময়</label><input id="psEdHours"></div>
+              </div>
+              <label>Google Map লিংক (ঐচ্ছিক)</label><input id="psEdMap" placeholder="https://maps.google.com/...">
+              <label>বিশেষ অফার / নোটিশ (ঐচ্ছিক)</label><input id="psEdOffer" placeholder="যেমন: প্রথম অর্ডারে ১০% ছাড়!">
+              <label>কর্মী তালিকা (প্রতি লাইনে: নাম | মোবাইল | বেতন)</label><textarea id="psEdStaff" rows="3"></textarea>
+              <label>রেট লিস্ট (প্রতি লাইনে: সেবার নাম | মূল্য)</label><textarea id="psEdRates" rows="4"></textarea>
+              <button type="submit" class="btn-full">💾 দোকান প্রোফাইল সেভ করুন</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 2. DIGITAL TOOLS PORTAL -->
+        <section id="portal-tools" class="hidden">
+          <div class="app-top no-print" style="margin-bottom:10px">
+            <h3 style="margin:0">🧰 ডিজিটাল টুলস পোর্টাল</h3>
+            <button type="button" class="light btn-sm" onclick="closePortalViews()">⬅️ ড্যাশবোর্ডে ফিরুন</button>
+          </div>
+          <div class="panel no-print" id="ptSecResize">
+            <h3 style="margin:0 0 6px">🖼️ ছবি ও সিগনেচার রিসাইজার (চাকরি / সরকারি ফর্ম)</h3>
+            <p class="muted" style="margin:0 0 12px">টেলিটক বা যেকোনো ফর্মের জন্য সঠিক মাপ ও কম KB-তে ছবি তৈরি করুন।</p>
+            <label>প্রিসেট সাইজ</label>
+            <select id="ptPreset" onchange="ptApplyPreset()">
+              <option value="300x300">চাকরির ফর্ম ছবি (300 × 300 px)</option>
+              <option value="300x80">চাকরির ফর্ম সিগনেচার (300 × 80 px)</option>
+              <option value="450x550">পাসপোর্ট / NID ফটো (450 × 550 px)</option>
+              <option value="custom">কাস্টম সাইজ</option>
+            </select>
+            <div class="row2">
+              <div><label>Width (px)</label><input id="ptW" type="number" value="300"></div>
+              <div><label>Height (px)</label><input id="ptH" type="number" value="300"></div>
+              <div><label>কোয়ালিটি (১০–১০০%)</label><input id="ptQ" type="number" min="10" max="100" value="85"></div>
+            </div>
+            <label>ছবি সিলেক্ট করুন</label>
+            <input type="file" id="ptFile" accept="image/*" onchange="ptProcessResize()">
+            <div id="ptOut" class="app-card hidden" style="text-align:center">
+              <img id="ptPreview" style="max-width:100%;max-height:220px;border-radius:8px"><br>
+              <div id="ptInfo" style="margin:8px 0;font-weight:700;font-size:13px"></div>
+              <a id="ptDl" class="btn green btn-sm" download="resized-photo.jpg">⬇️ ডাউনলোড করুন</a>
+            </div>
+          </div>
+
+          <div class="panel no-print" id="ptSecAge">
+            <h3 style="margin:0 0 10px">📅 বয়স ক্যালকুলেটর (Age Calculator)</h3>
+            <div class="row2">
+              <div><label>জন্ম তারিখ</label><input id="ptDob" type="date"></div>
+              <div><label>যে তারিখ পর্যন্ত হিসাব</label><input id="ptTargetDate" type="date"></div>
+            </div>
+            <button type="button" class="btn-sm" onclick="ptCalcAge()">হিসাব করুন</button>
+            <div id="ptAgeOut" style="margin-top:10px;font-weight:800;color:var(--primary);font-size:15px"></div>
+          </div>
+
+          <div class="panel" id="ptSecMemo">
+            <div class="no-print">
+              <h3 style="margin:0 0 8px">🧾 দোকানের ক্যাশ মেমো / ইনভয়েস তৈরি</h3>
+              <div class="row2">
+                <div><label>দোকানের নাম</label><input id="ptMemoShop" value="Online Service"></div>
+                <div><label>ক্রেতার নাম ও মোবাইল</label><input id="ptMemoCust" placeholder="রহিম (017...)"></div>
+              </div>
+              <label>কাজের বিবরণ ও টাকা (প্রতি লাইনে: বিবরণ | টাকা)</label>
+              <textarea id="ptMemoItems" rows="3" placeholder="রঙিন প্রিন্ট (৫ পাতা) | 50&#10;অনলাইন আবেদন | 150"></textarea>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn-sm" onclick="ptMakeMemo()">🧾 মেমো তৈরি</button>
+                <button type="button" class="green btn-sm" onclick="printPortalBlock('portal-tools','ptSecMemo')">🖨️ প্রিন্ট / PDF</button>
+              </div>
+            </div>
+            <div id="ptMemoOut" style="margin-top:12px"></div>
+          </div>
+
+          <div class="panel" id="ptSecPdf">
+            <div class="no-print">
+              <h3 style="margin:0 0 6px">📄 একাধিক ছবি থেকে PDF তৈরি (Image to PDF)</h3>
+              <input type="file" id="ptPdfFiles" accept="image/*" multiple onchange="ptLoadPdfImgs(this)">
+              <button type="button" class="green btn-sm" onclick="printPortalBlock('portal-tools','ptSecPdf')">🖨️ PDF সেভ / প্রিন্ট করুন</button>
+            </div>
+            <div id="ptPdfOut" style="margin-top:12px"></div>
+          </div>
+        </section>
+
+        <!-- 3. PHOTOCOPY & STUDIO PORTAL -->
+        <section id="portal-studio" class="hidden">
+          <div class="app-top no-print" style="margin-bottom:10px">
+            <h3 style="margin:0">🖨️ ফটোকপি ও স্টুডিও পোর্টাল</h3>
+            <button type="button" class="light btn-sm" onclick="closePortalViews()">⬅️ ড্যাশবোর্ডে ফিরুন</button>
+          </div>
+          <div class="panel" id="pstSecPhoto">
+            <div class="no-print">
+              <h3 style="margin:0 0 6px">📸 পাসপোর্ট / স্ট্যাম্প ফটো প্রিন্ট শিট</h3>
+              <p class="muted" style="margin:0 0 12px">১টি ছবি থেকে A4 পেপারে একাধিক কপি সাজিয়ে প্রিন্ট বা PNG ডাউনলোড করুন।</p>
+              <div class="row2">
+                <div><label>ছবি আপলোড করুন</label><input type="file" id="pstFile" accept="image/*" onchange="pstRenderStudio()"></div>
+                <div><label>ছবির সাইজ</label><select id="pstSize" onchange="pstRenderStudio()"><option value="passport">Passport (38×48 mm)</option><option value="stamp">Stamp (20×25 mm)</option></select></div>
+                <div><label>কপির সংখ্যা</label><select id="pstCount" onchange="pstRenderStudio()"><option value="4">৪ কপি</option><option value="8" selected>৮ কপি</option><option value="12">১২ কপি</option><option value="20">২০ কপি</option><option value="30">৩০ কপি</option></select></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+                <button type="button" class="green btn-sm" onclick="printPortalBlock('portal-studio','pstSecPhoto')">🖨️ প্রিন্ট করুন</button>
+                <button type="button" class="btn-sm" onclick="pstDownloadCanvas('pstCanvas','photo-sheet.png')">⬇️ PNG ডাউনলোড</button>
+              </div>
+            </div>
+            <canvas id="pstCanvas" width="1240" height="1754" style="max-width:100%;height:auto;border:1px solid var(--border-strong);background:#fff;border-radius:10px"></canvas>
+          </div>
+
+          <div class="panel" id="pstSecCopy">
+            <div class="no-print">
+              <h3 style="margin:0 0 6px">🪪 এক পেজে Front + Back ফটোকপি (NID / কার্ড)</h3>
+              <div class="row2">
+                <div><label>সামনের অংশ (Front)</label><input type="file" id="pstFront" accept="image/*" onchange="pstRenderIdCopy()"></div>
+                <div><label>পেছনের অংশ (Back)</label><input type="file" id="pstBack" accept="image/*" onchange="pstRenderIdCopy()"></div>
+                <div><label>কালার মোড</label><select id="pstMode" onchange="pstRenderIdCopy()"><option value="bw">সাদাকালো ফটোকপি (B&W)</option><option value="color">কালার প্রিন্ট</option></select></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+                <button type="button" class="green btn-sm" onclick="printPortalBlock('portal-studio','pstSecCopy')">🖨️ প্রিন্ট করুন</button>
+                <button type="button" class="btn-sm" onclick="pstDownloadCanvas('pstCopyCanvas','id-photocopy.png')">⬇️ PNG ডাউনলোড</button>
+              </div>
+            </div>
+            <canvas id="pstCopyCanvas" width="1240" height="1754" style="max-width:100%;height:auto;border:1px solid var(--border-strong);background:#fff;border-radius:10px"></canvas>
+          </div>
+        </section>
+      </div>
 
     <footer>
       <div><b class="site-name-txt" style="color:var(--text)">Online Service</b> · <span id="footContact">WhatsApp: 01577250647</span></div>
@@ -1301,6 +1493,371 @@ function printCvFallback(){const w=window.open('','_blank');w.document.write('<h
         apiTestResultBox.textContent=`Status: ${res.status}\nResponse:\n${txt.slice(0,600)}`;
       }catch(err){apiTestResultBox.textContent='Error: '+err.message;}
     }
+    let _activePayMethods=[];
+    function getPayConfig(){
+      const cms=siteSettings.cms_config||{}, pc=cms.payment_config||{}, defMethods=[];
+      if(siteSettings.bkash)defMethods.push({name:'bKash',sub:'Personal / Merchant',num:siteSettings.bkash,color:'#db2777',short:'bK',note:'bKash অ্যাপ থেকে Send Money করে TrxID ও স্ক্রিনশট সাবমিট করুন।',active:true});
+      if(siteSettings.nagad)defMethods.push({name:'Nagad',sub:'Personal / Merchant',num:siteSettings.nagad,color:'#ea580c',short:'Ng',note:'Nagad অ্যাপ থেকে Send Money করে TrxID ও স্ক্রিনশট সাবমিট করুন।',active:true});
+      if(siteSettings.rocket)defMethods.push({name:'Rocket',sub:'Personal / Merchant',num:siteSettings.rocket,color:'#7c3aed',short:'Rk',note:'Rocket অ্যাপ থেকে Send Money করে TrxID ও স্ক্রিনশট সাবমিট করুন।',active:true});
+      return {
+        badge:pc.badge||'🛡️ নিরাপদ ম্যানুয়াল রিচার্জ সিস্টেম',
+        title:pc.title||'অ্যাকাউন্ট রিচার্জ করুন',
+        approve_time:pc.approve_time||'৫–১০ মিনিট',
+        require_screenshot:pc.require_screenshot!==false,
+        quick_amounts:pc.quick_amounts||'200,300,500,1000,1500,2000',
+        top_notice:pc.top_notice||'',
+        methods:(Array.isArray(pc.methods)&&pc.methods.length)?pc.methods:defMethods
+      };
+    }
+    function selectPayMethodIdx(idx){if(_activePayMethods[idx]){selectedRechMethod=_activePayMethods[idx].name;renderRechargeMethodsUI();}}
+    function copyPayMethodNum(idx){if(_activePayMethods[idx])copyText(_activePayMethods[idx].num);}
+    function renderPayMethodsEditor(methods){
+      if(!document.getElementById('pcMethodsEditorList'))return;
+      pcMethodsEditorList.innerHTML=methods.map(m=>`
+        <div class="cv-dyn-row pm-edit-row">
+          <div class="row2">
+            <div><label>মেথডের নাম</label><input class="pm-name" value="${esc(m.name)}" placeholder="bKash / Nagad / Upay / Bank" required></div>
+            <div><label>ধরন (Type)</label><input class="pm-sub" value="${esc(m.sub||'Personal')}" placeholder="Personal / Agent / Merchant"></div>
+            <div><label>নাম্বার / অ্যাকাউন্ট</label><input class="pm-num" value="${esc(m.num)}" placeholder="01XXXXXXXXX" required></div>
+          </div>
+          <div class="row2">
+            <div><label>শর্ট কোড (২ অক্ষর)</label><input class="pm-short" value="${esc(m.short||m.name.slice(0,2))}" maxlength="3"></div>
+            <div><label>কার্ডের কালার</label><input class="pm-color" type="color" value="${esc(m.color||'#0284c7')}" style="height:42px;padding:4px"></div>
+            <div><label>অবস্থা</label><select class="pm-active"><option value="true" ${m.active!==false?'selected':''}>চালু</option><option value="false" ${m.active===false?'selected':''}>বন্ধ</option></select></div>
+          </div>
+          <label>নির্দেশনা (এই মেথড সিলেক্ট করলে দেখাবে)</label>
+          <input class="pm-note" value="${esc(m.note||'')}" placeholder="টাকা পাঠানোর নিয়ম...">
+          <button type="button" class="danger btn-sm" onclick="this.parentElement.remove()">🗑️ মেথড সরান</button>
+        </div>
+      `).join('');
+    }
+    function addPayMethodRow(){
+      const wrap=document.createElement('div');
+      wrap.className='cv-dyn-row pm-edit-row';
+      wrap.innerHTML=`<div class="row2"><div><label>মেথডের নাম</label><input class="pm-name" placeholder="Upay / Bank" required></div><div><label>ধরন</label><input class="pm-sub" value="Personal"></div><div><label>নাম্বার</label><input class="pm-num" placeholder="01XXXXXXXXX" required></div></div><div class="row2"><div><label>শর্ট কোড</label><input class="pm-short" value="UP" maxlength="3"></div><div><label>কালার</label><input class="pm-color" type="color" value="#0284c7" style="height:42px;padding:4px"></div><div><label>অবস্থা</label><select class="pm-active"><option value="true">চালু</option><option value="false">বন্ধ</option></select></div></div><label>নির্দেশনা</label><input class="pm-note" value="টাকা পাঠিয়ে TrxID সাবমিট করুন।"><button type="button" class="danger btn-sm" onclick="this.parentElement.remove()">🗑️ মেথড সরান</button>`;
+      pcMethodsEditorList.appendChild(wrap);
+    }
+    function syncPayEditorFields(){
+      if(!document.getElementById('pcBadge'))return;
+      const pc=getPayConfig();
+      pcBadge.value=pc.badge; pcTitle.value=pc.title; pcApproveTime.value=pc.approve_time;
+      pcRequireSs.value=String(pc.require_screenshot);
+      pcMinRech.value=getMinRecharge(); pcReqMin.value=String(isMinRechargeRequired());
+      pcQuickAmts.value=pc.quick_amounts;
+      pcTopNotice.value=pc.top_notice||`সর্বনিম্ন ৳${getMinRecharge()} টাকা রিচার্জ করতে পারবেন।`;
+      pcNote.value=siteSettings.payment_note||'';
+      renderPayMethodsEditor(pc.methods);
+    }
+    const _origApplySettingsUI=applySettingsUI;
+    applySettingsUI=function(){
+      _origApplySettingsUI();
+      const pc=getPayConfig(), heroDark=document.querySelector('#view-recharge .rech-hero-dark');
+      if(heroDark){
+        const bEl=heroDark.querySelector('.rech-badge-pill'), hEl=heroDark.querySelector('h2'), pills=heroDark.querySelectorAll('.rech-meta-pill');
+        if(bEl)bEl.textContent=pc.badge;
+        if(hEl)hEl.textContent=pc.title;
+        if(pills[1])pills[1].textContent='🕒 অ্যাপ্রুভাল সময়: '+pc.approve_time;
+      }
+      if(pc.top_notice && typeof rechTopNoticeTxt!=='undefined') rechTopNoticeTxt.textContent=pc.top_notice;
+      const amts=String(pc.quick_amounts||'200,500,1000').split(',').map(x=>Number(x.trim())).filter(x=>x>0);
+      if(amts.length && typeof rechAmtChips!=='undefined'){
+        rechAmtChips.innerHTML=amts.map(a=>`<button type="button" class="amt-chip" onclick="pickRechAmount(${a},this)">৳${a.toLocaleString()}</button>`).join('');
+      }
+      syncPayEditorFields();
+    };
+    renderRechargeMethodsUI=function(){
+      const pc=getPayConfig();
+      _activePayMethods=pc.methods.filter(m=>m.active!==false && m.num);
+      if(!_activePayMethods.length){payTabsGrid.innerHTML='<div class="muted">কোনো পেমেন্ট মেথড চালু নেই।</div>';payHighlightBox.innerHTML='';return;}
+      if(!_activePayMethods.some(m=>m.name===selectedRechMethod))selectedRechMethod=_activePayMethods[0].name;
+      rMethod.value=selectedRechMethod;
+      payTabsGrid.innerHTML=_activePayMethods.map((m,idx)=>`<button type="button" class="pay-tab-card ${selectedRechMethod===m.name?'active':''}" onclick="selectPayMethodIdx(${idx})"><div class="pt-ico" style="background:${esc(m.color||'#0284c7')}">${esc(m.short||m.name.slice(0,2))}</div><div><b style="display:block;font-size:13.5px">${esc(m.name)}</b><small class="muted" style="font-size:11px">${esc(m.sub||'Personal')}</small></div><span class="pt-chk">✓</span></button>`).join('');
+      const curIdx=Math.max(0,_activePayMethods.findIndex(m=>m.name===selectedRechMethod)), cur=_activePayMethods[curIdx], bg=cur.color||'#0284c7';
+      payHighlightBox.innerHTML=`<div class="pay-highlight-card" style="background:linear-gradient(135deg,${esc(bg)},#0f172a)"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">${esc(cur.name)}</b><span style="background:rgba(255,255,255,.22);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700">${esc(cur.sub||'Personal')}</span></div><div class="pay-num-box"><b style="font-size:21px">${esc(cur.num)}</b><button type="button" class="pay-copy-white" style="color:${esc(bg)}" onclick="copyPayMethodNum(${curIdx})">📋 কপি করুন</button></div><div style="background:rgba(0,0,0,.18);padding:10px;border-radius:11px;font-size:12px">${esc(cur.note||(cur.name+' থেকে পেমেন্ট করে TrxID দিন।'))}</div></div>`;
+    };
+    rechargeForm.onsubmit=async e=>{
+      e.preventDefault();const amt=Number(rAmount.value),minR=getMinRecharge(),pc=getPayConfig();
+      if(amt<minR)return showMsg(`সর্বনিম্ন রিচার্জ ৳${minR} টাকা!`,'error');
+      if(pc.require_screenshot && !rechScreenshotData)return showMsg('পেমেন্টের স্ক্রিনশট আপলোড করুন।','error');
+      rechSubmitBtn.disabled=true;rechSubmitBtn.textContent='সাবমিট হচ্ছে...';
+      try{
+        let payload={user_id:user.id,user_name:userProfile?.full_name||user.email,user_email:user.email,method:rMethod.value,sender_number:rSender.value.trim(),trx_id:rTrx.value.trim(),amount:amt,screenshot_url:rechScreenshotData||''};
+        let r=await db.from('recharges').insert(payload);
+        if(r.error && String(r.error.message||'').includes('screenshot_url')){delete payload.screenshot_url;r=await db.from('recharges').insert(payload);}
+        if(r.error)return showMsg(r.error.message,'error');
+        showMsg('রিচার্জ রিকোয়েস্ট পাঠানো হয়েছে!','success');rechargeForm.reset();rechScreenshotData='';rSsPlaceholder.classList.remove('hidden');rSsPreviewBox.classList.add('hidden');await loadCustomerData();renderRechargeTable();
+      }finally{rechSubmitBtn.disabled=false;rechSubmitBtn.textContent='✈️ রিচার্জ রিকোয়েস্ট সাবমিট করুন';}
+    };
+    handleRecharge=async function(id,status){
+      const note=status==='rejected'?(prompt('বাতিল (Reject) করার কারণ লিখুন:','ভুল TrxID বা টাকা আসেনি')||''):'';
+      const rpc=await db.rpc('approve_recharge',{p_recharge_id:id,p_status:status,p_note:note});
+      if(rpc.error)return showMsg(rpc.error.message,'error');
+      showMsg(status==='approved'?'অনুমোদন সফল!':'বাতিল হয়েছে।','success');loadRechargesAdmin();
+    };
+    fullPayConfigForm.onsubmit=async e=>{
+      e.preventDefault();
+      const methods=[...document.querySelectorAll('#pcMethodsEditorList .pm-edit-row')].map(row=>({
+        name:row.querySelector('.pm-name').value.trim(),
+        sub:row.querySelector('.pm-sub').value.trim()||'Personal',
+        num:row.querySelector('.pm-num').value.trim(),
+        short:row.querySelector('.pm-short').value.trim()||'PM',
+        color:row.querySelector('.pm-color').value||'#0284c7',
+        active:row.querySelector('.pm-active').value==='true',
+        note:row.querySelector('.pm-note').value.trim()
+      })).filter(m=>m.name&&m.num);
+      const bk=methods.find(m=>m.name.toLowerCase()==='bkash')?.num||siteSettings.bkash||'';
+      const ng=methods.find(m=>m.name.toLowerCase()==='nagad')?.num||siteSettings.nagad||'';
+      const rk=methods.find(m=>m.name.toLowerCase()==='rocket')?.num||siteSettings.rocket||'';
+      const cmsPayload={
+        ...(siteSettings.cms_config||DEFAULT_CMS),
+        min_recharge:Number(pcMinRech.value||200),
+        require_min_recharge:pcReqMin.value==='true',
+        payment_config:{badge:pcBadge.value.trim(),title:pcTitle.value.trim(),approve_time:pcApproveTime.value.trim(),require_screenshot:pcRequireSs.value==='true',quick_amounts:pcQuickAmts.value.trim(),top_notice:pcTopNotice.value.trim(),methods}
+      };
+      const r=await db.from('site_settings').upsert({id:1,bkash:bk,nagad:ng,rocket:rk,payment_note:pcNote.value.trim(),cms_config:cmsPayload});
+      if(r.error)return showMsg(r.error.message,'error');
+      showMsg('সম্পূর্ণ পেমেন্ট সিস্টেম সেভ হয়েছে!','success');
+      await loadSharedConfig();
+    };
+    syncPayEditorFields();
+    // === STEP 2: ORDER API PROCESSOR ===
+    const _origLoadAllAdmin=loadAllAdmin;
+    loadAllAdmin=async function(){
+      if(db&&admin&&!Object.keys(apiConfigsCache).length){
+        try{const ar=await db.from('service_api_configs').select('*');if(!ar.error&&ar.data){apiConfigsCache={};ar.data.forEach(x=>apiConfigsCache[x.service_name]=x);}}catch(_){}
+      }
+      await _origLoadAllAdmin();
+    };
+    renderAdminApps=function(){
+      if(!allApps)return;
+      const q=(appSearch.value||'').toLowerCase(), st=appFilter.value;
+      const list=adminAppsCache.filter(a=>(!st||a.status===st)&&(!q||`${a.customer_name} ${a.phone} ${a.customer_whatsapp} ${a.customer_email} ${a.service} ${a.details}`.toLowerCase().includes(q)));
+      allApps.innerHTML='<table><tr><th>গ্রাহক</th><th>সেবা ও ফাইল</th><th>পেমেন্ট</th><th>আপডেট ও ডেলিভারি</th></tr>'+list.map(a=>{
+        const waNum=String(a.customer_whatsapp||'').replace(/\D/g,''), hasC=!!safeFileUrl(a.customer_file_url), hasA=!!safeFileUrl(a.admin_file_url);
+        const hasApi=!!(apiConfigsCache[a.service]?.api_enabled && apiConfigsCache[a.service]?.api_endpoint);
+        return `<tr>
+          <td><b>${esc(a.customer_name)}</b><br><span class="muted">📞 ${esc(a.phone)}</span>${a.customer_whatsapp?`<br><a href="https://wa.me/${waNum.startsWith('88')?waNum:'88'+waNum}" target="_blank" style="color:#10b981;font-size:12px;font-weight:700">💬 WA: ${esc(a.customer_whatsapp)}</a>`:''}${a.customer_email?`<br><span class="muted" style="font-size:11.5px">✉️ ${esc(a.customer_email)}</span>`:''}</td>
+          <td><b>${esc(tr(a.service))}</b>${hasApi?' <span class="status-chip done">⚡ API</span>':''}<br><span class="muted">${esc(a.details)}</span><br>${hasC?`<button type="button" class="light btn-sm" style="margin-top:6px" onclick="downloadAnyFile('${esc(a.customer_file_url)}','${esc(a.customer_file_name||'file')}')">📥 ফাইল: ${esc(a.customer_file_name||'Download')}</button><br>`:''}<small class="muted">${new Date(a.created_at).toLocaleString('bn-BD')}</small></td>
+          <td>${Number(a.amount)>0?`<b>৳${a.amount}</b><br>`:''}<span class="muted">${esc(a.payment_method||'-')}</span>${a.trx_id?`<br><code>${esc(a.trx_id)}</code>`:''}</td>
+          <td style="min-width:225px">
+            <select id="s${a.id}" style="margin-bottom:7px;padding:8px"><option value="নতুন" ${a.status==='নতুন'?'selected':''}>নতুন</option><option value="প্রক্রিয়াধীন" ${a.status==='প্রক্রিয়াধীন'?'selected':''}>প্রক্রিয়াধীন</option><option value="সম্পন্ন" ${a.status==='সম্পন্ন'?'selected':''}>সম্পন্ন</option><option value="বাতিল" ${a.status==='বাতিল'?'selected':''}>বাতিল</option></select>
+            <input id="n${a.id}" value="${esc(a.admin_note||'')}" placeholder="Admin note" style="margin-bottom:7px;padding:8px">
+            <div style="background:var(--card-bg);border:1px dashed var(--border-strong);border-radius:10px;padding:7px;margin-bottom:8px"><div style="font-size:11px;font-weight:700;margin-bottom:4px">📤 ডেলিভারি ফাইল (সব ফাইল):</div><input type="file" id="af${a.id}" accept="*/*" style="margin:0;padding:3px;font-size:11px">${hasA?`<div style="margin-top:4px;font-size:11px;color:#10b981">✓ ${esc(a.admin_file_name||'File')}</div>`:''}</div>
+            ${hasApi?`<button type="button" class="green btn-sm btn-full" style="margin-bottom:6px" onclick="runOrderApi('${a.id}')">⚡ API দিয়ে প্রসেস করুন</button>`:''}
+            <div style="display:flex;gap:6px"><button class="btn-sm" style="flex:1" onclick="upd('${a.id}')">Save & Send</button><button class="danger btn-sm" onclick="delApp('${a.id}')">✕</button></div>
+          </td>
+        </tr>`;
+      }).join('')+'</table>';
+    };
+    async function runOrderApi(id){
+      const a=adminAppsCache.find(x=>String(x.id)===String(id)); if(!a)return;
+      const cfg=apiConfigsCache[a.service];
+      if(!cfg||!cfg.api_endpoint)return showMsg('এই সার্ভিসের API Endpoint সেট করা নেই!','error');
+      const jEsc=s=>JSON.stringify(String(s??'')).slice(1,-1);
+      const fill=tpl=>String(tpl||'').replace(/{{service}}/g,jEsc(a.service)).replace(/{{details}}/g,jEsc(a.details)).replace(/{{phone}}/g,jEsc(a.phone)).replace(/{{customer_name}}/g,jEsc(a.customer_name));
+      try{
+        showMsg('API কল হচ্ছে...','info');
+        const headers={'Content-Type':'application/json'};
+        if(cfg.api_key)headers[cfg.api_header_name||'Authorization']=(cfg.api_header_prefix||'')+cfg.api_key;
+        const method=cfg.api_method||'POST';
+        let url=cfg.api_endpoint.trim();
+        const opt={method,headers};
+        if(method==='POST')opt.body=fill(cfg.api_body_template||'{"service":"{{service}}","details":"{{details}}","phone":"{{phone}}","name":"{{customer_name}}"}');
+        else url+=(url.includes('?')?'&':'?')+'service='+encodeURIComponent(a.service)+'&details='+encodeURIComponent(a.details||'')+'&phone='+encodeURIComponent(a.phone||'')+'&name='+encodeURIComponent(a.customer_name||'');
+        const res=await fetch(url,opt), txt=await res.text();
+        let noteTxt=txt;
+        try{const j=JSON.parse(txt);noteTxt=j.message||j.result||j.data?.url||j.url||txt;}catch(_){}
+        const nEl=document.getElementById('n'+id), sEl=document.getElementById('s'+id);
+        if(nEl)nEl.value=String(noteTxt).slice(0,500);
+        if(sEl&&res.ok)sEl.value='সম্পন্ন';
+        showMsg(res.ok?'API সফল! রেজাল্ট Admin Note-এ বসেছে — Save & Send চাপুন।':`API Status ${res.status}: ${String(noteTxt).slice(0,120)}`,res.ok?'success':'error');
+      }catch(err){showMsg('API Error: '+err.message,'error');}
+    }
+    if(admin && typeof loadAllAdmin==='function')loadAllAdmin();
+ // === STEP 3: INTEGRATED 3 PORTALS (SHOP, TOOLS, STUDIO) ===
+    document.head.insertAdjacentHTML('beforeend',`<style>@media print{body.printing-portal .topbar,body.printing-portal .bottom-nav,body.printing-portal .wa-fab,body.printing-portal .chat-fab,body.printing-portal footer,body.printing-portal .stylish-notice,body.printing-portal .no-print,body.printing-portal #customerPanel,body.printing-portal #adminPanel{display:none!important}body.printing-portal{padding:0!important;background:#fff!important}body.printing-portal main{padding:0!important;max-width:100%!important}body.printing-portal .panel{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}body.printing-portal canvas{border:0!important;width:100%!important;max-width:100%!important}#ptPdfOut img{max-width:100%;page-break-after:always;display:block;margin:auto}}</style>`);
+
+    function openPortalView(name){
+      customerPanel.classList.add('hidden');
+      adminPanel.classList.add('hidden');
+      portalViewsWrap.classList.remove('hidden');
+      ['shop','tools','studio'].forEach(p=>document.getElementById('portal-'+p).classList.toggle('hidden',p!==name));
+      if(name==='shop')renderShopPortal();
+      if(name==='tools'&&ptTargetDate&&!ptTargetDate.value)ptTargetDate.value=new Date().toISOString().slice(0,10);
+      scrollTo(0,0);
+    }
+    function closePortalViews(){
+      portalViewsWrap.classList.add('hidden');
+      customerPanel.classList.toggle('hidden',admin);
+      adminPanel.classList.toggle('hidden',!admin);
+      scrollTo(0,0);
+    }
+    const _origNavTo=navTo;
+    navTo=function(view){
+      if(portalViewsWrap)portalViewsWrap.classList.add('hidden');
+      if(!admin)customerPanel.classList.remove('hidden');
+      _origNavTo(view);
+    };
+    const _origOpenAdminTab=openAdminTab;
+    openAdminTab=function(tab){
+      if(portalViewsWrap)portalViewsWrap.classList.add('hidden');
+      if(admin)adminPanel.classList.remove('hidden');
+      _origOpenAdminTab(tab);
+    };
+
+    const DEF_SHOP_STAFF="রহিম উদ্দিন | 017XXXXXXXX | ৳ ৮,০০০ / মাস\nসুমি আক্তার | 016XXXXXXXX | কমিশন ভিত্তিক";
+    const DEF_SHOP_RATES="সাদা-কালো ফটোকপি | ৳ ৫ / পাতা\nরঙিন প্রিন্ট | ৳ ১০–২০\nপাসপোর্ট সাইজ ছবি (৪ কপি) | ৳ ৫০\nচাকরির অনলাইন আবেদন | ৳ ১০০–১৫০\nজন্ম নিবন্ধন / NID সংশোধন | ৳ ১০০+";
+    function renderShopPortal(){
+      if(!document.getElementById('psShopName'))return;
+      const sp=siteSettings.cms_config?.shop_profile||{};
+      const name=sp.name||siteSettings.site_name||'Online Service', phone=sp.phone||siteSettings.whatsapp||'01577250647';
+      psShopName.textContent=name; psTag.textContent=sp.tagline||siteSettings.site_tagline||'বিশ্বস্ত ও দ্রুত অনলাইন সেবা কেন্দ্র';
+      psOwner.textContent=sp.owner||'অ্যাডমিন'; psPhone.textContent=phone; psAddr.textContent=sp.address||'বাংলাদেশ'; psHours.textContent=sp.hours||'সকাল ৯টা – রাত ১০টা';
+      const wa=String(phone).replace(/\D/g,''); psWaBtn.href='https://wa.me/'+(wa.startsWith('88')?wa:'88'+wa);
+      if(sp.map_url&&/^https?:\/\//i.test(sp.map_url)){psMapBtn.href=sp.map_url;psMapBtn.classList.remove('hidden');}else psMapBtn.classList.add('hidden');
+      if(sp.offer){psOfferBox.textContent='📢 '+sp.offer;psOfferBox.classList.remove('hidden');}else psOfferBox.classList.add('hidden');
+      const staffTxt=sp.staff||DEF_SHOP_STAFF, ratesTxt=sp.rates||DEF_SHOP_RATES;
+      psStaffBody.innerHTML=staffTxt.split('\n').filter(Boolean).map(l=>{const p=l.split('|');return `<div class="app-card" style="margin:6px 0"><div class="app-top"><div><b>${esc((p[0]||'').trim())}</b><div class="muted">${esc((p[1]||'').trim())}</div></div><span class="status-chip done">${esc((p[2]||'সক্রিয়').trim())}</span></div></div>`;}).join('');
+      psRatesBody.innerHTML=ratesTxt.split('\n').filter(Boolean).map(l=>{const p=l.split('|');return `<tr><td>${esc((p[0]||'').trim())}</td><td><b>${esc((p[1]||'-').trim())}</b></td></tr>`;}).join('');
+      if(admin){
+        psEdName.value=name; psEdTag.value=psTag.textContent; psEdOwner.value=psOwner.textContent; psEdPhone.value=phone;
+        psEdAddr.value=psAddr.textContent; psEdHours.value=psHours.textContent; psEdMap.value=sp.map_url||''; psEdOffer.value=sp.offer||'';
+        psEdStaff.value=staffTxt; psEdRates.value=ratesTxt;
+      }
+      if(ptMemoShop&&!ptMemoShop.dataset.set){ptMemoShop.value=name;ptMemoShop.dataset.set='1';}
+    }
+    if(document.getElementById('psEditForm')){
+      psEditForm.onsubmit=async e=>{
+        e.preventDefault();
+        const cmsPayload={...(siteSettings.cms_config||DEFAULT_CMS),shop_profile:{name:psEdName.value.trim(),tagline:psEdTag.value.trim(),owner:psEdOwner.value.trim(),phone:psEdPhone.value.trim(),address:psEdAddr.value.trim(),hours:psEdHours.value.trim(),map_url:psEdMap.value.trim(),offer:psEdOffer.value.trim(),staff:psEdStaff.value.trim(),rates:psEdRates.value.trim()}};
+        const r=await db.from('site_settings').upsert({id:1,cms_config:cmsPayload});
+        if(r.error)return showMsg(r.error.message,'error');
+        showMsg('দোকান প্রোফাইল সেভ হয়েছে!','success'); await loadSharedConfig(); renderShopPortal();
+      };
+    }
+
+    function ptApplyPreset(){if(ptPreset.value==='custom')return;const[w,h]=ptPreset.value.split('x');ptW.value=w;ptH.value=h;if(ptFile.files[0])ptProcessResize();}
+    function ptProcessResize(){
+      const f=ptFile.files&&ptFile.files[0];if(!f)return;
+      const r=new FileReader();r.onload=ev=>{const img=new Image();img.onload=()=>{
+        const w=Math.max(10,Number(ptW.value||300)), h=Math.max(10,Number(ptH.value||300)), q=Math.min(1,Math.max(.1,Number(ptQ.value||85)/100));
+        const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+        const url=c.toDataURL('image/jpeg',q), kb=Math.round((url.length*3/4)/1024);
+        ptPreview.src=url; ptDl.href=url; ptInfo.textContent=`সাইজ: ${w}×${h} px · ফাইল: ~${kb} KB`; ptOut.classList.remove('hidden');
+      };img.src=ev.target.result;};r.readAsDataURL(f);
+    }
+    function ptCalcAge(){
+      if(!ptDob.value||!ptTargetDate.value)return;
+      const b=new Date(ptDob.value), t=new Date(ptTargetDate.value);
+      if(b>t){ptAgeOut.textContent='জন্ম তারিখ সঠিক নয়!';return;}
+      let y=t.getFullYear()-b.getFullYear(), m=t.getMonth()-b.getMonth(), d=t.getDate()-b.getDate();
+      if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate();}
+      if(m<0){y--;m+=12;}
+      ptAgeOut.textContent=`বয়স: ${y} বছর, ${m} মাস, ${d} দিন`;
+    }
+    function ptMakeMemo(){
+      const rows=ptMemoItems.value.split('\n').filter(Boolean).map(l=>{const p=l.split('|');return{item:(p[0]||'').trim(),amt:Number((p[1]||'0').replace(/[^\d.]/g,''))||0};});
+      const total=rows.reduce((s,x)=>s+x.amt,0);
+      ptMemoOut.innerHTML=`<div style="border:2px solid #1e293b;border-radius:12px;padding:16px;background:#fff;color:#0f172a"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #1e293b;padding-bottom:8px;margin-bottom:10px"><div><b style="font-size:18px">${esc(ptMemoShop.value||'Online Service')}</b><div style="font-size:12px">ক্রেতা: ${esc(ptMemoCust.value||'-')}</div></div><div style="text-align:right;font-size:12px">তারিখ: ${new Date().toLocaleDateString('bn-BD')}</div></div><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="border:1px solid #cbd5e1;padding:6px">বিবরণ</th><th style="border:1px solid #cbd5e1;padding:6px;text-align:right">টাকা</th></tr>${rows.map(r=>`<tr><td style="border:1px solid #cbd5e1;padding:6px">${esc(r.item)}</td><td style="border:1px solid #cbd5e1;padding:6px;text-align:right">৳ ${r.amt}</td></tr>`).join('')}<tr><th style="border:1px solid #cbd5e1;padding:6px;text-align:right">মোট</th><th style="border:1px solid #cbd5e1;padding:6px;text-align:right">৳ ${total}</th></tr></table></div>`;
+    }
+    function ptLoadPdfImgs(input){
+      ptPdfOut.innerHTML='';
+      [...input.files].forEach(f=>{const r=new FileReader();r.onload=ev=>{const img=document.createElement('img');img.src=ev.target.result;img.style.maxWidth='100%';img.style.marginBottom='10px';img.style.borderRadius='8px';ptPdfOut.appendChild(img);};r.readAsDataURL(f);});
+    }
+
+    function pstLoadImg(file){return new Promise(res=>{if(!file)return res(null);const r=new FileReader();r.onload=e=>{const i=new Image();i.onload=()=>res(i);i.src=e.target.result;};r.readAsDataURL(file);});}
+    async function pstRenderStudio(){
+      const ctx=pstCanvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,1240,1754);
+      const img=await pstLoadImg(pstFile.files[0]);if(!img)return;
+      const isPass=pstSize.value==='passport', pw=isPass?224:130, ph=isPass?283:160, gap=22, count=Number(pstCount.value||8), cols=Math.floor((1240-60)/(pw+gap));
+      for(let i=0;i<count;i++){const col=i%cols,row=Math.floor(i/cols),x=40+col*(pw+gap),y=40+row*(ph+gap);if(y+ph>1720)break;ctx.drawImage(img,x,y,pw,ph);ctx.strokeStyle='#94a3b8';ctx.lineWidth=2;ctx.strokeRect(x,y,pw,ph);}
+    }
+    async function pstRenderIdCopy(){
+      const ctx=pstCopyCanvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,1240,1754);
+      const fImg=await pstLoadImg(pstFront.files[0]), bImg=await pstLoadImg(pstBack.files[0]);
+      ctx.save();ctx.filter=pstMode.value==='bw'?'grayscale(100%) contrast(135%) brightness(105%)':'none';
+      const cw=680, ch=430, x=(1240-cw)/2;
+      if(fImg){ctx.drawImage(fImg,x,220,cw,ch);ctx.strokeStyle='#cbd5e1';ctx.strokeRect(x,220,cw,ch);}
+      if(bImg){ctx.drawImage(bImg,x,730,cw,ch);ctx.strokeStyle='#cbd5e1';ctx.strokeRect(x,730,cw,ch);}
+      ctx.restore();
+    }
+    function pstDownloadCanvas(id,name){const a=document.createElement('a');a.href=document.getElementById(id).toDataURL('image/png');a.download=name;a.click();}
+    function printPortalBlock(portalId,blockId){
+      const blocks=document.querySelectorAll('#'+portalId+' > .panel');
+      blocks.forEach(b=>{if(b.id!==blockId)b.classList.add('no-print');});
+      document.body.classList.add('printing-portal');
+      window.print();
+      setTimeout(()=>{document.body.classList.remove('printing-portal');blocks.forEach(b=>b.classList.remove('no-print'));},600);                                                                    }
+  // === MODERN SERVICE CARDS & SIDEBAR STYLE ===
+    document.head.insertAdjacentHTML('beforeend', `<style>
+      .svc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+      @media(min-width:600px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(min-width:960px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      .svc-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--card-radius);padding:15px;text-align:left;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:.18s;position:relative;align-items:stretch}
+      .svc-card:hover{transform:translateY(-2px);border-color:var(--c-accent,var(--primary));box-shadow:0 10px 26px rgba(15,23,42,.09)}
+      .svc-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+      .svc-card-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:21px;overflow:hidden;flex-shrink:0}
+      .svc-card-price-pill{background:var(--c-soft,rgba(2,132,199,.1));color:var(--c-accent,var(--primary));padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+      .svc-card-body{flex:1}
+      .svc-card-title{font-size:15px;font-weight:800;line-height:1.35;margin-bottom:4px;color:var(--text)}
+      .svc-card-desc{font-size:12.5px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .svc-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border)}
+      .svc-card-tag{font-size:11.5px;font-weight:800;color:var(--c-accent,var(--primary))}
+      .svc-card-btn{background:var(--c-accent,var(--primary));color:#fff;padding:6px 12px;border-radius:9px;font-size:12px;font-weight:750;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+      .svc-closed-tag{position:static;background:rgba(239,68,68,.13);color:#ef4444;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+      .drawer-pill-btn{border-radius:12px;padding:12px 14px;box-shadow:0 4px 12px rgba(0,0,0,.08);margin-bottom:8px}
+      .drawer-link{border-radius:11px;margin-bottom:2px}
+    </style>`);
+
+    const CARD_THEMES=[
+      {accent:'#0284c7',soft:'rgba(2,132,199,.12)'},
+      {accent:'#059669',soft:'rgba(5,150,105,.12)'},
+      {accent:'#e11d48',soft:'rgba(225,29,72,.12)'},
+      {accent:'#7c3aed',soft:'rgba(124,58,237,.12)'},
+      {accent:'#ea580c',soft:'rgba(234,88,12,.12)'},
+      {accent:'#0d9488',soft:'rgba(13,148,136,.12)'}
+    ];
+
+    renderServicesUI=function(){
+      const cms={...DEFAULT_CMS,...(siteSettings.cms_config||{})}, activeServices=servicesList.filter(s=>s.is_active!==false), globalOpen=cms.work_open!==false;
+      const groups=[{key:'auto',title:tr(cms.cat_auto_title),badge:tr(cms.cat_auto_badge),ico:'⚡',cls:''},{key:'order',title:tr(cms.cat_order_title),badge:tr(cms.cat_order_badge),ico:'📚',cls:'order'},{key:'other',title:tr(cms.cat_other_title),badge:tr(cms.cat_other_badge),ico:'🪪',cls:'other'}];
+      const sectionsHtml=groups.map(g=>{
+        const items=activeServices.filter(s=>(s.category||'auto')===g.key); if(!items.length)return '';
+        const cards=items.map((s,idx)=>{
+          const gIdx=activeServices.indexOf(s), img=safeUrl(s.image_url), th=CARD_THEMES[idx%CARD_THEMES.length];
+          const priceTxt=Number(s.price)>0?`৳ ${Number(s.price).toFixed(2)}`:(currentLang==='en'?'Free':'৳ 0.00');
+          const isClosed=!globalOpen||s.work_status==='closed';
+          const act=s.action_type||'apply';
+          const btnLbl=isClosed&&act==='apply'?(currentLang==='en'?'Closed':'বন্ধ'):(act==='cvmaker'?(currentLang==='en'?'Start →':'শুরু করুন →'):(act==='history'||act==='recharge_history'?(currentLang==='en'?'View →':'দেখুন →'):(currentLang==='en'?'Order →':'অর্ডার করুন →')));
+          return `<div class="svc-card" style="--c-accent:${th.accent};--c-soft:${th.soft}" onclick="handleServiceClick(${gIdx})">
+            <div class="svc-card-top">
+              <div class="svc-card-icon" style="background:${th.soft};color:${th.accent}">${img?`<img src="${img}">`:esc(s.icon||'🌐')}</div>
+              ${isClosed&&act==='apply'?`<span class="svc-closed-tag">${currentLang==='en'?'Closed':'কাজ বন্ধ'}</span>`:`<span class="svc-card-price-pill">${esc(priceTxt)}</span>`}
+            </div>
+            <div class="svc-card-body">
+              <div class="svc-card-title">${esc(tr(s.name))}</div>
+              <div class="svc-card-desc">${esc(s.description||tr(s.name))}</div>
+            </div>
+            <div class="svc-card-foot">
+              <span class="svc-card-tag">${esc(tr(s.tag||'সার্ভিস'))}</span>
+              <span class="svc-card-btn">${btnLbl}</span>
+            </div>
+          </div>`;
+        }).join('');
+        return `<div class="cat-header-bar"><div class="cat-header-left"><div class="cat-header-ico ${g.cls}">${g.ico}</div><span>${esc(g.title)}</span></div><span class="cat-header-pill">${esc(g.badge)}</span></div><div class="svc-grid">${cards}</div>`;
+      }).join('');
+      dashServicesSections.innerHTML=sectionsHtml||`<div class="panel muted">কোনো সক্রিয় সার্ভিস নেই।</div>`;
+      allServicesSections.innerHTML=sectionsHtml||`<div class="panel muted">কোনো সক্রিয় সার্ভিস নেই।</div>`;
+      ['auto','order','other'].forEach(k=>{
+        const list=activeServices.filter(s=>(s.category||'auto')===k);
+        document.getElementById('dsub-'+k).innerHTML=list.map(s=>{const gIdx=activeServices.indexOf(s);return `<button type="button" class="drawer-subitem" onclick="handleServiceClick(${gIdx});toggleDrawer(false)"><span>${esc(s.icon||'🌐')} ${esc(tr(s.name))}</span><span>${Number(s.price)>0?'৳'+s.price:esc(tr(s.tag||''))}</span></button>`;}).join('')||`<div class="muted" style="padding:4px">-</div>`;
+      });
+      const prevVal=cs.value, applyable=activeServices.filter(s=>!s.action_type||s.action_type==='apply');
+      cs.innerHTML='<option value="">'+(currentLang==='en'?'Select Service':'নির্বাচন করুন')+'</option>'+applyable.map(s=>`<option value="${esc(s.name)}">${esc(tr(s.name))} (${Number(s.price)>0?'৳ '+s.price:(currentLang==='en'?'Free':'ফ্রি')})</option>`).join('');
+      if(prevVal)cs.value=prevVal;
+      adminServiceList.innerHTML=servicesList.map((s,i)=>{const img=safeUrl(s.image_url);return `<div class="app-card"><div class="app-top"><div style="display:flex;align-items:center;gap:10px"><div class="img-preview-thumb" style="width:42px;height:42px">${img?`<img src="${img}">`:esc(s.icon||'🌐')}</div><div><b>${esc(tr(s.name))}</b> <span class="status-chip">${esc(s.category||'auto')}</span> <span class="status-chip ${s.work_status==='closed'?'cancel':'done'}">${s.work_status==='closed'?'কাজ বন্ধ':'কাজ চালু'}</span><div class="muted">${esc(String(s.description||'').slice(0,90))} · <b>৳ ${Number(s.price||0)}</b></div></div></div><div style="display:flex;gap:7px"><button class="light btn-sm" onclick="editService(${i})">Edit</button><button class="danger btn-sm" onclick="deleteService(${i})">Delete</button></div></div></div>`;}).join('');
+    };
+    renderServicesUI();
   </script>
 </body>
 </html>
