@@ -166,6 +166,11 @@
 .amt-pill-pos{background:rgba(16,185,129,.14);color:#059669;padding:4px 9px;border-radius:8px;font-weight:800;font-size:11.5px;display:inline-block}
 .amt-pill-neg{background:rgba(239,68,68,.12);color:#dc2626;padding:4px 9px;border-radius:8px;font-weight:800;font-size:11.5px;display:inline-block}
 @media(max-width:620px){.ledger-scroll{overflow-x:auto}.ledger-cols,.ledger-row{min-width:520px}}
+  
+/* AI Agent Hub — additive module; existing theme/layout remains untouched */
+.aihub{padding:4px 0 24px}.ai-hero{background:linear-gradient(120deg,#0f172a,#123d68 58%,#2563eb);color:#fff;border-radius:22px;padding:24px;margin:8px 0 18px;position:relative;overflow:hidden}.ai-hero:after{content:"✦";position:absolute;right:28px;top:-22px;font-size:130px;opacity:.08}.ai-hero h2{margin:0 0 7px;font-size:25px}.ai-hero p{margin:0;color:#dbeafe;max-width:620px;line-height:1.6}.ai-tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px}.ai-card{background:var(--card-bg);border:1px solid var(--border-strong);border-radius:17px;padding:16px;box-shadow:var(--shadow);min-width:0}.ai-card-top{display:flex;align-items:center;gap:11px}.ai-ico{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:rgba(37,99,235,.11);font-size:23px}.ai-card h3{margin:0;font-size:15px}.ai-card p{font-size:12px;color:var(--muted);line-height:1.5;min-height:37px}.ai-status{font-size:11px;color:var(--muted);margin:8px 0}.ai-chatbox{background:var(--card-bg);border:1px solid var(--border-strong);border-radius:18px;overflow:hidden}.ai-chat-head{padding:14px 17px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}.ai-messages{height:min(48vh,440px);min-height:260px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}.ai-msg{max-width:88%;padding:11px 13px;border-radius:14px;background:var(--surface2);white-space:pre-wrap;line-height:1.55;font-size:13px;overflow-wrap:anywhere}.ai-msg.user{align-self:flex-end;background:var(--primary);color:white}.ai-compose{display:flex;gap:9px;padding:12px;border-top:1px solid var(--border)}.ai-compose textarea{margin:0;min-height:48px;max-height:120px}.ai-config{background:var(--card-bg);border:1px solid var(--border-strong);border-radius:17px;padding:16px;margin-top:15px}.ai-config-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.ai-config-grid label{margin:0}.ai-config-grid input,.ai-config-grid select{margin:6px 0 0}.ai-note{font-size:12px;color:var(--muted);line-height:1.55;background:var(--surface2);padding:11px;border-radius:11px;margin:10px 0}.ai-agent-active{border-color:#22c55e}
+@media(max-width:600px){.ai-hero{padding:19px}.ai-hero h2{font-size:21px}.ai-compose{align-items:stretch}.ai-compose button{padding:10px}.ai-msg{max-width:95%}}
+
   </style>
   <style id="customDesignCssTag"></style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -260,6 +265,7 @@
           <button class="menu-item customer-only" onclick="navTo('history');toggleProfileMenu(false)" data-i18n="menuHist">🕒 হিস্টোরি</button>
           <button class="menu-item" onclick="toggleColorDrawer(true);toggleProfileMenu(false)" data-i18n="menuColor">🎨 কালার সেটিংস</button>
           <button class="menu-item admin-only hidden" onclick="openAdminTab('users');toggleProfileMenu(false)">👥 ভিজিটর ও ইউজার</button>
+          <button class="menu-item" onclick="navTo('aiagents');toggleProfileMenu(false)">🤖 AI Agent Hub</button>
           <button class="menu-item admin-only hidden" onclick="openAdminTab('apis');toggleProfileMenu(false)">🔌 API ম্যানেজার</button>
           <button class="menu-item admin-only hidden" onclick="openAdminTab('design');toggleProfileMenu(false)">🎨 ডিজাইন স্টুডিও</button>
           <button class="menu-item admin-only hidden" onclick="openAdminTab('settings');toggleProfileMenu(false)" data-i18n="menuSiteEdit">⚙️ সাইট ও হেডিং</button>
@@ -559,6 +565,41 @@
             <div class="prof-info-row"><div class="prof-info-ico" style="background:rgba(2,132,199,.12);color:var(--primary)">💳</div><div><div class="muted" style="font-size:11px;font-weight:800">TOTAL APPROVED RECHARGE</div><b id="profInfoRech">৳ 0.00</b></div></div>
           </div>
         </section>
+        <section id="view-aiagents" class="hidden">
+          <div class="aihub">
+            <div class="ai-hero">
+              <div style="font-size:11px;letter-spacing:1.5px;font-weight:800;color:#93c5fd">ONLINE SERVICE • INTELLIGENT WORKSPACE</div>
+              <h2>🤖 AI Agent Hub</h2>
+              <p>এক জায়গায় ১২টি বিশেষজ্ঞ AI Agent। প্রতিটি Agent-এর API পরে যোগ করে Active করলেই ব্যবহার শুরু করতে পারবেন।</p>
+              <div class="ai-tools"><button type="button" onclick="renderAIAgents()">↻ Refresh</button><button type="button" class="light admin-only hidden" onclick="toggleAIConfig()">⚙️ API Setup</button><button type="button" class="light admin-only hidden" onclick="customerPanel.classList.add('hidden');adminPanel.classList.remove('hidden');openAdminTab('orders')">↩ Admin Panel</button></div>
+            </div>
+            <div id="aiAgentGrid" class="ai-grid"></div>
+            <div id="aiChatPanel" class="hidden" style="margin-top:16px">
+              <div class="ai-chatbox">
+                <div class="ai-chat-head"><div><b id="aiChatTitle">AI Agent</b><div class="muted" id="aiChatSubtitle">আপনার প্রশ্ন লিখুন</div></div><button class="light btn-sm" onclick="closeAIChat()">✕ বন্ধ</button></div>
+                <div id="aiMessages" class="ai-messages"><div class="ai-msg">আসসালামু আলাইকুম! কীভাবে সাহায্য করতে পারি?</div></div>
+                <div class="ai-compose"><textarea id="aiPrompt" placeholder="আপনার প্রশ্ন লিখুন..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAIMessage()}"></textarea><button type="button" onclick="sendAIMessage()">পাঠান ➤</button></div>
+              </div>
+            </div>
+            <div id="aiConfigPanel" class="ai-config hidden">
+              <h3 style="margin:0 0 5px">⚙️ Agent API Configuration</h3>
+              <div class="muted">প্রতিটি Agent-এর জন্য আলাদা API Endpoint, Model ও API Key সেট করুন।</div>
+              <div class="ai-config-grid" style="margin-top:14px">
+                <label>Agent নির্বাচন<select id="aiCfgAgent" onchange="loadAIConfigForm()"></select></label>
+                <label>API Provider<select id="aiCfgProvider"><option value="openai">OpenAI Compatible</option><option value="gemini">Google Gemini (OpenAI compatible proxy required)</option><option value="custom">Custom API</option></select></label>
+                <label>API Endpoint URL<input id="aiCfgEndpoint" placeholder="https://api.example.com/v1/chat/completions"></label>
+                <label>Model Name<input id="aiCfgModel" placeholder="যেমন: gpt-4o-mini"></label>
+                <label>API Key<input id="aiCfgKey" type="password" placeholder="API key / secret"></label>
+                <label>Active Status<select id="aiCfgActive"><option value="false">Inactive</option><option value="true">Active</option></select></label>
+                <label>System Instruction<input id="aiCfgSystem" placeholder="Agent-এর কাজের নির্দেশনা"></label>
+                <label>Temperature<input id="aiCfgTemp" type="number" min="0" max="2" step=".1" value=".7"></label>
+              </div>
+              <div class="ai-note">🔐 Secure PHP Backend: API Key server-side MySQL-এ থাকে; গ্রাহকের browser-এ key পাঠানো হয় না। HTTPS ব্যবহার করুন।</div>
+              <div style="display:flex;gap:9px;flex-wrap:wrap"><button type="button" onclick="saveAIConfig()">💾 Save Agent Setup</button><button type="button" class="light" onclick="testAIConfig()">⚡ Test API</button><button type="button" class="danger" onclick="clearAIConfig()">🗑️ Clear</button></div>
+              <div id="aiCfgMsg" class="muted" style="margin-top:10px"></div>
+            </div>
+          </div>
+        </section>
       </div>
 
       <!-- ADMIN PANEL -->
@@ -743,7 +784,7 @@
           <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
           <h3 style="margin-top:0">🔔 Telegram ও WhatsApp অ্যালার্ট</h3>
           <p class="muted" id="notifyStatusText">লোড হচ্ছে...</p>
-          <form id="notifyForm"><div class="row2"><div><label>Telegram Bot Token</label><input id="nfTgToken" type="password"></div><div><label>Telegram Chat ID</label><input id="nfTgChat"></div></div><div class="row2"><div><label>WhatsApp (880...)</label><input id="nfWaPhone"></div><div><label>CallMeBot API Key</label><input id="nfWaKey" type="password"></div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit" style="flex:1">সেভ</button><button type="button" class="green" onclick="testAlertNow()">🔔 টেস্ট</button></div></form>
+          <form id="notifyForm"><div class="row2"><div><label>Telegram Bot Token</label><input id="nfTgToken" type="password"></div><div><label>Telegram Chat ID</label><input id="nfTgChat"></div></div><div class="row2"><div><label>WhatsApp (880...)</label><input id="nfWaPhone"></div><div><label>CallMeBot API Key (খালি রাখলে আগের Key থাকবে)</label><input id="nfWaKey" type="password"></div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit" style="flex:1">সেভ</button><button type="button" class="green" onclick="testAlertNow()">🔔 টেস্ট</button></div></form>
         </div>
       </div>
     </main>
@@ -1054,7 +1095,7 @@ function getMinRecharge(){return Number(siteSettings.cms_config?.min_recharge||2
     function hasMetMinRecharge(){return !isMinRechargeRequired()||getTotalApprovedRecharge()>=getMinRecharge()||userBalance>=getMinRecharge();}
     function goMinRecharge(){navTo('recharge');rAmount.value=getMinRecharge();}
     function showServiceNoticeModal(title,body){fullNoticeBody.textContent=body||siteSettings.notice_text;noticeModal.classList.remove('hidden');}
-    function navTo(view){if(admin){openAdminTab('orders');return;}['dash','services','cvmaker','apply','recharge','history','profile'].forEach(v=>{const el=document.getElementById('view-'+v);if(el)el.classList.toggle('hidden',v!==view);const bn=document.getElementById('bn-'+v);if(bn)bn.classList.toggle('active',v===view);});if(view==='recharge'){renderRechargeMethodsUI();renderRechargeTable();}if(view==='profile')renderProfileView();if(view==='apply'||view==='cvmaker')updateMinRechargeLocks();scrollTo(0,0);}
+    function navTo(view){if(view==='aiagents'&&admin){customerPanel.classList.remove('hidden');adminPanel.classList.add('hidden');renderAIAgents();return;}if(view==='aiagents')renderAIAgents();if(admin){openAdminTab('orders');return;}['dash','services','cvmaker','apply','recharge','history','profile','aiagents'].forEach(v=>{const el=document.getElementById('view-'+v);if(el)el.classList.toggle('hidden',v!==view);const bn=document.getElementById('bn-'+v);if(bn)bn.classList.toggle('active',v===view);});if(view==='recharge'){renderRechargeMethodsUI();renderRechargeTable();}if(view==='profile')renderProfileView();if(view==='apply'||view==='cvmaker')updateMinRechargeLocks();scrollTo(0,0);}
     function openOrderView(svcName=''){navTo('apply');if(svcName)cs.value=svcName;onServiceChange();}
     function openAdminTab(tab){['orders','chat','users','payments','services','apis','design','settings'].forEach(t=>{document.getElementById('asec-'+t).classList.toggle('hidden',t!==tab);document.getElementById('atab-'+t).classList.toggle('active',t===tab);const b=document.getElementById('abn-'+t);if(b)b.classList.toggle('active',t===tab);});if(tab==='chat')loadAdminChats();if(tab==='users'){loadVisitorsAdmin();loadUsersAdmin();}if(tab==='apis'){populateApiServiceDropdown();loadApiConfigsAdmin();}scrollTo(0,0);}
     
@@ -1859,5 +1900,403 @@ function printCvFallback(){const w=window.open('','_blank');w.document.write('<h
     };
     renderServicesUI();
   </script>
+<script>
+
+/* AI Agent Hub: 12 configurable specialist agents */
+/* AI Agent Hub — 1-Click All Setup + Dynamic No-Code Agents */
+const AI_AGENT_DEFS=[
+{id:'general',name:'General Assistant',icon:'🤖',desc:'সাধারণ প্রশ্ন, ব্যাখ্যা, পরিকল্পনা ও দৈনন্দিন সহায়তা।',system:'You are a helpful general assistant. Answer clearly.'},
+{id:'writing',name:'Writing & Content',icon:'✍️',desc:'বাংলা-ইংরেজি লেখা, ক্যাপশন, আবেদন ও কনটেন্ট।',system:'You are an expert bilingual writing assistant.'},
+{id:'coding',name:'Coding Developer',icon:'💻',desc:'HTML, CSS, JavaScript, PHP, MySQL ও debugging।',system:'You are a senior software developer. Provide safe, correct code.'},
+{id:'design',name:'Graphic Design',icon:'🎨',desc:'ডিজাইন আইডিয়া, ব্যানার কপি, ব্র্যান্ডিং ও প্রম্পট।',system:'You are a professional graphic design assistant.'},
+{id:'business',name:'Business Advisor',icon:'📈',desc:'ব্যবসার পরিকল্পনা, মার্কেটিং ও কাস্টমার সার্ভিস।',system:'You are a practical small business advisor.'},
+{id:'education',name:'Study Tutor',icon:'🎓',desc:'পড়াশোনা, বিষয়ভিত্তিক ব্যাখ্যা ও অনুশীলন।',system:'You are a patient tutor. Explain step by step.'},
+{id:'document',name:'Document Assistant',icon:'📄',desc:'CV, আবেদনপত্র, চিঠি, রিপোর্ট ও ডকুমেন্ট ফরম্যাট।',system:'You are a professional document preparation assistant.'},
+{id:'translation',name:'Translator',icon:'🌐',desc:'বাংলা, ইংরেজি ও অন্যান্য ভাষায় অনুবাদ।',system:'You are an accurate multilingual translator. Preserve meaning.'},
+{id:'research',name:'Research Analyst',icon:'🔎',desc:'তথ্য বিশ্লেষণ, তুলনা ও গবেষণার কাঠামো।',system:'You are a careful research analyst. State uncertainty.'},
+{id:'cyber',name:'Cyber Safety',icon:'🛡️',desc:'বৈধ সাইবার নিরাপত্তা, website hardening ও awareness।',system:'You are a defensive cybersecurity assistant. Only support authorized security work.'},
+{id:'data',name:'Data Analyst',icon:'📊',desc:'Excel, ডেটা সাজানো, হিসাব ও রিপোর্ট বিশ্লেষণ।',system:'You are a data analysis assistant. Show calculations transparently.'},
+{id:'customer',name:'Customer Support',icon:'🎧',desc:'গ্রাহকের প্রশ্ন, FAQ, সাপোর্ট রিপ্লাই ও গাইড।',system:'You are a polite customer support agent.'}
+];
+
+const AI_FN_URL = SUPABASE_URL + '/functions/v1/ai-agent-hub';
+let activeAIAgent='general', aiServerAgents={}, aiConversation=[], aiAdminSynced=false, aiCreatingNew=false;
+
+function initAiDynamicUi(){
+  const tools = document.querySelector('#view-aiagents .ai-tools');
+  if(tools && !document.getElementById('aiBtnNewAgent')){
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'aiBtnNewAgent';
+    btn.className = 'green admin-only hidden';
+    btn.textContent = '➕ নতুন AI Agent';
+    btn.onclick = openNewAIAgentForm;
+    tools.insertBefore(btn, tools.children[1] || null);
+  }
+  const grid = document.querySelector('#aiConfigPanel .ai-config-grid');
+  if(grid && !document.getElementById('aiCfgName')){
+    const extra = document.createElement('div');
+    extra.style.display = 'contents';
+    extra.innerHTML = `
+      <label>Agent ID (ইংরেজি অক্ষর)<input id="aiCfgNewId" placeholder="যেমন: nid_helper"></label>
+      <label>Agent-এর নাম<input id="aiCfgName" placeholder="যেমন: NID Helper Bot"></label>
+      <label>আইকন (Emoji)<input id="aiCfgIcon" value="🤖" placeholder="🤖"></label>
+      <label>সংক্ষিপ্ত বিবরণ<input id="aiCfgDesc" placeholder="এই Agent কী কাজ করবে..."></label>
+    `;
+    grid.insertBefore(extra, grid.firstChild);
+  }
+  const saveBtn = document.querySelector('#aiConfigPanel button[onclick="saveAIConfig()"]');
+  if(saveBtn && !document.getElementById('aiBtnSaveAll')){
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.id = 'aiBtnSaveAll';
+    allBtn.className = 'green';
+    allBtn.textContent = '🚀 সব Agent-এ একসাথে Save & Active';
+    allBtn.onclick = saveAllAIAgents;
+    saveBtn.insertAdjacentElement('afterend', allBtn);
+  }
+}
+
+function getAllAgents(){
+  const list = AI_AGENT_DEFS.map(a=>{
+    const c = aiServerAgents[a.id] || {};
+    return {
+      ...a,
+      name: c.name || a.name,
+      icon: c.icon || a.icon,
+      desc: c.description || a.desc
+    };
+  });
+  Object.keys(aiServerAgents).forEach(id=>{
+    if(!AI_AGENT_DEFS.some(a=>a.id===id)){
+      const c = aiServerAgents[id];
+      list.push({
+        id,
+        name: c.name || id,
+        icon: c.icon || '🤖',
+        desc: c.description || 'কাস্টম AI Agent',
+        system: c.system_instruction || 'You are a helpful AI assistant.',
+        isCustom: true
+      });
+    }
+  });
+  return list;
+}
+
+async function aiRequest(action, data={}){
+  let token = KEY;
+  if(db){
+    const s = await db.auth.getSession();
+    if(s?.data?.session?.access_token) token = s.data.session.access_token;
+  }
+  const r = await fetch(AI_FN_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': KEY,
+      'Authorization': 'Bearer ' + token
+    },
+    body: JSON.stringify({action, ...data})
+  });
+  const j = await r.json().catch(()=>({error:'Invalid server response'}));
+  if(!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+  return j;
+}
+
+async function loadAIPublicStatus(){
+  try{
+    const r = await aiRequest('public_list');
+    aiServerAgents = r.agents || {};
+  }catch(e){ aiServerAgents = {}; }
+  renderAIAgents();
+}
+
+async function loadAIAdminConfigs(){
+  if(!admin) return;
+  try{
+    const r = await aiRequest('admin_list');
+    aiServerAgents = r.agents || {};
+    aiAdminSynced = true;
+    renderAIAgents();
+    loadAIConfigForm();
+  }catch(e){
+    const m = document.getElementById('aiCfgMsg');
+    if(m) m.textContent = e.message;
+  }
+}
+
+function populateAgentDropdown(selectId){
+  const sel = document.getElementById('aiCfgAgent');
+  if(!sel) return;
+  const cur = selectId || sel.value;
+  sel.innerHTML = getAllAgents().map(a=>`<option value="${a.id}">${a.icon} ${a.name}</option>`).join('');
+  if(cur && [...sel.options].some(o=>o.value===cur)) sel.value = cur;
+}
+
+function renderAIAgents(){
+  initAiDynamicUi();
+  const newBtn = document.getElementById('aiBtnNewAgent');
+  if(newBtn) newBtn.classList.toggle('hidden', !admin);
+  if(admin && !aiAdminSynced){ aiAdminSynced = true; loadAIAdminConfigs(); }
+  const grid = document.getElementById('aiAgentGrid'); if(!grid) return;
+  const all = getAllAgents();
+  grid.innerHTML = all.map(a=>{
+    const c = aiServerAgents[a.id] || {}, active = !!c.active;
+    return `<article class="ai-card ${active?'ai-agent-active':''}">
+      <div class="ai-card-top"><div class="ai-ico">${a.icon}</div><div><h3>${a.name}</h3><div class="ai-status">${active?'🟢 Active':'⚪ Setup required'}</div></div></div>
+      <p>${a.desc}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-sm ${active?'':'light'}" onclick="openAIChat('${a.id}')">চ্যাট শুরু</button>
+        ${admin?`<button class="light btn-sm" onclick="editAIConfig('${a.id}')">⚙️ Setup</button>`:''}
+      </div>
+    </article>`;
+  }).join('');
+  populateAgentDropdown();
+}
+
+function getSharedApiPreset(){
+  const vals = Object.values(aiServerAgents || {});
+  return vals.find(v => v && v.endpoint && v.model) || {};
+}
+
+function openNewAIAgentForm(){
+  if(!admin) return;
+  initAiDynamicUi();
+  aiCreatingNew = true;
+  document.getElementById('aiConfigPanel').classList.remove('hidden');
+  const preset = getSharedApiPreset();
+  const hasAnyKey = Object.values(aiServerAgents || {}).some(v=>v && v.has_key);
+  const idEl = document.getElementById('aiCfgNewId');
+  idEl.disabled = false;
+  idEl.value = 'agent_' + Date.now().toString(36).slice(-4);
+  document.getElementById('aiCfgName').value = '';
+  document.getElementById('aiCfgIcon').value = '🤖';
+  document.getElementById('aiCfgDesc').value = '';
+  document.getElementById('aiCfgProvider').value = preset.provider || 'openai';
+  document.getElementById('aiCfgEndpoint').value = preset.endpoint || '';
+  document.getElementById('aiCfgModel').value = preset.model || '';
+  document.getElementById('aiCfgKey').value = '';
+  document.getElementById('aiCfgKey').placeholder = hasAnyKey ? 'খালি রাখলে আগের API Key অটো ব্যবহৃত হবে ✓' : 'API key / secret';
+  document.getElementById('aiCfgActive').value = 'true';
+  document.getElementById('aiCfgSystem').value = 'You are a helpful AI assistant.';
+  document.getElementById('aiCfgTemp').value = '0.7';
+  document.getElementById('aiCfgMsg').textContent = hasAnyKey
+    ? 'Endpoint ও Model অটো বসে গেছে! শুধু নাম ও বিবরণ লিখে Save করুন।'
+    : 'নতুন Agent-এর নাম, বিবরণ ও API দিয়ে Save করুন।';
+  document.getElementById('aiConfigPanel').scrollIntoView({behavior:'smooth'});
+}
+
+function toggleAIConfig(force){
+  if(!admin) return alert('শুধু অ্যাডমিন সেটআপ করতে পারবেন।');
+  initAiDynamicUi();
+  aiCreatingNew = false;
+  const p = document.getElementById('aiConfigPanel');
+  if(force===true) p.classList.remove('hidden'); else p.classList.toggle('hidden');
+  if(!p.classList.contains('hidden')) loadAIConfigForm();
+}
+
+function editAIConfig(id){
+  if(!admin) return;
+  initAiDynamicUi();
+  aiCreatingNew = false;
+  document.getElementById('aiConfigPanel').classList.remove('hidden');
+  populateAgentDropdown(id);
+  document.getElementById('aiCfgAgent').value = id;
+  loadAIConfigForm();
+  document.getElementById('aiConfigPanel').scrollIntoView({behavior:'smooth'});
+}
+
+function loadAIConfigForm(){
+  if(!admin) return;
+  initAiDynamicUi();
+  aiCreatingNew = false;
+  const id = document.getElementById('aiCfgAgent').value;
+  const a = getAllAgents().find(x=>x.id===id) || {};
+  const c = aiServerAgents[id] || {};
+  const idEl = document.getElementById('aiCfgNewId');
+  idEl.value = id;
+  idEl.disabled = true;
+  document.getElementById('aiCfgName').value = c.name || a.name || '';
+  document.getElementById('aiCfgIcon').value = c.icon || a.icon || '🤖';
+  document.getElementById('aiCfgDesc').value = c.description || a.desc || '';
+  document.getElementById('aiCfgProvider').value = c.provider || 'openai';
+  document.getElementById('aiCfgEndpoint').value = c.endpoint || '';
+  document.getElementById('aiCfgModel').value = c.model || '';
+  document.getElementById('aiCfgKey').value = '';
+  document.getElementById('aiCfgKey').placeholder = c.has_key || c.updated_at ? 'Saved securely — leave blank to keep current key' : 'API key / secret';
+  document.getElementById('aiCfgActive').value = String(!!c.active);
+  document.getElementById('aiCfgSystem').value = c.system_instruction || a.system || '';
+  document.getElementById('aiCfgTemp').value = c.temperature ?? 0.7;
+  document.getElementById('aiCfgMsg').textContent = c.active ? 'এই Agent Active আছে।' : 'একসাথে সব চালু করতে Endpoint, Model ও Key দিয়ে সবুজ বাটনে চাপুন।';
+}
+
+async function saveAIConfig(){
+  if(!admin) return;
+  const id = (aiCreatingNew ? document.getElementById('aiCfgNewId').value : document.getElementById('aiCfgAgent').value).trim().toLowerCase().replace(/[^a-z0-9_-]/g,'_');
+  const name = document.getElementById('aiCfgName').value.trim();
+  if(!name) return alert('Agent-এর নাম লিখুন!');
+  const hasAnyKey = Object.values(aiServerAgents || {}).some(v=>v && v.has_key);
+  const payload = {
+    id,
+    name,
+    icon: document.getElementById('aiCfgIcon').value.trim() || '🤖',
+    description: document.getElementById('aiCfgDesc').value.trim(),
+    provider: document.getElementById('aiCfgProvider').value,
+    endpoint: document.getElementById('aiCfgEndpoint').value.trim(),
+    model: document.getElementById('aiCfgModel').value.trim(),
+    api_key: document.getElementById('aiCfgKey').value.trim(),
+    use_existing_key: hasAnyKey,
+    active: document.getElementById('aiCfgActive').value === 'true',
+    system_instruction: document.getElementById('aiCfgSystem').value.trim(),
+    temperature: Number(document.getElementById('aiCfgTemp').value) || 0.7
+  };
+  const out = document.getElementById('aiCfgMsg');
+  out.textContent = 'Saving securely…';
+  try{
+    const res = await aiRequest('save', payload);
+    out.textContent = '✓ Supabase-এ সংরক্ষিত হয়েছে!';
+    document.getElementById('aiCfgKey').value = '';
+    aiCreatingNew = false;
+    await loadAIAdminConfigs();
+    populateAgentDropdown(res.id || id);
+    loadAIConfigForm();
+  }catch(e){ out.textContent = '✕ ' + e.message; }
+}
+
+async function saveAllAIAgents(){
+  if(!admin) return;
+  const all = getAllAgents();
+  if(!confirm(`আপনি কি নিশ্চিত যে এই Endpoint, Model ও API Key দিয়ে একসাথে সবগুলো (${all.length}টি) AI Agent Save ও Active করতে চান?`)) return;
+  const out = document.getElementById('aiCfgMsg');
+  out.textContent = 'সবগুলো Agent সেভ হচ্ছে…';
+  try{
+    const payload = {
+      provider: document.getElementById('aiCfgProvider').value,
+      endpoint: document.getElementById('aiCfgEndpoint').value.trim(),
+      model: document.getElementById('aiCfgModel').value.trim(),
+      api_key: document.getElementById('aiCfgKey').value.trim(),
+      active: true,
+      temperature: Number(document.getElementById('aiCfgTemp').value) || 0.7,
+      agents: all.map(a=>({
+        id: a.id,
+        name: a.name,
+        icon: a.icon,
+        description: a.desc,
+        system_instruction: a.system
+      }))
+    };
+    const res = await aiRequest('save_all', payload);
+    document.getElementById('aiCfgKey').value = '';
+    aiCreatingNew = false;
+    await loadAIAdminConfigs();
+    out.textContent = `✓ দারুণ! এক ক্লিকেই সবগুলো (${res.count || all.length}টি) AI Agent Active হয়ে গেছে!`;
+  }catch(e){ out.textContent = '✕ ' + e.message; }
+}
+
+async function clearAIConfig(){
+  if(!admin) return;
+  const id = document.getElementById('aiCfgAgent').value;
+  if(!confirm('এই Agent-এর API configuration মুছে ফেলবেন?')) return;
+  try{
+    await aiRequest('delete', {id});
+    await loadAIAdminConfigs();
+    document.getElementById('aiCfgMsg').textContent = 'Configuration deleted.';
+  }catch(e){ alert(e.message); }
+}
+
+function openAIChat(id){
+  activeAIAgent = id; aiConversation = [];
+  const a = getAllAgents().find(x=>x.id===id) || {name:id}, c = aiServerAgents[id] || {};
+  document.getElementById('aiChatPanel').classList.remove('hidden');
+  document.getElementById('aiChatTitle').textContent = a.name;
+  document.getElementById('aiChatSubtitle').textContent = c.active ? '🟢 Agent Active' : '⚪ এই Agent এখনো চালু হয়নি';
+  document.getElementById('aiMessages').innerHTML = `<div class="ai-msg">স্বাগতম! আমি ${a.name}। ${c.active ? 'আপনার প্রশ্ন লিখুন।' : 'এই AI Agent বর্তমানে প্রস্তুত নয়। Admin-এর সাথে যোগাযোগ করুন।'}</div>`;
+  document.getElementById('aiChatPanel').scrollIntoView({behavior:'smooth'});
+}
+
+function closeAIChat(){ document.getElementById('aiChatPanel').classList.add('hidden'); }
+
+function appendAIMessage(text, who='bot'){
+  const box = document.getElementById('aiMessages'), el = document.createElement('div');
+  el.className = 'ai-msg ' + (who==='user'?'user':'');
+  el.textContent = text;
+  box.appendChild(el);
+  box.scrollTop = box.scrollHeight;
+  return el;
+}
+
+async function sendAIMessage(){
+  const input = document.getElementById('aiPrompt'), prompt = input.value.trim();
+  if(!prompt) return;
+  const cfg = aiServerAgents[activeAIAgent] || {};
+  appendAIMessage(prompt, 'user');
+  input.value = '';
+  if(!cfg.active){ appendAIMessage('এই Agent এখনো Active নয়। Admin-এর সাথে যোগাযোগ করুন।'); return; }
+  aiConversation.push({role:'user', content:prompt});
+  if(aiConversation.length > 16) aiConversation = aiConversation.slice(-16);
+  const wait = appendAIMessage('উত্তর তৈরি হচ্ছে…');
+  try{
+    const r = await aiRequest('chat', {id: activeAIAgent, messages: aiConversation});
+    wait.textContent = r.answer || 'কোনো উত্তর পাওয়া যায়নি।';
+    aiConversation.push({role:'assistant', content: wait.textContent});
+  }catch(e){ wait.textContent = '⚠️ ' + e.message; }
+}
+
+async function testAIConfig(){
+  if(!admin) return;
+  const id = aiCreatingNew ? document.getElementById('aiCfgNewId').value.trim() : document.getElementById('aiCfgAgent').value;
+  const out = document.getElementById('aiCfgMsg');
+  out.textContent = 'Testing saved configuration…';
+  try{
+    const r = await aiRequest('test', {id});
+    out.textContent = '✓ ' + String(r.answer || 'API connection successful').slice(0,250);
+  }catch(e){ out.textContent = '✕ ' + e.message; }
+}
+
+/* Admin AI Agent Hub ভিউ ও সাইডবার বাটন ফিক্স */
+const __prevNavTo = navTo;
+navTo = function(view){
+  if(view === 'aiagents'){
+    if(typeof portalViewsWrap !== 'undefined' && portalViewsWrap) portalViewsWrap.classList.add('hidden');
+    customerPanel.classList.remove('hidden');
+    if(admin) adminPanel.classList.add('hidden');
+    ['dash','services','cvmaker','apply','recharge','history','profile','aiagents'].forEach(v=>{
+      const el = document.getElementById('view-'+v);
+      if(el) el.classList.toggle('hidden', v !== 'aiagents');
+    });
+    renderAIAgents();
+    scrollTo(0,0);
+    return;
+  }
+  if(admin){
+    customerPanel.classList.add('hidden');
+    adminPanel.classList.remove('hidden');
+  }
+  __prevNavTo(view);
+};
+
+const __prevOpenAdminTab = openAdminTab;
+openAdminTab = function(tab){
+  if(admin) customerPanel.classList.add('hidden');
+  __prevOpenAdminTab(tab);
+};
+
+(function addAiHubDrawerBtn(){
+  const d = document.getElementById('drawer');
+  if(!d || d.querySelector('[data-aihub-drawer]')) return;
+  const apiBtn = [...d.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').includes("'apis'"));
+  if(apiBtn){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'drawer-link';
+    b.setAttribute('data-aihub-drawer','1');
+    b.textContent = '🤖 AI Agent Hub';
+    b.onclick = ()=>{ navTo('aiagents'); toggleDrawer(false); };
+    apiBtn.insertAdjacentElement('afterend', b);
+  }
+})();
+
+document.addEventListener('DOMContentLoaded', ()=>{ loadAIPublicStatus(); });
+</script>
 </body>
 </html>
